@@ -32,7 +32,12 @@ Chaque thème apporte ses textes, ses images et ses règles. 302 écrans compar�
 - [ ] Essai sur la tablette.
 **Fini quand :** un match complet est joué par les enfants.
 
-### 5. Thème « France »
+### 5. Thème « France » : régions prêtes, à essayer
+- [x] 18 régions, 61 questions, carte à nommer et carte à toucher, outre-mer en encarts.
+- [ ] Essai des régions sur la tablette.
+- [ ] Départements.
+- [ ] Villes.
+
 Régions, puis départements, puis villes, avec une carte de France et l'outre-mer.
 **Fini quand :** les régions sont jouables avec le bonus carte ; départements et villes suivent séparément.
 

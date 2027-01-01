@@ -6,9 +6,10 @@
     "verifier": "node outils/verifier.cjs && node maj/test.mjs",
     "partie": "node outils/test-partie.cjs",
     "joueurs": "node outils/test-joueurs.cjs",
+    "france": "node outils/test-france.cjs",
     "sportifs": "node outils/test-sportifs.cjs",
     "sauvegarde": "node outils/test-sauvegarde.cjs",
-    "test": "npm run verifier && npm run partie && npm run joueurs && npm run sportifs && npm run sauvegarde"
+    "test": "npm run verifier && npm run partie && npm run joueurs && npm run sportifs && npm run france && npm run sauvegarde"
   },
   "devDependencies": {
     "playwright-core": "^1.50.0"

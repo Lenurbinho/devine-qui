@@ -90,3 +90,10 @@ Le dépôt est public : les prénoms et âges des enfants ont été retirés. Le
 **Livré :** Abedi Pelé a sa photo. Commons est commun à toutes les langues ; la recherche a aussi porté sur une douzaine de Wikipédia et sur Openverse. Rien d'utilisable pour Summer McIntosh, Ariarne Titmus, Carole Montillet et Kauli Vaast : images supprimées de Commons, interdites de modification, ou sans visage visible.
 
 Ensuite, avec l'accord du propriétaire : Kauli Vaast a une photo libre en action, sur sa vague. Le visage est petit, mais elle est plus parlante que le dessin. Pour les trois autres, pas de fonds d'écran « gratuits », dont les droits ne sont pas clairs : la famille peut mettre ses propres photos sur la tablette.
+
+## 12. Thème « France » : les régions
+> Thème France. Je commence par les régions, avec une carte de France à toucher.
+
+**Livré :** les 18 régions. Trois façons de jouer : une région est en rouge et il faut la nommer, la tablette choisit, ou l'autre choisit. Bonus de 3 points pour toucher la bonne région.
+
+**Choix :** les cinq régions d'outre-mer sont dans des encadrés, qui ne sont pas à la même échelle. Un toucher choisit la région, un bouton valide, pour éviter les erreurs de doigt. Une région ne revient pas juste après avoir été jouée. Pas de cartes dans l'album pour les régions.

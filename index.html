@@ -10,6 +10,7 @@
 <style>
 :root{--fond1:#1e7a3a;--fond2:#237f40;--encre:#11251a;--papier:#fdfdf5;--doux:#e9efe4;--accent:#ffd21f;--rouge:#d3222a;--tableau:#111a14;--action:#14602c;color-scheme:light}
 body.pays{--fond1:#0d6796;--fond2:#0f6d9e;--encre:#0c2636;--doux:#e3eef4;--accent:#ffc52e;--rouge:#d9482b;--tableau:#0a2230;--action:#0a567e}
+body.france{--fond1:#3a3d8c;--fond2:#404395;--encre:#1a1b40;--doux:#e7e7f5;--accent:#ffcb3d;--rouge:#d33a4a;--tableau:#15163a;--action:#3a3d8c}
 body.sport{--fond1:#a8402a;--fond2:#b04730;--encre:#2b1410;--doux:#f6e6df;--accent:#ffc93a;--rouge:#c4222f;--tableau:#26120e;--action:#8a2f1c}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -47,7 +48,7 @@ header button{min-height:44px;background:#ffffff1f;color:#fff;box-shadow:none;pa
 
 <style>
 /* accueil */
-.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:22px 0}
+.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
 .theme{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;padding:0;overflow:hidden;border-radius:20px;background:var(--papier)}
 .theme svg{display:block;width:100%;height:auto;aspect-ratio:16/8}
 .theme span{display:block;padding:14px 20px 18px}.theme h2{margin-bottom:4px}
@@ -106,8 +107,12 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14p
 .carte{display:block;width:100%;aspect-ratio:2/1;max-height:calc(100vh - 235px);background:#9fd3ec;border-radius:12px}
 .carte path{fill:#f4ecd2;stroke:#8d8460;stroke-width:.6;vector-effect:non-scaling-stroke}
 .carte path.cible{fill:#e0342b;stroke:#6d0f0b}
+.carte path.autour{fill:#d9d6cb;stroke:#d9d6cb;stroke-width:3;pointer-events:none}.carte .encart{fill:#9fd3ec}.carte .bord{fill:none;stroke:#fff;stroke-width:10;pointer-events:none}
+.carte path.vise{fill:#ffc52e;stroke:#6b4a00;stroke-width:2}.carte path.faux{fill:#f0a24a;stroke:#6b4a00}
+.avecinfo .carte{max-height:calc(100vh - 385px)}
 table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #0002}th:first-child,td:first-child{text-align:left}
 .conf{position:fixed;top:-20px;width:12px;height:18px;animation:chute 3s linear forwards;pointer-events:none}@keyframes chute{to{transform:translateY(110vh) rotate(900deg)}}
+@media(max-width:1000px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.terrain,.rev,.regl,.themes{grid-template-columns:minmax(0,1fr)}.feuille{order:-1}.liste{max-height:20vh}th,td{font-size:14px;padding:6px 3px}}
 </style>
 
@@ -120,6 +125,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px 6px
 <script src="pays.js"></script>
 <script src="drapeaux.js"></script>
 <script src="carte.js"></script>
+<script src="france.js"></script>
 <script>
 {
 /* ---------- outils ---------- */
@@ -187,23 +193,42 @@ const QSPORT={
 'Nom':[['Son nom complet commence par une voyelle ?',x=>/^[aeiouy]/.test(norm(x.nom))],['Son nom complet commence par une lettre de A à J ?',x=>norm(x.nom)[0]<='j'],['Son nom complet commence par une lettre de A à D ?',x=>norm(x.nom)[0]<='d'],['Son nom complet finit par une voyelle ?',x=>/[aeiouy]$/.test(norm(x.nom))],['Plus de 12 lettres dans son nom complet ?',x=>norm(x.nom).replace(/ /g,'').length>12],['Un trait d’union dans son nom ?',x=>x.nom.includes('-')],['La lettre A dans son nom ?',x=>norm(x.nom).includes('a')],['La lettre N dans son nom ?',x=>norm(x.nom).includes('n')],['La lettre R dans son nom ?',x=>norm(x.nom).includes('r')]]
 };
 /* Un thème apporte tout ce qui lui est propre ; le reste du jeu ne connaît aucun nom de thème. Voir docs/AJOUTER-UN-THEME.md.
-   mode : façon de jouer par défaut. deco : classe de body. cartes : gagne des cartes dans l'album. bonusCarte : placer sur la carte du monde.
+   mode : façon de jouer par défaut. deco : classe de body. cartes : gagne des cartes dans l'album. bonusCarte : placer sur la carte (fond).
+   fond : la carte, au format de CARTE ; direct : un toucher choisit, un bouton valide, sans zoom.
+   Mode drap (une image, il faut nommer) : regle, montre(x), indices(x) ; sansBonus : ce mode montre déjà la carte.
    Avec cartes : carte(x) donne dessin, rond et deux lignes du bas ; page(x) et onglet(k) rangent l’album ; cache(x) est l’indice d’une carte à trouver.
    image(x) : vignette quand on choisit. imageCherche : la montrer aussi dans la recherche. */
+const dans=(t,l,doute='')=>[t,r=>{const k=' '+r.id.slice(4)+' ';return (' '+doute+' ').includes(k)?null:(' '+l+' ').includes(k)}], ou=(t,f)=>[t,r=>!!f(r)];
+const QFRANCE={
+'Où ?':[ou('En outre-mer ?',r=>r.om),dans('Une île, ou un groupe d’îles ?','COR GUA MTQ REU MAY'),dans('Au bord de la mer ?','HDF NOR BRE PDL NAQ OCC PAC COR GUA MTQ GUY REU MAY'),dans('Au bord de la Manche ?','HDF NOR BRE'),dans('Au bord de l’océan Atlantique ?','BRE PDL NAQ GUA MTQ GUY'),dans('Au bord de la Méditerranée ?','OCC PAC COR'),dans('Dans l’océan Indien ?','REU MAY'),dans('En Amérique ?','GUA MTQ GUY'),dans('Dans la moitié nord de l’Hexagone ?','HDF NOR IDF GES BRE PDL CVL BFC')],
+'Voisins':[dans('Touche un autre pays ?','HDF GES BFC ARA PAC OCC NAQ GUY'),dans('Touche la Belgique ?','HDF GES'),dans('Touche l’Allemagne ?','GES'),dans('Touche la Suisse ?','GES BFC ARA'),dans('Touche l’Italie ?','ARA PAC'),dans('Touche l’Espagne ?','OCC NAQ'),dans('Touche le Brésil ?','GUY'),dans('Touche l’Île-de-France ?','HDF NOR CVL BFC GES','IDF'),dans('Touche la Normandie ?','HDF IDF CVL PDL BRE','NOR'),dans('Touche l’Auvergne-Rhône-Alpes ?','CVL BFC NAQ OCC PAC','ARA')],
+'Nature':[dans('Un volcan qui peut encore se réveiller ?','GUA MTQ REU','ARA MAY'),dans('Une montagne de plus de 2 000 mètres ?','ARA PAC OCC NAQ COR REU'),dans('Dans les Alpes ?','ARA PAC'),dans('Dans les Pyrénées ?','OCC NAQ'),dans('Dans le massif des Vosges ?','GES BFC'),dans('La Loire y coule ?','ARA BFC CVL PDL'),dans('La Seine y coule ?','BFC GES IDF NOR'),dans('Le Rhône y coule ?','ARA PAC OCC'),dans('La Garonne y coule ?','OCC NAQ'),dans('La forêt d’Amazonie ?','GUY')],
+'Taille':[ou('Plus de 5 millions d’habitants ?',r=>r.pop>5e6),ou('Plus de 3 millions d’habitants ?',r=>r.pop>3e6),ou('Moins de 1 million d’habitants ?',r=>r.pop<1e6),ou('Plus grande que 50 000 km² ?',r=>r.km2>5e4),ou('Plus petite que 10 000 km² ?',r=>r.km2<1e4),ou('Plus de 6 départements ?',r=>r.deps.length>6),dans('Créée en 2016 en réunissant plusieurs régions ?','ARA BFC GES HDF NOR NAQ OCC'),ou('Son chef-lieu a plus de 200 000 habitants ?',r=>r.capPop>2e5),ou('Son chef-lieu est sa ville la plus peuplée ?',r=>r.cap==r.ville),dans('Une ville avec un métro ?','IDF ARA PAC OCC HDF BRE','NOR')],
+'À voir':[dans('Disneyland, le parc Astérix, le Puy du Fou ou le Futuroscope ?','IDF HDF PDL NAQ'),dans('La tour Eiffel ?','IDF'),dans('Le Mont-Saint-Michel ?','NOR'),dans('Des châteaux de la Loire ?','CVL PDL'),dans('Le mont Blanc ?','ARA'),dans('La cathédrale de Strasbourg ?','GES'),dans('Le pont du Gard ?','OCC'),dans('La fusée Ariane qui décolle ?','GUY')],
+'À manger':[dans('Le pays des crêpes ?','BRE'),dans('Le pays du camembert ?','NOR'),dans('Le pays de la choucroute ?','GES'),dans('Le pays du cassoulet ?','OCC'),dans('Le pays de la bouillabaisse ?','PAC'),dans('Le pays de la moutarde de Dijon ?','BFC'),dans('On y produit du champagne ?','GES HDF','IDF'),dans('On y cultive la canne à sucre ?','GUA MTQ GUY REU','MAY')],
+'Nom':[ou('Un trait d’union dans son nom ?',r=>r.nom.includes('-')),ou('Un seul mot dans son nom ?',r=>!/[ -]/.test(r.nom)),ou('Le mot « France » dans son nom ?',r=>/France/.test(r.nom)),ou('Le mot « Loire » dans son nom ?',r=>/Loire/.test(r.nom)),ou('Première lettre entre A et G ?',r=>/^[A-G]/.test(r.nom)),ou('Première lettre : M ?',r=>r.nom[0]=='M')]
+};
 const TH={
  foot:{nom:'Foot',un:'un joueur',le:'le joueur',liste:lireJoueurs(),q:QFOOT,modes:{frere:'L’autre choisit',tab:'La tablette choisit'},mode:'frere',deco:'',cartes:true,
   carte:x=>({dessin:maillot(x),rond:esc(x.num),l1:[...x.poste].map(p=>POSTE[p]).join(' / '),l2:`${x.club?esc(x.club):x.statut=='-'?'Légende':'Sans club'}, né en ${x.ne}`}),
   page:x=>x.nat[0],onglet:k=>`<img alt="${esc(NAT[k][1])}" style="width:26px" src="${drapeau(k)}">`,cache:x=>POSTE[x.poste[0]],
   bravo:'BUT ! ',rate:'Raté… c’était',image:x=>drapeau(x.nat[0]),fiche:x=>ficheFoot(x),resume:()=>`${TH.foot.liste.length} joueurs, des stars aux légendes`,
   affiche:()=>`<svg viewBox="0 0 400 200" aria-hidden="true"><path fill="#2b8b48" d="M0 0h400v200H0z"/><path fill="#237a3d" d="M0 0h50v200H0zM100 0h50v200h-50zM200 0h50v200h-50zM300 0h50v200h-50z"/><path d="M110 150V45h180v105" fill="none" stroke="#fff" stroke-width="9"/><path d="M125 50v95M145 50v95M165 50v95M185 50v95M205 50v95M225 50v95M245 50v95M265 50v95M115 65h170M115 85h170M115 105h170M115 125h170" stroke="#ffffff80" stroke-width="2"/><path d="M0 150h400" stroke="#fff" stroke-width="6"/><g transform="translate(222 52) scale(.5)">${ballon.replace(/<\/?svg[^>]*>/g,'')}</g></svg>`},
- pays:{nom:'Pays',un:'un pays',le:'le pays',liste:PAYS,q:QPAYS,modes:{drap:'Le drapeau',frere:'L’autre choisit',tab:'La tablette choisit'},mode:'drap',deco:'pays',bonusCarte:true,
+ pays:{nom:'Pays',un:'un pays',le:'le pays',liste:PAYS,q:QPAYS,modes:{drap:'Le drapeau',frere:'L’autre choisit',tab:'La tablette choisit'},mode:'drap',deco:'pays',bonusCarte:true,fond:CARTE,tout:'Voir le monde',
+  regle:'Un drapeau s’affiche, il faut nommer le pays.',montre:x=>`<img class="drap" alt="Drapeau à deviner" src="${drapeau(x.id)}">`,
+  indices:p=>[`Il est ${{EU:'en Europe',AF:'en Afrique',AS:'en Asie',AM:'en Amérique',OC:'en Océanie'}[p.cont.split(' ').pop()]}.`,`Sa capitale est ${p.cap.replace(/ \(.*/,'')}.`,`Son nom commence par « ${p.nom[0]} » et fait ${norm(p.nom).replace(/ /g,'').length} lettres.`],
   bravo:'Gagné ! ',rate:'Perdu… c’était',image:x=>drapeau(x.id),imageCherche:true,fiche:x=>fichePays(x),resume:()=>`${PAYS.length} pays, leurs drapeaux, leurs capitales et la carte`,
   affiche:()=>`<svg viewBox="560 60 880 440" aria-hidden="true"><path fill="#2f94c8" d="M500 0h1000v600H500z"/><g fill="#f4ecd2" stroke="#2f94c8" stroke-width="1.5">${CARTE.p.map(p=>`<path d="${p[1]}"/>`).join('')}</g></svg>`},
  sport:{nom:'Sportifs',un:'un sportif',le:'le sportif',liste:SPORTIFS,q:QSPORT,modes:{frere:'L’autre choisit',tab:'La tablette choisit'},mode:'frere',deco:'sport',cartes:true,
   carte:x=>({dessin:`<span class="pic" aria-hidden="true">${PICTO[x.sport]}</span>`,rond:`<i>${PICTO[x.sport]}</i>`,l1:SPORTS[x.sport],l2:`${NAT[x.nat[0]][1]}, ${NAT[x.nat[0]][1].length>17?'':x.femme?'née en ':'né en '}${x.ne}`}),
   page:x=>x.sport,onglet:k=>`<span aria-hidden="true">${PICTO[k]}</span> ${SPORTS[k]} `,cache:x=>NAT[x.nat[0]][1],
   detail:x=>SPORTS[x.sport],bravo:'Champion ! ',rate:'Raté… c’était',image:x=>drapeau(x.nat[0]),fiche:x=>ficheSport(x),resume:()=>`${SPORTIFS.length} champions dans ${Object.keys(SPORTS).length} sports`,
-  affiche:()=>'<svg viewBox="0 0 400 200" aria-hidden="true"><path fill="#c9573b" d="M0 0h400v200H0z"/><path d="M-20 40q220-60 440 0M-20 75q220-60 440 0M-20 110q220-60 440 0" fill="none" stroke="#ffffff70" stroke-width="4"/><path fill="#fdfdf5" d="M150 95h100v105H150z"/><path fill="#e9e1d3" d="M55 130h95v70H55zM250 145h95v55h-95z"/><g font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="50" text-anchor="middle" fill="#2b1410"><text x="200" y="165">1</text><text x="102" y="184">2</text><text x="297" y="190">3</text></g><path d="M180 12l20 34 20-34h16l-27 46h-18l-27-46z" fill="#1c4fa0"/><circle cx="200" cy="66" r="21" fill="#ffc93a" stroke="#b97d0a" stroke-width="4"/></svg>'}
+  affiche:()=>'<svg viewBox="0 0 400 200" aria-hidden="true"><path fill="#c9573b" d="M0 0h400v200H0z"/><path d="M-20 40q220-60 440 0M-20 75q220-60 440 0M-20 110q220-60 440 0" fill="none" stroke="#ffffff70" stroke-width="4"/><path fill="#fdfdf5" d="M150 95h100v105H150z"/><path fill="#e9e1d3" d="M55 130h95v70H55zM250 145h95v55h-95z"/><g font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="50" text-anchor="middle" fill="#2b1410"><text x="200" y="165">1</text><text x="102" y="184">2</text><text x="297" y="190">3</text></g><path d="M180 12l20 34 20-34h16l-27 46h-18l-27-46z" fill="#1c4fa0"/><circle cx="200" cy="66" r="21" fill="#ffc93a" stroke="#b97d0a" stroke-width="4"/></svg>'},
+ france:{nom:'France',un:'une région',le:'la région',liste:REGIONS,q:QFRANCE,modes:{drap:'La carte',frere:'L’autre choisit',tab:'La tablette choisit'},mode:'drap',deco:'france',bonusCarte:true,sansBonus:true,fond:FRANCE,direct:true,
+  regle:'Une région est en rouge sur la carte, il faut la nommer.',montre:x=>monde('cdev',x.id),
+  indices:r=>[`On y mange ${r.miam}.`,`Son chef-lieu est ${r.cap}.`,`Son nom commence par « ${r.nom[0]} » et fait ${norm(r.nom).replace(/ /g,'').length} lettres.`],
+  bravo:'Gagné ! ',rate:'Perdu… c’était',image:x=>contour(x.id),imageCherche:true,fiche:x=>ficheRegion(x),resume:()=>`${REGIONS.length} régions à trouver et à placer sur la carte`,
+  affiche:()=>`<svg viewBox="0 0 2000 1000" aria-hidden="true"><path fill="#8fc6e6" d="M0 0h2000v1000H0z"/><path fill="#dcd8ea" d="${FRANCE.voisins}"/><g fill="#fdfdf5" stroke="#3a3d8c" stroke-width="5">${FRANCE.p.filter(p=>!p[4]).map((p,i)=>`<path fill="${['#ffc93a','#fdfdf5','#f08a6c','#b9b6e6'][i%4]}" d="${p[1]}"/>`).join('')}</g></svg>`}
 };
 const themeDe=x=>Object.values(TH).find(t=>t.cartes&&t.liste.some(y=>y.id==x.id)); // le thème qui dessine la carte
 const collection=()=>Object.values(TH).filter(t=>t.cartes).flatMap(t=>t.liste); // toutes les cartes de l'album
@@ -214,7 +239,7 @@ const R=Object.assign({nb:2,noms:[],niv:[],mode:{},tours:3,carte:true},lire('reg
 R.mode=Object.fromEntries(Object.entries(TH).map(([k,t])=>[k,Object.hasOwn(t.modes,R.mode?.[k])?R.mode[k]:t.mode])); // une tablette déjà utilisée ne connaît pas les nouveaux thèmes
 const quatre=(noms,niv)=>({noms:[0,1,2,3].map(i=>noms?.[i]||''),niv:[0,1,2,3].map(i=>niv?.[i]||1)}); // toujours 4 places, même si moins de joueurs
 if(![1,2,3,4].includes(R.nb))R.nb=2;Object.assign(R,quatre(R.noms,R.niv));
-let S=lire('partie',null)||{ecran:'accueil'}; let onglet=0, minuterie, neuve=false;const VERSION=8; // même numéro que dans sw.js
+let S=lire('partie',null)||{ecran:'accueil'}; let onglet=0, minuterie, neuve=false;const VERSION=9; // même numéro que dans sw.js
 const T=()=>TH[S.theme], obj=()=>T().liste.find(x=>x.id==S.secret), nom=i=>R.noms[i]||'Joueur '+(i+1);
 const N=()=>S.nb||2, tous=()=>[...Array(N()).keys()], total=()=>R.tours*N();
 const qui=()=>(S.m+S.premier)%N();         // celui qui devine
@@ -234,10 +259,11 @@ const lum=h=>{const v=h.length<5?[...h.slice(1)].map(x=>x+x):h.slice(1).match(/.
 function image(x){if(PH[x.id])return `<img class="ph" alt="Photo de ${esc(x.nom)}" src="${PH[x.id]}">`;const p=PHOTOS[x.id];if(!p)return '';const c=p.c;return `<img class="ph" alt="Photo de ${esc(x.nom)}" crossorigin="anonymous" loading="lazy" onerror="this.remove()" src="https://${p.u.startsWith('thumb/')?'thumb':'upload'}.wikimedia.org/wikipedia/commons/${esc(p.u)}"${c?` style="transform-origin:${c[1]}% ${c[2]}%;transform:scale(${c[0]})"`:''}>`}
 const credit=x=>{const p=PHOTOS[x.id];return !p||PH[x.id]?'':`<p class="cred">Photo recadrée : <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.f.replace(/ /g,'_'))}">${esc(p.a||'auteur sur Commons')}</a>, ${p.lu?`<a target="_blank" rel="noopener" href="${esc(p.lu)}">${esc(p.l)}</a>`:esc(p.l)}</p>`};
 const panini=x=>{const k=themeDe(x).carte(x),c=NAT[x.nat[0]],n=x.nom.replace(/ \(.*/,''),f=Math.min(10,Math.round(1480/n.length)/10);return `<div class="pan n${x.niv}" style="--c1:${c[3]};--c2:${c[4]};--t:${lum(c[3])>150?'#111':'#fff'};--f:${f}cqi"><div class="im">${k.dessin}${image(x)}</div><img class="dr" alt="${esc(c[1])}" src="${drapeau(x.nat[0])}"><span class="no">${k.rond}</span><div class="na"><span>${esc(n)}</span></div><div class="ba">${k.l1}<b>${k.l2}</b></div></div>`};
-const monde=(id,cible,pt)=>`<svg class="carte" id="${id}" viewBox="0 0 ${CARTE.w} ${CARTE.h}" role="img" aria-label="Carte du monde">${CARTE.p.map(p=>`<path d="${p[1]}" data-p="${p[0]}"${p[0]&&p[0]==cible?' class="cible"':''}/>`).join('')}<g id="${id}g"></g></svg>`;
+const contour=id=>{const p=FRANCE.p.find(x=>x[0]==id),[x,y,u,v]=p[2],c=Math.max(u-x,v-y)*1.1;return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="${(x+u-c)/2} ${(y+v-c)/2} ${c} ${c}"><path fill="#3a3d8c" d="${p[1]}"/></svg>`)};
+const monde=(id,cible,vise)=>{const C=T().fond;return `<svg class="carte" id="${id}" viewBox="0 0 ${C.w} ${C.h}" role="img" aria-label="${C==CARTE?'Carte du monde':'Carte de France'}">${C.voisins?`<path class="autour" d="${C.voisins}"/>`:''}${C.p.map(p=>`${p[4]?`<rect class="encart" data-p="${p[0]}" x="${p[4][0]}" y="${p[4][1]}" width="${p[4][2]}" height="${p[4][3]}" rx="14"/>${p[0]=='reg-GUY'?`<path class="autour" d="${C.voisinsGuyane}"/>`:''}<rect class="bord" x="${p[4][0]}" y="${p[4][1]}" width="${p[4][2]}" height="${p[4][3]}" rx="14"/>`:''}<path d="${p[1]}" data-p="${p[0]}"${p[0]&&p[0]==cible?' class="cible"':p[0]&&p[0]==vise?' class="faux"':''}/>`).join('')}<g id="${id}g"></g></svg>`};
 const vueDe=id=>{const c=CARTE.p.find(x=>x[0]==id)[2];let w=Math.max((c[2]-c[0])*2,(c[3]-c[1])*4,170);w=Math.min(w,CARTE.w);const h=w/2;return [Math.max(0,Math.min(CARTE.w-w,(c[0]+c[2])/2-w/2)),Math.max(-10,Math.min(CARTE.h-h+10,(c[1]+c[3])/2-h/2)),w,h]};
 function marque(svg,p,w,pt){
-  const c=CARTE.p.find(x=>x[0]==p.id)[3],k=w/1000,g=svg.querySelector('g'),v=svg.getAttribute('viewBox').split(' ').map(Number),aDroite=c[0]-v[0]>v[2]*.6;
+  const c=T().fond.p.find(x=>x[0]==p.id)[3],k=w/1000,g=svg.querySelector('g'),v=svg.getAttribute('viewBox').split(' ').map(Number),aDroite=c[0]-v[0]>v[2]*.6;
   const t=esc(p.cap.replace(/ \(.*/,''));
   g.innerHTML=(pt?`<path d="M${pt[0]-12*k} ${pt[1]-12*k}l${24*k} ${24*k}m0 ${-24*k}l${-24*k} ${24*k}" style="stroke:#111;stroke-width:5;fill:none"/>`:'')+`<circle cx="${c[0]}" cy="${c[1]}" r="${20*k}" fill="none" stroke="#111" stroke-width="${3*k}"/><circle cx="${c[0]}" cy="${c[1]}" r="${8*k}" fill="#ffd21f" stroke="#111" stroke-width="${3*k}"/><text x="${c[0]+(aDroite?-28:28)*k}" y="${c[1]+14*k}" text-anchor="${aDroite?'end':'start'}" font-family="Barlow,sans-serif" font-weight="700" font-size="${42*k}" fill="#111" stroke="#fff" stroke-width="${9*k}" paint-order="stroke">${t}</text>`;
 }
@@ -248,6 +274,8 @@ const ficheCarte=(x,lignes)=>{const t=themeDe(x);return `<div class="carton rev"
 const ficheFoot=x=>ficheCarte(x,[['Poste',[...x.poste].map(p=>POSTE[p]).join(' / ')],['Né en',x.ne],['Aujourd’hui',x.statut=='-'?'Carrière terminée':x.club?esc(x.club):'Sans club'],['Clubs',esc(x.clubs.join(', '))],['Titres',Object.entries({M:'Coupe du monde',E:'Euro',C:'Ligue des champions',B:'Ballon d’Or'}).filter(([k])=>x.t[k].length).map(([k,t])=>x.t[k].length+' × '+t).join(', ')||'Pas de Mondial, d’Euro, de Ligue des champions ni de Ballon d’Or']]);
 const ficheSport=x=>ficheCarte(x,[['Sport',SPORTS[x.sport]],[x.femme?'Née en':'Né en',x.ne],...(x.statut=='?'?[]:[['Aujourd’hui',x.statut=='*'?'En activité':'Carrière terminée']]),['Aux Jeux',x.or?pl(x.or,'médaille')+' d’or':x.p.includes('O')?'Médaille, mais pas en or':'Pas de médaille'],...[[['M',x.femme?'Championne du monde':'Champion du monde'],['G','Grand Chelem'],['T','Tour de France'],['N','NBA'],['R','Coupe du monde de rugby']].filter(([k])=>x.p.includes(k)).map(y=>y[1]).join(', ')].filter(Boolean).map(t=>['Titres',t])]);
 const fichePays=x=>`<div class="carton"><div class="rang" style="align-items:center;margin-bottom:12px"><img class="drap" style="width:110px;box-shadow:none" alt="Drapeau" src="${drapeau(x.id)}"><div style="flex:1 1 300px"><h1 style="color:inherit">${esc(x.nom)}</h1><p>Capitale : <b>${esc(x.cap)}</b>. Environ ${x.pop>=1e6?(x.pop/1e6).toLocaleString('fr',{maximumFractionDigits:x.pop>=1e7?0:1})+(x.pop>=2e6?' millions':' million')+' d’habitants':(Math.round(x.pop/100)*100).toLocaleString('fr')+' habitants'} (${x.an}), ${x.aire.toLocaleString('fr')} km².</p></div>${bouton('zoom','Monde / Zoom')}</div>${monde('crev',x.id)}</div>`;
+
+const ficheRegion=x=>`<div class="carton avecinfo"><h1 style="color:inherit">${esc(x.nom)}</h1><p style="margin-bottom:10px">Chef-lieu : <b>${esc(x.cap)}</b>. Environ ${x.pop>=1e6?(x.pop/1e6).toLocaleString('fr',{maximumFractionDigits:1})+' millions d’':(Math.round(x.pop/1000)*1000).toLocaleString('fr')+' '}habitants, ${x.km2.toLocaleString('fr')} km². ${x.om?'Région d’outre-mer.':pl(x.deps.length,'département')+' : '+esc(x.deps.join(', '))+'.'}</p>${monde('crev',x.id,S.vise)}${S.vise&&S.vise!=x.id?'<p class="note">En orange : la région que tu as touchée.</p>':''}<p class="carton" style="background:var(--accent);box-shadow:none;margin-top:12px">${esc(x.info)} On y mange ${esc(x.miam)}.</p></div>`;
 
 /* ---------- écrans ---------- */
 const bouton=(a,t,c='',v='')=>`<button data-a="${a}" data-v="${esc(v)}" class="${c}">${t}</button>`;
@@ -260,8 +288,8 @@ ${Object.entries(TH).map(([k,t])=>`<button class="theme" data-a="theme" data-v="
 reglages(){const m=modeDe(),nb=R.nb;return `<div class="rang" style="justify-content:space-between;align-items:center;margin-bottom:14px"><h1>${T().nom} : le match</h1>${bouton('ecran','Retour','','accueil')}</div>
 <div class="carton rang" style="align-items:center;margin-bottom:18px"><h2>Combien de joueurs ?</h2><div style="flex:1 1 320px">${choix('nb',{1:'1',2:'2',3:'3',4:'4'},nb)}</div></div>
 <div class="regl joueurs">${[0,1,2,3].slice(0,nb).map(i=>`<div class="carton"><fieldset><legend><label for="nom${i}">${nb==1?'Joueur':['Premier','Deuxième','Troisième','Quatrième'][i]+' joueur'}</label></legend><input type="text" id="nom${i}" maxlength="14" autocomplete="off" placeholder="Son prénom" value="${esc(R.noms[i])}"><p style="margin:14px 0 6px">Ce qu’il doit deviner</p>${choix('niv',NIV,R.niv[i],i)}</fieldset></div>`).join('')}</div>
-<div class="regl"><div class="carton"><fieldset><legend>Comment on joue ?</legend>${choix('mode',modes(),m)}<p class="note" style="margin-top:10px">${{frere:nb>2?`Un joueur choisit ${T().un} en secret, un autre le devine, et on tourne. La tablette répond aux questions.`:`L’un choisit ${T().un} en secret, l’autre le devine. La tablette répond aux questions.`,tab:`La tablette choisit ${T().un} en secret et répond à celui qui devine.`,drap:'Un drapeau s’affiche, il faut nommer le pays.'}[m]}</p></fieldset></div>
-<div class="carton"><fieldset><legend>Longueur du match</legend>${choix('tours',nb==1?{1:'1 manche',3:'3 manches',5:'5 manches',10:'10 manches'}:{1:'1 chacun',3:'3 chacun',5:'5 chacun',10:'10 chacun'},R.tours)}</fieldset>${T().bonusCarte?`<fieldset style="margin-top:14px"><legend>Bonus carte (+3 points)</legend>${choix('carte',{oui:'Placer le pays sur la carte',non:'Sans'},R.carte?'oui':'non')}</fieldset>`:''}</div></div>
+<div class="regl"><div class="carton"><fieldset><legend>Comment on joue ?</legend>${choix('mode',modes(),m)}<p class="note" style="margin-top:10px">${{frere:nb>2?`Un joueur choisit ${T().un} en secret, un autre le devine, et on tourne. La tablette répond aux questions.`:`L’un choisit ${T().un} en secret, l’autre le devine. La tablette répond aux questions.`,tab:`La tablette choisit ${T().un} en secret et répond à celui qui devine.`,drap:T().regle}[m]}</p></fieldset></div>
+<div class="carton"><fieldset><legend>Longueur du match</legend>${choix('tours',nb==1?{1:'1 manche',3:'3 manches',5:'5 manches',10:'10 manches'}:{1:'1 chacun',3:'3 chacun',5:'5 chacun',10:'10 chacun'},R.tours)}</fieldset>${T().bonusCarte&&!(T().sansBonus&&m=='drap')?`<fieldset style="margin-top:14px"><legend>Bonus carte (+3 points)</legend>${choix('carte',{oui:`Placer ${T().le} sur la carte`,non:'Sans'},R.carte?'oui':'non')}</fieldset>`:''}</div></div>
 <div class="rang mil" style="margin-top:20px">${bouton('debut','Coup d’envoi','go')}</div>`},
 choix(){const c=nom(secretDe());return `<div class="carton centre" style="max-width:900px"><h2>${esc(c)}, choisis ${T().un}</h2><p>${esc(nom(qui()))} ferme les yeux. Niveau : ${NIV[R.niv[qui()]].toLowerCase()}.</p><div class="vign">${S.main.map(id=>{const x=T().liste.find(y=>y.id==id);return `<button data-a="secret" data-v="${id}"><img alt="" src="${T().image(x)}">${esc(x.nom)}${T().detail?`<small>${T().detail(x)}</small>`:''}</button>`}).join('')}</div><div class="rang mil">${bouton('main','En voir d’autres')}${bouton('chercher','Chercher un nom','','secret')}</div></div>`},
 passe(){return `<div class="carton centre"><h2>C’est caché !</h2><p>Donne la tablette à <b>${esc(nom(qui()))}</b>. ${N()>2?'Les autres, gardez':esc(nom(secretDe()))+', garde'} le secret.</p>${bouton('ecran','Je suis prêt','go','questions')}</div>`},
@@ -269,8 +297,8 @@ questions(){const cats=Object.keys(T().q),c=cats[onglet]||cats[0],fait=new Map(S
 <aside class="carton feuille"><div class="compte"><div><p>${esc(nom(qui()))} joue pour</p><span class="gros">${gain()}</span> points</div><div class="balles" aria-label="${3-S.faux.length} propositions restantes">${[0,1,2].map(i=>ballon.replace('<svg','<svg class="'+(i<S.faux.length?'ko':'')+'"')).join('')}</div></div>
 ${bouton('chercher','Je propose '+T().un,'go','propose')}<p class="note">−1 par question, −3 par mauvaise proposition.</p>
 <ol class="liste">${[...S.faux.map(f=>[f,'RATÉ']),...S.posees.slice().reverse().map(x=>[x.t,x.r])].map(x=>`<li><span>${esc(x[0])}</span><b class="${x[1]=='OUI'?'o':x[1]=='NON'||x[1]=='RATÉ'?'n':''}">${x[1]}</b></li>`).join('')||'<li>Pose ta première question.</li>'}</ol>${bouton('abandon',S.sur?'Sûr ? Touche encore pour abandonner':'J’abandonne')}</aside></div>`},
-drapeau(){const p=obj(),ind=[`Il est ${{EU:'en Europe',AF:'en Afrique',AS:'en Asie',AM:'en Amérique',OC:'en Océanie'}[p.cont.split(' ').pop()]}.`,`Sa capitale est ${p.cap.replace(/ \(.*/,'')}.`,`Son nom commence par « ${p.nom[0]} » et fait ${norm(p.nom).replace(/ /g,'').length} lettres.`];return `<div class="terrain"><section class="carton" style="display:grid;place-items:center;min-height:50vh"><img class="drap" alt="Drapeau à deviner" src="${drapeau(p.id)}"></section><aside class="carton feuille"><div class="compte"><div><p>${esc(nom(qui()))} joue pour</p><span class="gros">${gain()}</span> points</div><div class="balles" aria-label="${3-S.faux.length} essais restants">${[0,1,2].map(i=>ballon.replace('<svg','<svg class="'+(i<S.faux.length?'ko':'')+'"')).join('')}</div></div>${bouton('chercher','Je propose un pays','go','propose')}${S.indices<3?bouton('indice','Un indice (−2 points)'):''}<ol class="liste">${ind.slice(0,S.indices).map(x=>`<li>${esc(x)}</li>`).join('')}${S.faux.map(f=>`<li><span>${esc(f)}</span><b class="n">RATÉ</b></li>`).join('')}</ol>${bouton('abandon',S.sur?'Sûr ? Touche encore pour abandonner':'J’abandonne')}</aside></div>`},
-carte(){return `<div class="carton"><div class="rang" style="justify-content:space-between;align-items:center;margin-bottom:12px"><div><h2>Où se trouve : ${esc(obj().nom)} ?</h2><p>Touche la carte une fois pour t’approcher, puis touche le pays.</p></div><div class="rang">${bouton('dezoom','Voir le monde')}${bouton('passer','Je ne sais pas')}</div></div>${monde('cjeu')}</div>`},
+drapeau(){const p=obj(),ind=T().indices(p);return `<div class="terrain"><section class="carton" style="display:grid;place-items:center;min-height:50vh">${T().montre(p)}</section><aside class="carton feuille"><div class="compte"><div><p>${esc(nom(qui()))} joue pour</p><span class="gros">${gain()}</span> points</div><div class="balles" aria-label="${3-S.faux.length} essais restants">${[0,1,2].map(i=>ballon.replace('<svg','<svg class="'+(i<S.faux.length?'ko':'')+'"')).join('')}</div></div>${bouton('chercher','Je propose '+T().un,'go','propose')}${S.indices<3?bouton('indice','Un indice (−2 points)'):''}<ol class="liste">${ind.slice(0,S.indices).map(x=>`<li>${esc(x)}</li>`).join('')}${S.faux.map(f=>`<li><span>${esc(f)}</span><b class="n">RATÉ</b></li>`).join('')}</ol>${bouton('abandon',S.sur?'Sûr ? Touche encore pour abandonner':'J’abandonne')}</aside></div>`},
+carte(){return `<div class="carton"><div class="rang" style="justify-content:space-between;align-items:center;margin-bottom:12px"><div><h2>Où se trouve : ${esc(obj().nom)} ?</h2><p>${T().direct?`Touche ${T().le} sur la carte, puis valide. L’outre-mer est dans les cadres.`:`Touche la carte une fois pour t’approcher, puis touche ${T().le}.`}</p></div><div class="rang">${T().direct?'<button data-a="place" class="go" disabled>C’est là !</button>':bouton('dezoom',T().tout)}${bouton('passer','Je ne sais pas')}</div></div>${monde('cjeu')}</div>`},
 revele(){const t=T(),g=S.trouve;return `<div class="rang" style="justify-content:space-between;align-items:center;margin-bottom:12px"><p class="verdict">${g?t.bravo+'+'+S.pts+(S.bonus?' et +'+S.bonus+' bonus carte':''):t.rate}</p>${bouton('suite',S.m+1<total()?'Manche suivante':'Fin du match','go')}</div>`+t.fiche(obj())},
 fin(){const bas=`<div class="rang mil">${bouton('debut',N()==1?'Rejouer':'La revanche','go')}${bouton('ecran','Palmarès','sombre','palmares')}${bouton('ecran','Accueil','','accueil')}</div></div>`;
 if(N()==1){const s=S.suivi[0],k=s.filter(x=>x!==null).length;return `<div class="carton centre"><h1 style="color:inherit">${k?'Bravo':'Fin du match'}, ${esc(nom(0))} !</h1><p class="gros">${pl(S.score[0],'point')}</p><p>${k} ${k>1?'trouvés':'trouvé'} sur ${s.length}</p>${bas}`}
@@ -288,22 +316,22 @@ function dessine(){
   const enJeu=['choix','passe','questions','drapeau','carte','revele'].includes(S.ecran);
   $('#tete').innerHTML=enJeu?`<div class="score${N()>2?' serre':''}">${N()==2?`<span class="${qui()==0?'moi':''}">${esc(nom(0))}</span><b>${S.score[0]}</b><b>${S.score[1]}</b><span class="${qui()==1?'moi':''}">${esc(nom(1))}</span>`:tous().map(i=>`<span class="${qui()==i?'moi':''}">${esc(nom(i))} <b>${S.score[i]}</b></span>`).join('')}</div><span>Manche ${S.m+1} sur ${total()}${N()>1?` : ${esc(nom(qui()))} devine`:''}</span><button data-a="quitter">${S.quit?'Sûr ? Touche encore':'Quitter'}</button>`:`<span class="cond" style="font-size:24px">${S.ecran=='accueil'||!S.theme?Object.values(TH).map(t=>t.nom).join(', '):T().nom}</span>`;
   jeu.innerHTML=E[S.ecran]();
-  if(S.ecran=='revele'&&T().bonusCarte)montreCarte(true);
+  if(S.ecran=='revele'&&T().bonusCarte)montreCarte(!T().direct);
   if(S.ecran=='revele'&&S.trouve&&!S.fete){S.fete=1;garde();confettis(40)}
   if(S.ecran=='fin')confettis(70);
 }
 let zoome=false;
-function montreCarte(z){const s=$('#crev'),p=obj(),tout=[0,0,CARTE.w,CARTE.h],a=s.getAttribute('viewBox').split(' ').map(Number),d=z?vueDe(p.id):tout;zoome=z;s.querySelector('g').innerHTML='';clearTimeout(minuterie);minuterie=setTimeout(()=>s.isConnected&&glisse(s,a,d,()=>marque(s,p,d[2],S.touche)),z?700:0)}
+function montreCarte(z){const s=$('#crev'),p=obj(),C=T().fond,tout=[0,0,C.w,C.h],a=s.getAttribute('viewBox').split(' ').map(Number),d=z?vueDe(p.id):tout;zoome=z;s.querySelector('g').innerHTML='';clearTimeout(minuterie);minuterie=setTimeout(()=>s.isConnected&&glisse(s,a,d,()=>marque(s,p,T().direct?1000:d[2],S.touche)),z?700:0)}
 function confettis(k){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<k;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}vw;background:${hasard(['#ffd21f','#d3222a','#fff','#1658b5'])};animation-delay:${Math.random()}s`;document.body.append(c);setTimeout(()=>c.remove(),4200)}}
 
 /* ---------- déroulement ---------- */
-function tire(k){const vus=new Set(lire('vus_'+S.theme,[])),p=pool();let l=p.filter(x=>!vus.has(x.id));if(l.length<k)l=p;return melange(l).slice(0,k).map(x=>x.id)}
+function tire(k){const vus=new Set(lire('vus_'+S.theme,[])),p=pool();/* peu de fiches : on n’écarte que les dernières vues */if(p.length<80){const d=lire('vus_'+S.theme,[]).filter(i=>p.some(x=>x.id==i)).slice(-(p.length>>1));vus.clear();d.forEach(i=>vus.add(i))}let l=p.filter(x=>!vus.has(x.id));if(l.length<k)l=p;return melange(l).slice(0,k).map(x=>x.id)}
 function retiens(id){const v=lire('vus_'+S.theme,[]);v.push(id);ecrire('vus_'+S.theme,v.slice(-40))}
-function manche(){Object.assign(S,{posees:[],faux:[],indices:0,bonus:0,pts:0,trouve:false,touche:null,fete:0,sur:0,quit:0,secret:null});onglet=0;
+function manche(){Object.assign(S,{posees:[],faux:[],indices:0,bonus:0,pts:0,trouve:false,touche:null,vise:null,fete:0,sur:0,quit:0,secret:null});onglet=0;
   if(S.mode=='frere')va('choix',{main:tire(8)});else{S.secret=tire(1)[0];retiens(S.secret);va(S.mode=='drap'?'drapeau':'questions')}}
 function debut(){const k=R.nb;S={theme:S.theme,mode:modeDe(),nb:k,m:0,score:Array(k).fill(0),premier:Math.floor(Math.random()*k),suivi:Array.from({length:k},()=>[])};manche()}
 function finManche(ok){if(ok&&T().cartes){const a=lire('album',{});a[S.secret]=(a[S.secret]||0)+1;ecrire('album',a);S.neuf=a[S.secret]==1}S.trouve=ok;S.pts=ok?gain():0;S.score[qui()]+=S.pts;S.suivi[qui()].push(ok?(S.mode=='drap'?-1:S.posees.filter(x=>x.c).length):null);
-  if(T().bonusCarte&&R.carte&&ok)va('carte');else va('revele')}
+  if(T().bonusCarte&&R.carte&&ok&&!(T().sansBonus&&S.mode=='drap'))va('carte');else va('revele')}
 const gagnants=()=>{const h=Math.max(...S.score);return tous().filter(i=>S.score[i]==h)};
 function finMatch(){const st=lire('stats',{}),g=gagnants();tous().forEach(i=>{const k=norm(nom(i)),x=st[k]||={nom:nom(i),m:0,v:0,n:0,pts:0,ok:0,man:0,rec:null};x.m++;x.pts+=S.score[i];if(N()>1&&g.includes(i))g.length>1?x.n++:x.v++;
   S.suivi[i].forEach(q=>{x.man++;if(q!==null){x.ok++;if(q>=0&&(x.rec===null||q<x.rec))x.rec=q}})});ecrire('stats',st);va('fin')}
@@ -330,7 +358,8 @@ const A={
  abandon(){if(S.sur)return finManche(false);S.sur=1;dessine()},
  quitter(){if(S.quit){S={};va('accueil')}else{S.quit=1;dessine();setTimeout(()=>{if(S.quit){S.quit=0;const b4=$('[data-a=quitter]');if(b4)b4.textContent='Quitter'}},3000)}},
  suite(){clearTimeout(minuterie);if(S.m+1<total()){S.m++;manche()}else finMatch()},
- zoom(){montreCarte(!zoome)}, dezoom(){$('#cjeu').setAttribute('viewBox',`0 0 ${CARTE.w} ${CARTE.h}`);pres=false}, passer(){pres=false;va('revele')},
+ zoom(){montreCarte(!zoome)}, dezoom(){$('#cjeu').setAttribute('viewBox',`0 0 ${CARTE.w} ${CARTE.h}`);pres=false}, passer(){pres=false;S.vise=null;va('revele')},
+ place(){if(!S.vise)return;if(S.vise==S.secret){S.bonus=3;S.score[qui()]+=3}va('revele')},
  raz(){if(S.sur){ecrire('stats',{});S.sur=0}else S.sur=1;dessine()},
  sauve(){sauvegarde()}, restaure(){restaure()},
  rayon(v){S.rayon=v;S.page=null;garde();dessine()}, page(v){S.page=v;garde();dessine()},
@@ -342,6 +371,7 @@ const rafraichit=()=>{if(neuve&&S.ecran=='accueil'&&!dlg.open)location.reload()}
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-a]');if(c&&!c.disabled)return A[c.dataset.a]?.(c.dataset.v,c.dataset.x);
   const s=e.target.closest('#cjeu');if(!s)return;
+  if(T().direct){const v=e.target.dataset.p;if(!v)return;S.vise=v;s.querySelectorAll('path[data-p]').forEach(p=>p.classList.toggle('vise',p.dataset.p==v));$('[data-a=place]').disabled=false;return}
   const m=s.getScreenCTM().inverse(),pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);
   if(!pres){const w=520,h=260;glisse(s,s.getAttribute('viewBox').split(' ').map(Number),[pt.x-w/2,pt.y-h/2,w,h]);pres=true;return}
   const k=CARTE.p.find(x=>x[0]==S.secret),b5=k[2],petit=Math.max(b5[2]-b5[0],b5[3]-b5[1])<14,ok=e.target.dataset.p==S.secret||(petit&&Math.hypot(pt.x-k[3][0],pt.y-k[3][1])<20);

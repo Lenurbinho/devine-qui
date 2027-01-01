@@ -15,6 +15,7 @@ Jeu de devinettes en français pour deux enfants sur tablette Galaxy (Chrome, pa
 - `photos.js` : une ligne par joueur (`u` adresse, `f` fichier Commons, `a` auteur, `l` et `lu` licence, `c` cadrage facultatif : zoom, centre x %, centre y %). Sans ligne, ou sans internet, la carte montre le maillot. Regarder chaque nouvelle photo à l'écran avant de la garder : bon joueur, visage visible.
 - `sportifs.js` : 391 sportifs hors football, une ligne par personne, format en tête de fichier. Faits relevés sur Wikipédia et Wikidata au 1er janvier 2027 ; aucun robot ne les met à jour. `photos-sportifs.js` : leurs photos, mêmes règles que `photos.js`. `outils/test-sportifs.cjs` : un match de sportifs et l'album.
 - `pays.js`, `drapeaux.js`, `carte.js` : 196 pays, drapeaux (flag-icons, MIT), carte Natural Earth (domaine public).
+- `france.js` : 18 régions (fiches et carte), fabriqué par `outils/construire-france.cjs` : corriger les textes dans ce script, puis le relancer. Contours IGN Admin Express (licence ouverte), populations INSEE, pays voisins Natural Earth. `outils/test-france.cjs` : la carte, les questions et la région à toucher.
 - `sw.js`, `manifest.json` : installation sur la tablette et jeu hors ligne.
 
 ## L'album
@@ -34,7 +35,7 @@ Le dépôt est public : jamais de prénom, d'âge ou de photo des enfants, ni da
 ## Façon de travailler
 1. Partir de `main` à jour (`git pull` : le robot y écrit la nuit) et créer une branche.
 2. Une seule étape de la feuille de route à la fois.
-3. Contrôler : `npm install` la première fois, puis `npm run verifier` (immédiat) `npm run partie`, `npm run joueurs`, `npm run sportifs` et `npm run sauvegarde` (Chrome), qui peuvent tourner en même temps. Regarder les captures.
+3. Contrôler : `npm install` la première fois, puis `npm run verifier` (immédiat) `npm run partie`, `npm run joueurs`, `npm run sportifs`, `npm run france` et `npm run sauvegarde` (Chrome), qui peuvent tourner en même temps. Regarder les captures.
 4. Mettre à jour la feuille de route, et ajouter à `HISTORIQUE.md` la demande et les choix faits.
 5. Fusionner dans `main` met le jeu en ligne pour les enfants : demander l'accord du propriétaire avant.
 

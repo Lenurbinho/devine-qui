@@ -36,11 +36,14 @@ Un objet `{ 'Onglet': [ ['Question ?', x => réponse], … ] }`.
 | `page(x)`, `onglet(k)` | rangement de l'album : clé de page, et texte de son bouton |
 | `cache(x)` | indice écrit sur une carte à trouver |
 | `detail(x)` | facultatif : précision sous le nom quand on choisit en secret |
-| `bonusCarte: true` | placer le pays sur la carte du monde (`CARTE`) |
+| `bonusCarte: true`, `fond` | placer la réponse sur une carte, au format de `CARTE` ou de `FRANCE` (tracé, cadre, point, encart) |
+| `direct: true` | carte sans zoom : un toucher choisit, le bouton « C'est là ! » valide |
+| `regle`, `montre(x)`, `indices(x)` | façon de jouer `drap` : une image s'affiche, il faut nommer ; trois indices |
+| `sansBonus: true` | pas de bonus carte dans la façon `drap`, qui montre déjà la réponse sur la carte |
 
 2. Les couleurs : `body.montheme{--fond1…}`, sur le modèle de `body.pays`.
 3. Une fiche à cartes a aussi `nat` (codes de `NAT`, pour le drapeau et les couleurs), `wiki` et `info`. Les `id` sont communs à tout l'album : les préfixer (`sport-…`). `ficheCarte(x, lignes)` dessine la révélation.
-4. La carte de France demandera son propre fond : `monde`, `vueDe`, `marque` et le clic sur `#cjeu` lisent `CARTE`.
+4. `monde`, `marque` et le clic sur `#cjeu` lisent `T().fond`. Seul `vueDe` (zoom) ne connaît que la carte du monde.
 
 ## 5. Contrôler
 1. `npm run verifier` parcourt tout seul les thèmes de `TH`, mais il faut ajouter le nouveau fichier de données dans sa liste, et ses règles de forme.
@@ -51,4 +54,4 @@ Un objet `{ 'Onglet': [ ['Question ?', x => réponse], … ] }`.
 ## Particularités prévues
 **Sportifs (fait).** Le robot ne suit que le foot. Questions stables (sport, pays, époque, titres olympiques, sport individuel ou collectif) à « dans quelle équipe en ce moment ? ».
 
-**France.** Régions, puis départements, puis villes : trois listes, une seule carte. La carte du monde est trop grossière : il faut un fond de France séparé (contours IGN Admin Express, licence ouverte), avec l'outre-mer en encarts. Le bonus carte fonctionne déjà avec le principe « tracé, cadre, point ».
+**France.** Régions faites. Départements, puis villes : réutiliser `outils/construire-france.cjs` (projection, encarts, voisins). Les départements de la petite couronne sont trop petits pour le doigt : prévoir un encart Île-de-France.
