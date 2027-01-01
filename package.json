@@ -1,0 +1,14 @@
+{
+  "name": "devine-qui",
+  "private": true,
+  "description": "Outils de contrôle seulement : le jeu lui-même n'a besoin d'aucune installation.",
+  "scripts": {
+    "verifier": "node outils/verifier.cjs && node maj/test.mjs",
+    "partie": "node outils/test-partie.cjs",
+    "sauvegarde": "node outils/test-sauvegarde.cjs",
+    "test": "npm run verifier && npm run partie && npm run sauvegarde"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

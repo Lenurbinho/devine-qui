@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 const UA={'User-Agent':'devine-qui/1.0 (https://github.com/Lenurbinho/devine-qui)'};
 const jour=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
-const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim();
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/ł/g,'l').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim();
 const lots=(t,n)=>Array.from({length:Math.ceil(t.length/n)},(_,i)=>t.slice(i*n,i*n+n));
 
 /* ---- lecture de Wikipédia ---- */

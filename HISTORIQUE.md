@@ -28,3 +28,32 @@ Le dépôt est public : les prénoms et âges des enfants ont été retirés. Le
 **Pourquoi pas Transfermarkt :** le site interdit la lecture automatique. Wikipédia a une API officielle prévue pour ça.
 
 **Photos :** Claude n'intègre pas de photos de personnes réelles trouvées sur le web, ni en copie ni en lien. La carte affiche le maillot, et la famille ajoute ses propres photos, qui restent sur la tablette.
+
+## 4. Reprise du projet
+> Lis HISTORIQUE.md et on continue. Crée tous les documents et instructions nécessaires pour avancer efficacement. Le jeu est à destination de mes 2 grands et sera mis sur ma tablette.
+
+**Livré :** feuille de route, mode d'emploi pour la tablette, mode d'emploi pour ajouter un thème, méthode de travail dans `CLAUDE.md`, contrôle automatique des fiches et des questions, test de partie utilisable sur Windows.
+
+**Corrigé :** après plusieurs mises à jour, la tablette sans internet pouvait rouvrir une ancienne version du jeu.
+
+## 5. Sauvegarde et joueurs identiques
+> Améliore d'abord : sauvegarde du palmarès et question Iniesta/Xavi/Busquets, sans mise en ligne.
+
+**Livré :** boutons « Sauvegarder » et « Restaurer » sur l'écran Palmarès, questions « Connu avec le numéro 8 ? » et « A gagné plusieurs Euros ? ».
+
+**Choix :** la restauration remplace palmarès, album et réglages après confirmation, mais n'efface aucune photo dont la sauvegarde n'a pas de version.
+
+## 6. Beaucoup plus de joueurs, photos et cartes
+> Rajoute des anciens Lyonnais. Je veux beaucoup de joueurs, actuels comme légendes : listes des Ballons d'Or et des Golden Boy de ces dernières années, équipes « légendes » des jeux FC 26 et FC 25. Y a-t-il une possibilité de trouver des photos pour les cartes ?
+>
+> J'insiste pour les photos, il doit bien y avoir des banques d'images de portraits de joueurs libres de droit ?
+>
+> Fais en sorte que les cartes s'inspirent de la charte graphique des cartes Panini, et qu'elles aient toutes une cohérence graphique entre elles.
+
+**Livré :** 154 joueurs de plus (395 au total), 394 photos, un seul modèle pour toutes les cartes.
+
+**Photos :** la règle de la partie 3 est remplacée. Les photos viennent de Wikimedia Commons, sous licence libre, avec l'auteur et la licence sous la carte ouverte. Elles sont affichées depuis Commons, sans copie dans le dépôt. Les photos de la famille passent avant.
+
+**Cartes :** l'esprit des vignettes de collection, sans le nom ni le logo Panini.
+
+**Choix :** les légendes féminines de FC 25 et FC 26 ne sont pas dans le jeu, car les questions et les titres sont écrits pour le foot masculin. Le pied fort inconnu vaut « ? » : la question est offerte.

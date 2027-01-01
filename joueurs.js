@@ -4,11 +4,11 @@
 // | titres (M = Coupe du monde, C = Ligue des champions, B = Ballon d'Or, E = Euro) | niveau 1 2 3 | numéro | anecdote | page Wikipédia si différente du nom
 window.DATE_DONNEES = "1er janvier 2027";
 window.CLUBS = {
-  L1: "Monaco,PSG,Rennes,Lyon,Marseille,Nice,Saint-Étienne,Bordeaux,Lille,Montpellier,Toulouse,Reims,Guingamp,Caen,Cannes,Nancy,Metz,Auxerre,Nîmes,Nantes,Strasbourg,Lens,Troyes,Bastia,Valenciennes,Angers,Racing Paris",
-  LL: "Real Madrid,FC Barcelone,Atlético de Madrid,Real Sociedad,Alavés,Séville,Getafe,Villarreal,Athletic Bilbao,Betis,Valence,Eibar,Gérone,La Corogne,Levante,Rayo Vallecano,Celta Vigo,Hércules,Real Saragosse,Espanyol,Majorque,Valladolid",
-  PL: "Leicester,Chelsea,Manchester United,Manchester City,Crystal Palace,Liverpool,Arsenal,Tottenham,Aston Villa,Wolverhampton,Leeds,West Ham,Southampton,Brighton,Brentford,Blackburn,Everton,West Bromwich,Newcastle,Nottingham Forest,Bolton,Fulham,Stoke City,Queens Park Rangers",
-  SA: "Juventus,AC Milan,Inter Milan,Palerme,AS Rome,Udinese,Sampdoria,Naples,Fiorentina,Salernitana,Parme,Côme,Lazio Rome,Brescia,Bologne,Atalanta,Vicence,Pérouse,Vérone,Torino",
-  BL: "Borussia Dortmund,Bayern Munich,RB Leipzig,Mönchengladbach,Eintracht Francfort,Bayer Leverkusen,Werder Brême,Wolfsburg,Schalke 04,Stuttgart,Hambourg,Kaiserslautern,Karlsruhe"
+  L1: "Monaco,PSG,Rennes,Lyon,Marseille,Nice,Saint-Étienne,Bordeaux,Lille,Montpellier,Toulouse,Reims,Guingamp,Caen,Cannes,Nancy,Metz,Auxerre,Nîmes,Nantes,Strasbourg,Lens,Troyes,Bastia,Valenciennes,Angers,Racing Paris,Brest,Amiens,Dijon,Lorient,Le Mans,Toulon,Évian,Le Havre",
+  LL: "Real Madrid,FC Barcelone,Atlético de Madrid,Real Sociedad,Alavés,Séville,Getafe,Villarreal,Athletic Bilbao,Betis,Valence,Eibar,Gérone,La Corogne,Levante,Rayo Vallecano,Celta Vigo,Hércules,Real Saragosse,Espanyol,Majorque,Valladolid,Málaga,Leganés",
+  PL: "Leicester,Chelsea,Manchester United,Manchester City,Crystal Palace,Liverpool,Arsenal,Tottenham,Aston Villa,Wolverhampton,Leeds,West Ham,Southampton,Brighton,Brentford,Blackburn,Everton,West Bromwich,Newcastle,Nottingham Forest,Bolton,Fulham,Stoke City,Queens Park Rangers,Portsmouth,Sunderland,Coventry,Bournemouth,Swansea,Watford,Burnley",
+  SA: "Juventus,AC Milan,Inter Milan,Palerme,AS Rome,Udinese,Sampdoria,Naples,Fiorentina,Salernitana,Parme,Côme,Lazio Rome,Brescia,Bologne,Atalanta,Vicence,Pérouse,Vérone,Torino,Cagliari,Genoa,Cremonese,Lecce,Empoli,Bari",
+  BL: "Borussia Dortmund,Bayern Munich,RB Leipzig,Mönchengladbach,Eintracht Francfort,Bayer Leverkusen,Werder Brême,Wolfsburg,Schalke 04,Stuttgart,Hambourg,Kaiserslautern,Karlsruhe,Cologne,Nuremberg,Hertha Berlin,Mayence,Hansa Rostock"
 };
 window.JOUEURS_TXT = `
 Kylian Mbappé|fr|A|1998|D|Monaco,PSG,Real Madrid|*|M18|1|10|Il a marqué un triplé en finale de la Coupe du monde 2022.
@@ -252,4 +252,158 @@ Park Ji-sung|kr|M|1981|D|PSV Eindhoven,Manchester United,Queens Park Rangers|-|C
 Roy Keane|ie|M|1971|D|Nottingham Forest,Manchester United,Celtic Glasgow|-|C99|3|16|Le capitaine le plus redouté d'Angleterre.
 José Luis Chilavert|py|G|1965|G|Real Saragosse,Vélez Sarsfield,Strasbourg|-||3|1|Un gardien qui tirait les coups francs et les penaltys !
 Davor Šuker|hr|A|1968|G|Séville,Real Madrid,Arsenal,West Ham|-|C98|3|9|Meilleur buteur du Mondial 1998.
+Alexandre Lacazette|fr|A|1991|D|Lyon,Arsenal,Neom|*||1|10|Formé à l'OL, il y est revenu en 2022 et y a dépassé les 200 buts.
+Nabil Fekir|fr|MA|1993|G|Lyon,Betis,Al Jazira,Abha|*|M18|2|18|Capitaine de l'OL, champion du monde en 2018.
+Corentin Tolisso|fr|M|1994|D|Bayern Munich,Lyon|*|M18 C20|2|8|Formé à Lyon, il y est revenu après cinq saisons au Bayern.
+Samuel Umtiti|fr|D|1993|G|Lyon,FC Barcelone,Lecce,Lille|-|M18|2|23|Seul buteur de la demi-finale du Mondial 2018 contre la Belgique.
+Memphis Depay|nl|A|1994|D|PSV Eindhoven,Manchester United,Lyon,FC Barcelone,Atlético de Madrid,Corinthians|*||2|10|Meilleur buteur de l'histoire des Pays-Bas.
+Bruno Guimarães|br|M|1997|D|Athletico Paranaense,Lyon,Newcastle,Arsenal|*||2|39|Il a porté le 39 à Lyon comme à Newcastle.
+Lucas Paquetá|br|M|1997|G|AC Milan,Lyon,West Ham,Flamengo|*||2|10|Il est retourné dans son club formateur, Flamengo.
+Ferland Mendy|fr|D|1995|G|Le Havre,Lyon,Real Madrid|*|C22,24|2|23|Deux Ligues des champions gagnées avec le Real Madrid.
+Anthony Lopes|pt|G|1990|G|Lyon,Nantes,Angers|*|E16|2|1|Presque 500 matchs dans le but de l'OL.
+Miralem Pjanić|ba|M|1990|D|Metz,Lyon,AS Rome,Juventus,FC Barcelone,Beşiktaş|-||2|5|Spécialiste des coups francs, il a grandi au Luxembourg.
+Sonny Anderson|br|A|1970|?|Marseille,Monaco,FC Barcelone,Lyon,Villarreal|-||3|9|Trois fois meilleur buteur du championnat de France.
+Cris|br|D|1977|?|Cruzeiro,Bayer Leverkusen,Lyon,Galatasaray|-||3|3|Surnommé « le policier » pour son autorité en défense.|Cris (football, 1977)
+Grégory Coupet|fr|G|1972|D|Saint-Étienne,Lyon,Atlético de Madrid,PSG|-||2|1|Sept fois champion de France avec Lyon.
+Sidney Govou|fr|A|1979|D|Lyon,Panathinaïkos,Évian|-||2|14|Sept titres de champion de France, tous avec Lyon.
+Florent Malouda|fr|A|1980|G|Guingamp,Lyon,Chelsea,Trabzonspor,Metz|-|C12|2|15|Né en Guyane, champion de France puis d'Angleterre.
+Mahamadou Diarra|ml|M|1981|?|Vitesse Arnhem,Lyon,Real Madrid,Monaco,Fulham|-||3|6|Ancien capitaine du Mali, surnommé « Djila ».
+Éric Abidal|fr|D|1979|G|Monaco,Lille,Lyon,FC Barcelone,Olympiakos|-|C09,11|2|22|Il a soulevé la Ligue des champions 2011, deux mois après une opération.
+Jérémy Toulalan|fr|M|1983|?|Nantes,Lyon,Málaga,Monaco,Bordeaux|-||3|28|Milieu défensif, il pouvait aussi jouer en défense centrale.
+Hatem Ben Arfa|fr|MA|1987|G|Lyon,Marseille,Newcastle,Nice,PSG,Rennes,Valladolid,Bordeaux,Lille|-||2|10|L'un des plus grands dribbleurs de sa génération.
+Lisandro López|ar|A|1983|D|Porto,Lyon,Racing Club|-||3|9|Surnommé « Licha », meilleur joueur de Ligue 1 en 2010.|Lisandro López (football, 1983)
+Sylvain Wiltord|fr|A|1974|D|Rennes,Bordeaux,Arsenal,Lyon,Marseille,Metz|-|E00|2|11|Il a égalisé à la dernière minute de la finale de l'Euro 2000.
+Bafétimbi Gomis|fr|A|1985|D|Saint-Étienne,Lyon,Swansea,Marseille,Galatasaray,Al-Hilal|-||2|18|Il fêtait ses buts en imitant une panthère.
+Edmílson|br|MD|1976|?|São Paulo,Lyon,FC Barcelone,Villarreal,Real Saragosse|-|M02 C06|3|15|Un retourné acrobatique au Mondial 2002, qu'il a gagné.
+Yoann Gourcuff|fr|M|1986|D|Rennes,AC Milan,Bordeaux,Lyon,Dijon|-|C07|2|8|Champion de France avec Bordeaux en 2009.
+Willian Pacho|ec|D|2001|G|Anvers,Eintracht Francfort,PSG|*|C25,26|1|51|Premier Équatorien à avoir gagné la Ligue des champions.
+Gabriel Magalhães|br|D|1997|G|Lille,Arsenal|*||2|6|Un défenseur qui marque beaucoup de la tête sur corner.|Gabriel (football, 1997)
+Julián Quiñones|mx|A|1997|D|Tigres,Atlas,Club América,Al-Qadsiah|*||3|33|Né en Colombie, il joue pour le Mexique.
+Scott McTominay|gb-sct|M|1996|2|Manchester United,Naples|*||2|8|Champion d'Italie avec Naples dès sa première saison, en 2025.
+Serhou Guirassy|gn|A|1996|D|Lille,Cologne,Amiens,Rennes,Stuttgart,Borussia Dortmund|*||2|9|Né à Arles, il joue pour la Guinée.
+Alexis Mac Allister|ar|M|1998|D|Brighton,Liverpool|*|M22|2|10|Son père et ses deux frères ont aussi été footballeurs professionnels.
+Denzel Dumfries|nl|D|1996|D|PSV Eindhoven,Inter Milan,Real Madrid|*||2|2|Un arrière droit souvent buteur.
+Dani Olmo|es|MA|1998|D|Dinamo Zagreb,RB Leipzig,FC Barcelone|*|M26 E24|1|20|Il a sauvé l'Espagne sur sa ligne en finale de l'Euro 2024.
+Granit Xhaka|ch|M|1992|G|Bâle,Mönchengladbach,Arsenal,Bayer Leverkusen,Sunderland|*||2|34|Il a affronté son frère Taulant à l'Euro 2016.
+Alejandro Grimaldo|es|D|1995|G|Benfica,Bayer Leverkusen,Atlético de Madrid|*|M26 E24|2|20|Champion d'Allemagne invaincu avec Leverkusen en 2024.|Álex Grimaldo
+Rúben Dias|pt|D|1997|D|Benfica,Manchester City|*|C23|2|3|Élu meilleur joueur de Premier League par les journalistes en 2021.
+Ademola Lookman|ng|A|1997|D|Everton,RB Leipzig,Fulham,Leicester,Atalanta,Atlético de Madrid|*||2|11|Un triplé en finale de la Ligue Europa 2024.
+Mats Hummels|de|D|1988|D|Bayern Munich,Borussia Dortmund,AS Rome|-|M14|2|5|Son but de la tête a éliminé la France au Mondial 2014.
+Artem Dovbyk|ua|A|1997|G|Dnipro,Gérone,AS Rome,Bologne|*||3|9|Meilleur buteur du championnat d'Espagne en 2024 avec Gérone.
+Hakan Çalhanoğlu|tr|M|1994|D|Hambourg,Bayer Leverkusen,AC Milan,Inter Milan|*||2|20|Né en Allemagne, il est redoutable sur penalty.
+André Onana|cm|G|1996|D|Ajax Amsterdam,Inter Milan,Manchester United,Trabzonspor|*||2|24|Passé par l'académie de Samuel Eto'o, puis par celle du Barça.
+Joško Gvardiol|hr|D|2002|G|Dinamo Zagreb,RB Leipzig,Manchester City|*||2|24|Il jouait avec un masque au Mondial 2022.
+Yassine Bounou|ma|G|1991|G|Atlético de Madrid,Gérone,Séville,Al-Hilal|*||1|1|« Bono », héros des tirs au but contre l'Espagne au Mondial 2022.
+Nicolò Barella|it|M|1997|D|Cagliari,Inter Milan|*|E21|2|23|Né en Sardaigne, comme le club de ses débuts.
+İlkay Gündoğan|de|M|1990|D|Nuremberg,Borussia Dortmund,Manchester City,FC Barcelone,Galatasaray|*|C23|2|8|Capitaine de Manchester City lors du triplé de 2023.
+Kim Min-jae|kr|D|1996|D|Fenerbahçe,Naples,Bayern Munich|*||2|3|Surnommé « le Monstre », champion d'Italie avec Naples.|Kim Min-jae (football)
+Randal Kolo Muani|fr|A|1998|D|Nantes,Eintracht Francfort,PSG,Tottenham,Juventus|*||1|12|Buteur 44 secondes après son entrée en demi-finale du Mondial 2022.
+João Cancelo|pt|D|1994|D|Benfica,Valence,Inter Milan,Juventus,Manchester City,Bayern Munich,Al-Hilal,FC Barcelone|*|C23|2|7|Un latéral qui a joué dans quatre des cinq grands championnats.
+Fabinho|br|M|1993|D|Real Madrid,Monaco,Liverpool,Al-Ittihad,Trabzonspor|*|C19|2|3|Champion de France avec Monaco en 2017.|Fabinho (football, 1993)
+Rafael Leão|pt|A|1999|D|Sporting Portugal,Lille,AC Milan,Galatasaray|*||1|10|Il a marqué le but le plus rapide de Serie A, après 6 secondes.
+Christopher Nkunku|fr|MA|1997|D|PSG,Chelsea,AC Milan,RB Leipzig|*||2|18|Il fête ses buts en gonflant un ballon.
+Sébastien Haller|ci|A|1994|2|Auxerre,Eintracht Francfort,West Ham,Ajax Amsterdam,Borussia Dortmund,Leganés,Utrecht,Sanfrecce Hiroshima|*||2|9|Guéri d'un cancer, il a marqué le but vainqueur de la CAN 2024.
+Dušan Vlahović|rs|A|2000|G|Partizan Belgrade,Fiorentina,Juventus,Beşiktaş|*||2|9|Il a quitté Belgrade pour Florence à 18 ans.
+Rafael van der Vaart|nl|M|1983|G|Ajax Amsterdam,Hambourg,Real Madrid,Tottenham,Betis|-||3|10|Le tout premier Golden Boy, en 2003.
+Lukas Podolski|de|A|1985|G|Cologne,Bayern Munich,Arsenal,Inter Milan,Galatasaray,Vissel Kobe,Górnik Zabrze|-|M14|2|10|Né en Pologne, célèbre pour sa lourde frappe du gauche.
+Anderson|br|M|1988|?|Grêmio,Porto,Manchester United,Fiorentina,Internacional|-|C08|3|8|Golden Boy 2008, il a marqué son tir au but en finale de Ligue des champions.|Anderson (football, 1988)
+Theo Walcott|en|A|1989|D|Southampton,Arsenal,Everton|-||2|14|Emmené au Mondial 2006 à 17 ans sans avoir joué en Premier League.
+Alexandre Pato|br|A|1989|D|AC Milan,São Paulo,Chelsea,Villarreal,Corinthians,Orlando City|?||2|7|Golden Boy 2009, il a marqué au Camp Nou après 24 secondes.
+Stevan Jovetić|me|A|1989|2|Fiorentina,Manchester City,Inter Milan,Séville,Monaco,Hertha Berlin,AEL Limassol|*||3|8|Meilleur buteur de l'histoire du Monténégro.
+Bojan Krkić|es|A|1990|D|FC Barcelone,AS Rome,AC Milan,Ajax Amsterdam,Stoke City,Mayence,Alavés|-|C09,11|3|9|Buteur en championnat avec le Barça à 17 ans.
+Mario Balotelli|it|A|1990|D|Inter Milan,Manchester City,AC Milan,Liverpool,Nice,Marseille,Brescia,Genoa,Al-Ittifaq|*|C10|1|45|Son tee-shirt « Why always me? » est resté célèbre.
+Jack Wilshere|en|M|1992|G|Arsenal,Bolton,Bournemouth,West Ham|-||3|10|Il a débuté avec Arsenal à 16 ans.
+David de Gea|es|G|1990|D|Atlético de Madrid,Manchester United,Fiorentina|*||1|1|Douze saisons dans le but de Manchester United.
+Mario Götze|de|M|1992|D|Borussia Dortmund,Bayern Munich,PSV Eindhoven,Eintracht Francfort|*|M14|1|10|Son but a donné le Mondial 2014 à l'Allemagne.
+Thiago Alcántara|es|M|1991|D|FC Barcelone,Bayern Munich,Liverpool|-|C11,20|2|6|Son père Mazinho était champion du monde avec le Brésil en 1994.
+Isco|es|M|1992|D|Valence,Málaga,Real Madrid,Séville,Betis|*|C14,16,17,18,22|1|22|Golden Boy 2012, puis cinq Ligues des champions.
+Stephan El Shaarawy|it|A|1992|D|AC Milan,Monaco,AS Rome,Genoa|*||2|92|Surnommé « le Pharaon », son père est égyptien.
+Julian Draxler|de|MA|1993|2|Schalke 04,Wolfsburg,PSG,Benfica,Al Ahli Doha|*|M14|2|23|Il a débuté en Bundesliga à 17 ans.
+Raheem Sterling|en|A|1994|D|Liverpool,Manchester City,Chelsea,Arsenal,Feyenoord|?||1|7|Né en Jamaïque, il a grandi tout près du stade de Wembley.
+Divock Origi|be|A|1995|D|Lille,Liverpool,Wolfsburg,AC Milan,Nottingham Forest|-|C19|2|27|Il a éliminé le Barça avec un doublé à Anfield en 2019.
+Anthony Martial|fr|A|1995|D|Lyon,Monaco,Manchester United,Séville,AEK Athènes,Monterrey|?||1|9|Formé à Lyon, Golden Boy 2015.
+Héctor Bellerín|es|D|1995|D|Arsenal,FC Barcelone,Sporting Portugal,Betis|*||2|2|Un arrière droit connu pour sa vitesse.
+Renato Sanches|pt|M|1997|D|Benfica,Bayern Munich,Swansea,Lille,PSG,AS Rome,Panathinaïkos|?|E16|2|18|Meilleur jeune de l'Euro 2016, à 18 ans.
+Matthijs de Ligt|nl|D|1999|D|Ajax Amsterdam,Juventus,Bayern Munich,Manchester United|*||2|4|Capitaine de l'Ajax à 18 ans, Golden Boy 2018.
+Justin Kluivert|nl|A|1999|2|Ajax Amsterdam,AS Rome,RB Leipzig,Nice,Valence,Bournemouth|*||2|19|Fils de Patrick Kluivert, il a joué dans les cinq grands championnats.
+João Félix|pt|A|1999|D|Benfica,Atlético de Madrid,Chelsea,FC Barcelone,AC Milan,Al-Nassr|*||1|7|Golden Boy 2019, parti à l'Atlético pour plus de 120 millions d'euros.
+Jadon Sancho|en|A|2000|D|Borussia Dortmund,Manchester United,Chelsea,Aston Villa|?||1|7|Parti d'Angleterre à 17 ans pour se révéler à Dortmund.
+Kai Havertz|de|A|1999|G|Bayer Leverkusen,Chelsea,Arsenal|*|C21|1|29|Seul buteur de la finale de la Ligue des champions 2021.
+Ansu Fati|es|A|2002|D|FC Barcelone,Brighton,Monaco|*||2|10|Il a hérité du numéro 10 de Messi au Barça.
+Alphonso Davies|ca|D|2000|G|Vancouver Whitecaps,Bayern Munich|*|C20|1|19|Né dans un camp de réfugiés au Ghana, il joue pour le Canada.
+Kobbie Mainoo|en|M|2005|D|Manchester United|*||2|37|Il a commencé la finale de l'Euro 2024 à 19 ans.
+Lúcio|br|D|1978|D|Bayer Leverkusen,Bayern Munich,Inter Milan,Juventus|-|M02 C10|3|3|Un défenseur qui partait à l'attaque balle au pied.
+Rudi Völler|de|A|1960|?|Werder Brême,AS Rome,Marseille,Bayer Leverkusen|-|M90 C93|3|9|Champion d'Europe avec Marseille, puis sélectionneur de l'Allemagne.
+Jürgen Kohler|de|D|1965|?|Cologne,Bayern Munich,Juventus,Borussia Dortmund|-|M90 C97 E96|3|4|L'un des meilleurs défenseurs du monde dans les années 1990.
+Fernando Morientes|es|A|1976|D|Real Saragosse,Real Madrid,Monaco,Liverpool,Valence,Marseille|-|C98,00,02|3|9|Prêté à Monaco, il y a éliminé le Real Madrid en 2004.
+Gianluca Vialli|it|A|1964|D|Cremonese,Sampdoria,Juventus,Chelsea|-|C96|3|9|Capitaine de la Juventus championne d'Europe en 1996.
+David Ginola|fr|A|1967|?|Toulon,Racing Paris,Brest,PSG,Newcastle,Tottenham,Aston Villa,Everton|-||2|14|Élu meilleur joueur d'Angleterre en 1999.
+Javier Mascherano|ar|MD|1984|D|River Plate,West Ham,Liverpool,FC Barcelone|-|C11,15|2|14|Il a joué quatre Coupes du monde avec l'Argentine.
+Rafael Márquez|mx|D|1979|D|Monaco,FC Barcelone,Vérone|-|C06,09|2|4|Cinq Coupes du monde jouées, toujours comme capitaine.
+Jari Litmanen|fi|M|1971|?|Ajax Amsterdam,FC Barcelone,Liverpool,Hansa Rostock,Fulham|-|C95|3|10|Le plus grand joueur finlandais, 3e du Ballon d'Or 1995.
+Paulo Futre|pt|A|1966|G|Sporting Portugal,Porto,Atlético de Madrid,Benfica,Marseille,AC Milan,West Ham|-|C87|3|10|Deuxième du Ballon d'Or 1987.
+Ricardo Carvalho|pt|D|1978|D|Porto,Chelsea,Real Madrid,Monaco|-|C04 E16|3|6|Champion d'Europe avec le Portugal à 38 ans.
+Diego Milito|ar|A|1979|D|Genoa,Real Saragosse,Inter Milan,Racing Club|-|C10|2|22|Les deux buts de la finale de la Ligue des champions 2010.
+Mario Gómez|de|A|1985|D|Stuttgart,Bayern Munich,Fiorentina,Beşiktaş,Wolfsburg|-|C13|2|33|Meilleur buteur de Bundesliga en 2011.
+Enzo Francescoli|uy|MA|1961|?|River Plate,Racing Paris,Marseille,Cagliari,Torino|-||3|10|L'idole de Zidane, qui a appelé son fils aîné Enzo.
+Maicon|br|D|1981|D|Monaco,Inter Milan,Manchester City,AS Rome|-|C10|2|13|Un but resté célèbre, presque sans angle, au Mondial 2010.|Maicon (football, 1981)
+Antonio Di Natale|it|A|1977|D|Empoli,Udinese|-||3|10|Deux fois meilleur buteur d'Italie, il est resté fidèle à l'Udinese.
+Jaap Stam|nl|D|1972|D|PSV Eindhoven,Manchester United,Lazio Rome,AC Milan,Ajax Amsterdam|-|C99|3|6|Un colosse de 1,91 m, vainqueur du triplé avec Manchester en 1999.
+Iván Córdoba|co|D|1976|D|Atlético Nacional,San Lorenzo,Inter Milan|-|C10|3|2|Il a donné la Copa América 2001 à la Colombie.
+Zé Roberto|br|MD|1974|G|Real Madrid,Bayer Leverkusen,Bayern Munich,Hambourg,Santos,Palmeiras|-|C98|3|11|Il a joué au plus haut niveau jusqu'à 43 ans.|Zé Roberto (football, 1974)
+Tomas Brolin|se|MA|1969|?|Parme,Leeds,Crystal Palace|-||3|11|Vedette de la Suède troisième du Mondial 1994.
+Steve McManaman|en|M|1972|?|Liverpool,Real Madrid,Manchester City|-|C00,02|3|7|Buteur d'une superbe volée en finale de la Ligue des champions 2000.
+Jorge Campos|mx|G|1966|?|Pumas,Atlante,Los Angeles Galaxy,Cruz Azul,Chicago Fire|-||3|1|Ce gardien dessinait ses maillots fluo et jouait parfois attaquant !
+Marek Hamšík|sk|M|1987|2|Brescia,Naples,Trabzonspor|-||2|17|Douze saisons à Naples, avec une célèbre crête.
+Claudio Marchisio|it|M|1986|D|Juventus,Empoli,Zénith Saint-Pétersbourg|-||3|8|Surnommé « le petit prince » à Turin.
+Harry Kewell|au|A|1978|G|Leeds,Liverpool,Galatasaray|-|C05|3|7|Élu meilleur joueur australien de l'histoire en 2012.
+Dimitar Berbatov|bg|A|1981|D|Bayer Leverkusen,Tottenham,Manchester United,Fulham,Monaco|-||2|9|Cinq buts dans le même match avec Manchester United.
+Rui Costa|pt|M|1972|D|Benfica,Fiorentina,AC Milan|-|C03|2|10|Un maestro devenu président de Benfica.|Rui Costa (football)
+Joe Cole|en|M|1981|D|West Ham,Chelsea,Liverpool,Lille,Aston Villa|-||3|10|Un an à Lille, aux côtés du jeune Eden Hazard.
+Landon Donovan|us|A|1982|?|Bayer Leverkusen,Los Angeles Galaxy,Bayern Munich,Everton|-||3|10|La plus grande star du foot américain des années 2000.
+Włodzimierz Smolarek|pl|A|1957|?|Widzew Łódź,Eintracht Francfort,Feyenoord,Utrecht|-||3|11|Troisième du Mondial 1982 ; son fils Ebi a aussi été international.
+Robbie Keane|ie|A|1980|D|Wolverhampton,Coventry,Inter Milan,Leeds,Tottenham,Liverpool,West Ham,Los Angeles Galaxy,Aston Villa|-||2|10|Meilleur buteur de l'histoire de l'Irlande.
+Jerzy Dudek|pl|G|1973|?|Feyenoord,Liverpool,Real Madrid|-|C05|3|1|Héros des tirs au but de la finale 2005, avec ses jambes en caoutchouc.
+Ole Gunnar Solskjær|no|A|1973|D|Molde,Manchester United|-|C99|2|20|Le remplaçant qui a donné la Ligue des champions 1999 à Manchester.
+Freddie Ljungberg|se|M|1977|D|Arsenal,West Ham,Celtic Glasgow|-||3|8|Invaincu en championnat avec Arsenal en 2004.|Fredrik Ljungberg
+Tomáš Rosický|cz|M|1980|D|Sparta Prague,Borussia Dortmund,Arsenal|-||3|7|Surnommé « le petit Mozart ».
+John Arne Riise|no|D|1980|G|Monaco,Liverpool,AS Rome,Fulham|-|C05|3|6|Une frappe du gauche parmi les plus puissantes d'Europe.
+Ludovic Giuly|fr|A|1976|D|Lyon,Monaco,FC Barcelone,AS Rome,PSG,Lorient|-|C06|2|8|Formé à Lyon, capitaine du Monaco finaliste en 2004.
+Jamie Carragher|en|D|1978|?|Liverpool|-|C05|3|23|Plus de 700 matchs, tous avec Liverpool.
+Guti|es|M|1976|G|Real Madrid,Beşiktaş|-|C98,00,02|3|14|Auteur d'une célèbre passe de la talonnette pour Benzema.|Guti (football)
+Ramires|br|M|1987|?|Cruzeiro,Benfica,Chelsea,Palmeiras|-|C12|3|7|Un lob au Camp Nou a envoyé Chelsea en finale en 2012.|Ramires
+Nwankwo Kanu|ng|A|1976|D|Ajax Amsterdam,Inter Milan,Arsenal,West Bromwich,Portsmouth|-|C95|3|25|Champion olympique 1996, opéré du cœur, puis vainqueur avec Arsenal.
+Joan Capdevila|es|D|1978|G|Espanyol,Atlético de Madrid,La Corogne,Villarreal,Benfica|-|M10 E08|3|11|Seul titulaire de la finale 2010 qui ne jouait ni au Barça, ni au Real.
+Dirk Kuyt|nl|A|1980|D|Utrecht,Feyenoord,Liverpool,Fenerbahçe|-||2|18|Un triplé pour offrir le titre à Feyenoord, à son dernier match de championnat.
+Ledley King|en|D|1980|?|Tottenham|-||3|26|Toute sa carrière à Tottenham, presque sans pouvoir s'entraîner à cause d'un genou.
+Tim Cahill|au|M|1979|?|Everton,New York Red Bulls,Melbourne City|-||3|4|Il fêtait ses buts en boxant le poteau de corner.
+Gervinho|ci|A|1987|D|Le Mans,Lille,Arsenal,AS Rome,Parme,Trabzonspor|-||2|27|Champion de France avec Lille en 2011.
+Tim Howard|us|G|1979|D|Manchester United,Everton,Colorado Rapids|-||3|24|Quinze arrêts contre la Belgique au Mondial 2014, un record.
+Peter Crouch|en|A|1981|D|Tottenham,Portsmouth,Aston Villa,Southampton,Liverpool,Stoke City,Burnley|-||2|15|Il mesure 2,01 m et fêtait ses buts en dansant le robot.
+Seydou Doumbia|ci|A|1987|2|Young Boys Berne,CSKA Moscou,AS Rome,Newcastle,Sporting Portugal,Gérone|-||3|88|Plusieurs fois meilleur buteur, en Suisse puis en Russie.
+Clint Dempsey|us|A|1983|D|Fulham,Tottenham,Seattle Sounders|-||3|8|Un but 30 secondes après le coup d'envoi au Mondial 2014.
+Carlos Alberto Torres|br|D|1944|?|Fluminense,Santos,Botafogo,Flamengo,New York Cosmos|-|M70|3|4|Capitaine du Brésil 1970, il a marqué le dernier but de la finale.|Carlos Alberto (football, 1944)
+Bobby Moore|en|D|1941|?|West Ham,Fulham|-|M66|2|6|Capitaine de la seule équipe d'Angleterre championne du monde.
+Kenny Dalglish|gb-sct|A|1951|?|Celtic Glasgow,Liverpool|-|C78,81,84|3|7|« King Kenny », trois fois champion d'Europe avec Liverpool.
+Alessandro Nesta|it|D|1976|D|Lazio Rome,AC Milan|-|M06 C03,07|2|13|L'un des défenseurs les plus élégants de l'histoire.
+Jairzinho|br|A|1944|?|Botafogo,Marseille,Cruzeiro|-|M70|3|7|Il a marqué à chaque match du Mondial 1970.
+Emilio Butragueño|es|A|1963|?|Real Madrid,Celaya|-||3|7|Surnommé « le Vautour », quatre buts en un match au Mondial 1986.
+Ruud van Nistelrooy|nl|A|1976|D|PSV Eindhoven,Manchester United,Real Madrid,Hambourg,Málaga|-||2|10|Meilleur buteur aux Pays-Bas, en Angleterre et en Espagne.
+Cha Bum-kun|kr|A|1953|?|Eintracht Francfort,Bayer Leverkusen|-||3|11|Première grande star asiatique en Europe, surnommé « Tscha Boum ».|Cha Bum-geun
+Ronald Koeman|nl|DM|1963|?|Ajax Amsterdam,PSV Eindhoven,FC Barcelone,Feyenoord|-|C88,92 E88|2|4|Un défenseur à plus de 200 buts, grâce à ses coups francs.
+Paul Scholes|en|M|1974|D|Manchester United|-|C99,08|2|18|Toute sa carrière dans un seul club.
+Fernando Hierro|es|DM|1968|D|Valladolid,Real Madrid,Bolton|-|C98,00,02|3|4|Un défenseur qui a marqué plus de 100 buts avec le Real Madrid.
+Patrick Kluivert|nl|A|1976|D|Ajax Amsterdam,AC Milan,FC Barcelone,Newcastle,Valence,PSV Eindhoven,Lille|-|C95|2|9|Il a marqué le but de la finale 1995 à 18 ans.
+Ian Wright|en|A|1963|D|Crystal Palace,Arsenal,West Ham,Celtic Glasgow|-||3|8|Devenu professionnel à presque 22 ans, puis légende d'Arsenal.
+Emmanuel Petit|fr|M|1970|G|Monaco,Arsenal,FC Barcelone,Chelsea|-|M98 E00|2|17|Le troisième but de la finale du Mondial 1998.
+Nemanja Vidić|rs|D|1981|D|Étoile rouge de Belgrade,Spartak Moscou,Manchester United,Inter Milan|-|C08|2|15|Une défense de fer avec Rio Ferdinand à Manchester.
+John Barnes|en|A|1963|G|Watford,Liverpool,Newcastle|-||3|10|Né en Jamaïque, il a traversé toute la défense du Brésil en 1984.|John Barnes (football)
+Gianfranco Zola|it|A|1966|?|Naples,Parme,Chelsea,Cagliari|-||3|25|Il a appris les coups francs avec Maradona à Naples.
+Ian Rush|gb-wls|A|1961|?|Liverpool,Juventus,Leeds,Newcastle|-|C81,84|3|9|Meilleur buteur de l'histoire de Liverpool.
+Juan Sebastián Verón|ar|M|1975|D|Estudiantes,Boca Juniors,Sampdoria,Parme,Lazio Rome,Manchester United,Chelsea,Inter Milan|-||3|11|Surnommé « la petite sorcière », car son père était « la sorcière ».
+Henrik Larsson|se|A|1971|D|Feyenoord,Celtic Glasgow,FC Barcelone,Manchester United|-|C06|2|7|Deux passes décisives en finale de la Ligue des champions 2006.
+Ashley Cole|en|D|1980|G|Arsenal,Chelsea,AS Rome,Los Angeles Galaxy|-|C12|2|3|Plus de 100 sélections avec l'Angleterre, sans aucun but.
+Hernán Crespo|ar|A|1975|D|River Plate,Parme,Lazio Rome,Inter Milan,Chelsea,AC Milan,Genoa|-||2|9|Un doublé en finale de la Ligue des champions 2005… perdue.
+Sol Campbell|en|D|1974|D|Tottenham,Arsenal,Portsmouth,Newcastle|-||3|23|Passé directement de Tottenham à Arsenal, le grand rival.
+Gianluca Zambrotta|it|D|1977|2|Bari,Juventus,FC Barcelone,AC Milan|-|M06|3|19|Champion du monde 2006, il jouait à droite comme à gauche.
 `;

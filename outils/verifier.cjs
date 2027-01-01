@@ -1,0 +1,58 @@
+// Contrôle rapide des données et des questions, sans navigateur : node outils/verifier.cjs
+// Sort en erreur si une fiche est mal formée ou si une question plante.
+const fs=require('fs'),path=require('path'),vm=require('vm');
+const lis=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+const erreurs=[],err=t=>erreurs.push(t);
+
+/* Le début du script de index.html (thèmes, questions) est exécuté tel quel, avec une fausse page. */
+const html=lis('index.html'),deb=html.indexOf('/* ---------- outils'),fin=html.indexOf('/* ---------- état');
+if(deb<0||fin<0)throw Error('Repères « outils » ou « état » introuvables dans index.html');
+const faux={querySelector:()=>null},ctx={document:faux,localStorage:{getItem:()=>null,setItem(){}},console};
+ctx.window=ctx;vm.createContext(ctx);
+for(const f of ['joueurs.js','photos.js','pays.js','drapeaux.js','carte.js'])vm.runInContext(lis(f),ctx,{filename:f});
+vm.runInContext(html.slice(deb,fin)+'\nwindow.TH=TH;window.NAT=NAT;window.ligueDe=ligueDe;window.drapeau=drapeau;',ctx,{filename:'index.html'});
+const {TH,NAT,PAYS,CARTE}=ctx;
+
+/* Fiches des joueurs */
+ctx.JOUEURS_TXT.trim().split('\n').forEach(l=>{
+  const f=l.split('|'),n=f[0];
+  if(f.length<11||f.length>12)err(`${n} : ${f.length} champs au lieu de 11 ou 12`);
+  f[1].split(',').forEach(c=>{if(!NAT[c])err(`${n} : pays inconnu « ${c} »`);else if(!ctx.drapeau(c))err(`${n} : drapeau manquant « ${c} »`)});
+  if(!/^[GDMA]+$/.test(f[2]))err(`${n} : poste « ${f[2]} »`);
+  if(!(+f[3]>1900&&+f[3]<2015))err(`${n} : naissance « ${f[3]} »`);
+  if(!/^[GD2?]$/.test(f[4]))err(`${n} : pied « ${f[4]} »`);
+  if(!/^[*?-]$/.test(f[6]))err(`${n} : statut « ${f[6]} »`);
+  if(f[7]&&!/^([MCBE]\d\d(,\d\d)*)( [MCBE]\d\d(,\d\d)*)*$/.test(f[7]))err(`${n} : titres « ${f[7]} »`);
+  if(!/^[123]$/.test(f[8]))err(`${n} : niveau « ${f[8]} »`);
+  if(!/^\d+$/.test(f[9]))err(`${n} : numéro « ${f[9]} »`);
+  if(!f[10])err(`${n} : anecdote vide`);
+});
+/* Pays */
+PAYS.forEach(p=>{
+  if(!CARTE.p.some(x=>x[0]==p.id))err(`${p.nom} : absent de la carte`);
+  if(!ctx.drapeau(p.id))err(`${p.nom} : drapeau manquant`);
+  if(!p.cap)err(`${p.nom} : capitale vide`);
+});
+/* Questions : chacune est posée à chaque fiche */
+for(const t in TH){
+  const L=TH[t].liste,Q=Object.values(TH[t].q).flat(),ids=new Set(),vues=new Set();
+  L.forEach(x=>ids.has(x.id)?err(`${t} : identifiant en double « ${x.id} »`):ids.add(x.id));
+  const sign=new Map(L.map(x=>[x.id,'']));let offertes=0;
+  for(const [texte,f] of Q){
+    if(vues.has(texte))err(`${t} : question en double « ${texte} »`);vues.add(texte);
+    const nb={o:0,n:0};
+    for(const x of L){let r;try{r=f(x)}catch(e){err(`${t} : « ${texte} » plante sur ${x.nom} (${e.message})`);continue}
+      if(r!==null&&typeof r!='boolean'&&typeof r!='string')err(`${t} : « ${texte} » répond ${r} pour ${x.nom}`);
+      if(r===null)offertes++;if(r===true)nb.o++;if(r===false)nb.n++;
+      sign.set(x.id,sign.get(x.id)+(r===true?'1':r===false?'0':r===null?'_':'2'))}
+    if(!nb.o||!nb.n)err(`${t} : « ${texte} » a toujours la même réponse`);
+  }
+  const g={};L.forEach(x=>(g[sign.get(x.id)]||=[]).push(x.nom));
+  const jum=Object.values(g).filter(v=>v.length>1);
+  console.log(`${TH[t].nom} : ${L.length} fiches (niveaux ${[1,2,3].map(n=>L.filter(x=>x.niv==n).length).join(' / ')}), ${Q.length} questions, ${offertes} réponses offertes.`);
+  if(jum.length)console.log(`  Impossibles à départager par les questions : ${jum.map(v=>v.join(' = ')).join(' ; ')}`);
+}
+/* Mode hors ligne : tous les fichiers chargés par la page doivent être dans sw.js */
+const sw=lis('sw.js');
+[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]).forEach(f=>{if(!sw.includes(`'${f}'`))err(`sw.js : ${f} manque dans la liste hors ligne`)});
+if(erreurs.length){console.log('\nÀ CORRIGER :\n- '+erreurs.join('\n- '));process.exitCode=1}else console.log('Données et questions : tout est bon.');

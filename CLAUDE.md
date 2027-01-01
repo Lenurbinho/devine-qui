@@ -1,5 +1,5 @@
 # Devine qui, devine où
-Jeu de devinettes en français pour deux enfants sur tablette Galaxy (Chrome, paysage surtout). Site statique, sans compilation, hébergé sur GitHub Pages (branche `main`, racine) : https://lenurbinho.github.io/devine-qui/ . Lire `HISTORIQUE.md` pour les demandes d'origine et les choix faits. Le propriétaire ne code pas : expliquer en langage simple et livrer des fichiers complets.
+Jeu de devinettes en français pour deux enfants sur tablette Galaxy (Chrome, paysage surtout). Site statique, sans compilation, hébergé sur GitHub Pages (branche `main`, racine) : https://lenurbinho.github.io/devine-qui/ . Lire `docs/FEUILLE-DE-ROUTE.md` pour savoir où on en est, et `HISTORIQUE.md` pour les demandes d'origine et les choix faits. Le propriétaire ne code pas : expliquer en langage simple et livrer des fichiers complets.
 
 ## Règles du jeu à respecter
 - Uniquement des questions fermées (OUI / NON). Une réponse discutable vaut `null` : la question est offerte.
@@ -10,22 +10,35 @@ Jeu de devinettes en français pour deux enfants sur tablette Galaxy (Chrome, pa
 - `joueurs.js` : une ligne par joueur, format décrit en tête de fichier. C'est l'état au 1er janvier 2027 : ne pas y corriger les clubs à la main, le robot s'en charge.
 - `transferts.json` : écrit par le robot, appliqué par-dessus `joueurs.js`. Le jeu le lit directement sur raw.githubusercontent.com, car les commits du robot ne relancent pas forcément GitHub Pages.
 - `maj/maj.mjs` : le robot (`.github/workflows/transferts.yml`, chaque nuit). Il lit Wikipédia par son API officielle. Un changement n'est appliqué que s'il est encore là un autre jour (protection contre le vandalisme) ; plus de 30 % de changements d'un coup = rien n'est modifié. Compte rendu dans `maj/rapport.txt`, correspondance des noms de clubs dans `maj/clubs.json`.
-- `maj/test.mjs` : `node maj/test.mjs` avant toute modification du robot. `outils/test-partie.cjs` : joue des parties dans un navigateur (demande playwright).
+- `maj/test.mjs` : `node maj/test.mjs` avant toute modification du robot. `outils/verifier.cjs` : contrôle toutes les fiches et toutes les questions. `outils/test-partie.cjs` : joue des parties dans Chrome, captures dans `captures/`. `outils/test-sauvegarde.cjs` : sauvegarde d'une tablette, restauration sur une autre, fichiers incorrects.
+- `photos.js` : une ligne par joueur (`u` adresse, `f` fichier Commons, `a` auteur, `l` et `lu` licence, `c` cadrage facultatif : zoom, centre x %, centre y %). Sans ligne, ou sans internet, la carte montre le maillot. Regarder chaque nouvelle photo à l'écran avant de la garder : bon joueur, visage visible.
 - `pays.js`, `drapeaux.js`, `carte.js` : 196 pays, drapeaux (flag-icons, MIT), carte Natural Earth (domaine public).
 - `sw.js`, `manifest.json` : installation sur la tablette et jeu hors ligne.
 
 ## L'album
-Trouver un joueur débloque sa carte (`dq_album`). Cadre blanc = facile, argent = moyen, or = difficile. Photos ajoutées par la famille : IndexedDB `devine-qui`, jamais envoyées ailleurs. L'import groupé reconnaît le nom du joueur dans le nom du fichier.
+Trouver un joueur débloque sa carte (`dq_album`). Cadre blanc = facile, argent = moyen, or = difficile. Toutes les cartes, même à trouver, sortent du même modèle `panini(x)` : drapeau en haut à gauche, numéro en haut à droite, nom sur un bandeau aux couleurs du pays, poste, club et année en bas. Ne pas créer de variante pour un joueur. Photos ajoutées par la famille : IndexedDB `devine-qui`, jamais envoyées ailleurs ; elles passent avant celles de Commons. L'import groupé reconnaît le nom du joueur dans le nom du fichier.
 
 ## Contraintes
 - Pas de prénom ni d'âge d'enfant dans le dépôt : ils sont saisis sur la tablette et y restent.
-- Ne pas mettre de photos de joueurs dans le dépôt : lien vers Wikipédia, ou photo ajoutée sur la tablette.
+- Photos de joueurs : seulement des images sous licence libre de Wikimedia Commons, affichées depuis Commons (aucune copie dans le dépôt), avec auteur et licence sous la carte ouverte. Jamais d'image de presse, de Panini ou de EA Sports, ni de logo ou de nom « Panini » sur les cartes.
 - Pas de lecture automatique de Transfermarkt (interdite par le site).
-- À chaque modification des fichiers du jeu, augmenter le numéro dans `sw.js`.
+- À chaque modification des fichiers du jeu, augmenter le numéro dans `sw.js`. Le préfixe `devine-` est obligatoire : les autres jeux du propriétaire partagent le même domaine, donc le même stockage.
 - Clés `localStorage` préfixées `dq_` : ne pas les renommer, sinon le palmarès est perdu.
+- Sauvegarde : `version: 1` dans le fichier. Si le format change, continuer à lire les anciens fichiers. Toute donnée relue passe par `lisSauvegarde`, qui écarte ce qui n'a pas la bonne forme.
 
-## Prochaines étapes
-1. Autres sportifs connus, avec décor adapté. 2. Régions, départements et villes de France avec carte.
+## Vie privée
+Le dépôt est public : jamais de prénom, d'âge ou de photo des enfants, ni dans les fichiers, ni dans les messages de commit. Écrire « les enfants », « Joueur A », « Joueur B ».
 
-## Limites connues
-Le robot suit les clubs et les fins de carrière, pas les nouveaux titres (Ligue des champions, Ballon d'Or…) ni les nouveaux joueurs à ajouter. Les palmarès, anciens clubs et anecdotes n'ont pas été vérifiés un par un.
+## Façon de travailler
+1. Partir de `main` à jour (`git pull` : le robot y écrit la nuit) et créer une branche.
+2. Une seule étape de la feuille de route à la fois.
+3. Contrôler : `npm install` la première fois, puis `npm run verifier` (immédiat) `npm run partie` et `npm run sauvegarde` (Chrome), qui peuvent tourner en même temps. Regarder les captures.
+4. Mettre à jour la feuille de route, et ajouter à `HISTORIQUE.md` la demande et les choix faits.
+5. Fusionner dans `main` met le jeu en ligne pour les enfants : demander l'accord du propriétaire avant.
+
+Sur Windows, dans un dossier au chemin très long, cloner avec `git clone -c core.longpaths=true`. Python n'est pas installé sur le PC du propriétaire : écrire les outils en Node.
+
+## Documents
+- `docs/FEUILLE-DE-ROUTE.md` : état, étapes, décisions à prendre, limites connues.
+- `docs/AJOUTER-UN-THEME.md` : à lire avant tout nouveau thème.
+- `docs/TABLETTE.md` : installation et essai avec les enfants, pour le propriétaire.

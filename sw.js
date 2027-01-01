@@ -1,5 +1,5 @@
 // Internet d'abord (pour recevoir les mises à jour), copie locale si la tablette est hors ligne.
-const C='devine-v2',F=['./','index.html','joueurs.js','pays.js','drapeaux.js','carte.js','transferts.json','manifest.json','icone-192.png','icone-512.png'];
+const C='devine-v3',F=['./','index.html','joueurs.js','photos.js','pays.js','drapeaux.js','carte.js','transferts.json','manifest.json','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r.ok||r.type==='opaque'){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||Response.error())))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('devine-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;if(/^(upload|thumb)\.wikimedia\.org$/.test(new URL(e.request.url).hostname)){e.respondWith(caches.open('dq-photos').then(async c=>{const d=await c.match(e.request.url);if(d)return d;const r=await fetch(e.request);if(r.ok)await c.put(e.request.url,r.clone());return r}));return}e.respondWith(fetch(e.request).then(r=>{if(r.ok||r.type==='opaque'){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r}).catch(()=>caches.open(C).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||Response.error())))});
