@@ -23,7 +23,7 @@ Trouver un joueur débloque sa carte (`dq_album`). Cadre blanc = facile, argent 
 - Pas de prénom ni d'âge d'enfant dans le dépôt : ils sont saisis sur la tablette et y restent.
 - Photos de joueurs : seulement des images sous licence libre de Wikimedia Commons, affichées depuis Commons (aucune copie dans le dépôt), avec auteur et licence sous la carte ouverte. Jamais d'image de presse, de Panini ou de EA Sports, ni de logo ou de nom « Panini » sur les cartes.
 - Pas de lecture automatique de Transfermarkt (interdite par le site).
-- À chaque modification des fichiers du jeu, augmenter le numéro dans `sw.js`. Le préfixe `devine-` est obligatoire : les autres jeux du propriétaire partagent le même domaine, donc le même stockage.
+- À chaque modification des fichiers du jeu, augmenter le numéro dans `sw.js` et `VERSION` dans `index.html` (le même, affiché sur l'accueil ; `npm run verifier` le contrôle). Garder `no-cache` et `reload` dans `sw.js` : sans eux, la tablette rouvre l'ancienne version pendant 10 minutes. Le préfixe `devine-` est obligatoire : les autres jeux du propriétaire partagent le même domaine, donc le même stockage.
 - Clés `localStorage` préfixées `dq_` : ne pas les renommer, sinon le palmarès est perdu.
 - Sauvegarde : `version: 1` dans le fichier. Si le format change, continuer à lire les anciens fichiers. Toute donnée relue passe par `lisSauvegarde`, qui écarte ce qui n'a pas la bonne forme.
 

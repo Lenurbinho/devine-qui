@@ -56,3 +56,4 @@ for(const t in TH){
 const sw=lis('sw.js');
 [...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]).forEach(f=>{if(!sw.includes(`'${f}'`))err(`sw.js : ${f} manque dans la liste hors ligne`)});
 if(erreurs.length){console.log('\nÀ CORRIGER :\n- '+erreurs.join('\n- '));process.exitCode=1}else console.log('Données et questions : tout est bon.');
+{const fs=require('fs'),path=require('path'),l=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'),a=/devine-v(\d+)/.exec(l('sw.js'))?.[1],b=/VERSION=(\d+)/.exec(l('index.html'))?.[1];if(!a||a!==b){console.log(`Numéros de version différents : sw.js ${a}, index.html ${b}`);process.exitCode=1}}

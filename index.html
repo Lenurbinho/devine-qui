@@ -176,7 +176,7 @@ const NIV={1:'Facile',2:'Moyen',3:'Difficile'}, POOL={1:[1],2:[1,2],3:[2,3]};
 const R=Object.assign({nb:2,noms:[],niv:[],mode:{foot:'frere',pays:'drap'},tours:3,carte:true},lire('reglages',{}));
 const quatre=(noms,niv)=>({noms:[0,1,2,3].map(i=>noms?.[i]||''),niv:[0,1,2,3].map(i=>niv?.[i]||1)}); // toujours 4 places, même si moins de joueurs
 if(![1,2,3,4].includes(R.nb))R.nb=2;Object.assign(R,quatre(R.noms,R.niv));
-let S=lire('partie',null)||{ecran:'accueil'}; let onglet=0, minuterie;
+let S=lire('partie',null)||{ecran:'accueil'}; let onglet=0, minuterie, neuve=false;const VERSION=5; // même numéro que dans sw.js
 const T=()=>TH[S.theme], obj=()=>T().liste.find(x=>x.id==S.secret), nom=i=>R.noms[i]||'Joueur '+(i+1);
 const N=()=>S.nb||2, tous=()=>[...Array(N()).keys()], total=()=>R.tours*N();
 const qui=()=>(S.m+S.premier)%N();         // celui qui devine
@@ -185,7 +185,7 @@ const modes=()=>{const m={...T().modes};if(R.nb==1)delete m.frere;else if(R.nb>2
 const pool=()=>T().liste.filter(x=>POOL[R.niv[qui()]].includes(x.niv));
 const gain=()=>S.mode=='drap'?Math.max(1,[10,6,3][S.faux.length]-2*S.indices):Math.max(2,20-S.posees.filter(x=>x.c).length-3*S.faux.length);
 const garde=()=>ecrire('partie',S);
-function va(e,o={}){document.querySelectorAll('.conf').forEach(c=>c.remove());Object.assign(S,{ecran:e},o);garde();dessine();scrollTo(0,0)}
+function va(e,o={}){document.querySelectorAll('.conf').forEach(c=>c.remove());Object.assign(S,{ecran:e},o);garde();dessine();scrollTo(0,0);rafraichit()}
 
 /* ---------- dessins ---------- */
 const ballon='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#111" stroke-width="5"/><path d="M50 30l19 14-7 22H38l-7-22z"/><path d="M50 30V6M69 44l23-8M62 66l14 20M38 66L24 86M31 44L8 36" stroke="#111" stroke-width="5"/></svg>';
@@ -213,7 +213,7 @@ accueil(){return `<h1>Devine qui, devine où</h1><p style="color:#fff">Des quest
 <div class="themes">
 <button class="theme" data-a="theme" data-v="foot"><svg viewBox="0 0 400 200" aria-hidden="true"><path fill="#2b8b48" d="M0 0h400v200H0z"/><path fill="#237a3d" d="M0 0h50v200H0zM100 0h50v200h-50zM200 0h50v200h-50zM300 0h50v200h-50z"/><path d="M110 150V45h180v105" fill="none" stroke="#fff" stroke-width="9"/><path d="M125 50v95M145 50v95M165 50v95M185 50v95M205 50v95M225 50v95M245 50v95M265 50v95M115 65h170M115 85h170M115 105h170M115 125h170" stroke="#ffffff80" stroke-width="2"/><path d="M0 150h400" stroke="#fff" stroke-width="6"/><g transform="translate(222 52) scale(.5)">${ballon.replace(/<\/?svg[^>]*>/g,'')}</g></svg><span><h2>Foot</h2>${TH.foot.liste.length} joueurs, des stars aux légendes</span></button>
 <button class="theme" data-a="theme" data-v="pays"><svg viewBox="560 60 880 440" aria-hidden="true"><path fill="#2f94c8" d="M500 0h1000v600H500z"/><g fill="#f4ecd2" stroke="#2f94c8" stroke-width="1.5">${CARTE.p.map(p=>`<path d="${p[1]}"/>`).join('')}</g></svg><span><h2>Pays</h2>${PAYS.length} pays, leurs drapeaux, leurs capitales et la carte</span></button>
-</div><div class="rang mil">${bouton('ecran','Palmarès','sombre','palmares')}${bouton('ecran','L’album','sombre','album')}${bouton('ecran','Transferts','sombre','transferts')}${bouton('plein','Plein écran','sombre')}</div>`},
+</div><div class="rang mil">${bouton('ecran','Palmarès','sombre','palmares')}${bouton('ecran','L’album','sombre','album')}${bouton('ecran','Transferts','sombre','transferts')}${bouton('plein','Plein écran','sombre')}</div><p class="note" style="color:#fff;text-align:center;margin-top:12px">Version ${VERSION}</p>`},
 reglages(){const m=modeDe(),nb=R.nb;return `<div class="rang" style="justify-content:space-between;align-items:center;margin-bottom:14px"><h1>${T().nom} : le match</h1>${bouton('ecran','Retour','','accueil')}</div>
 <div class="carton rang" style="align-items:center;margin-bottom:18px"><h2>Combien de joueurs ?</h2><div style="flex:1 1 320px">${choix('nb',{1:'1',2:'2',3:'3',4:'4'},nb)}</div></div>
 <div class="regl joueurs">${[0,1,2,3].slice(0,nb).map(i=>`<div class="carton"><fieldset><legend><label for="nom${i}">${nb==1?'Joueur':['Premier','Deuxième','Troisième','Quatrième'][i]+' joueur'}</label></legend><input type="text" id="nom${i}" maxlength="14" autocomplete="off" placeholder="Son prénom" value="${esc(R.noms[i])}"><p style="margin:14px 0 6px">Ce qu’il doit deviner</p>${choix('niv',NIV,R.niv[i],i)}</fieldset></div>`).join('')}</div>
@@ -298,6 +298,7 @@ const A={
 };
 const garR=()=>{ecrire('reglages',R);dessine()};
 let pres=false;
+const rafraichit=()=>{if(neuve&&S.ecran=='accueil'&&!dlg.open)location.reload()};
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-a]');if(c&&!c.disabled)return A[c.dataset.a]?.(c.dataset.v,c.dataset.x);
   const s=e.target.closest('#cjeu');if(!s)return;
@@ -351,7 +352,10 @@ document.addEventListener('change',async e=>{const t=e.target,F=[...(t.files||[]
 (async()=>{const fichiers=['transferts.json'];if(location.hostname.endsWith('github.io'))fichiers.unshift('https://raw.githubusercontent.com/Lenurbinho/devine-qui/main/transferts.json');
   for(const u of fichiers)try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const j=await r.json();if(!j.joueurs)continue;Auto=j;TH.foot.liste=lireJoueurs();if(['transferts','album'].includes(S.ecran))dessine();break}catch{}})();
 dessine();
-if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* mise à jour : cherchée à l'ouverture et à chaque retour dans le jeu, appliquée sur l'accueil pour ne jamais couper un match */
+if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')){const sw=navigator.serviceWorker;
+  if(sw.controller)sw.addEventListener('controllerchange',()=>{neuve=true;rafraichit()});
+  sw.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&r.update().catch(()=>{}))).catch(()=>{})}
 }
 </script>
 </body>

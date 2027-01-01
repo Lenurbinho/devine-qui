@@ -45,7 +45,7 @@ Trois questions à leur poser : qu'est-ce qui était trop dur ? Qu'est-ce qui é
 ## En cas de souci
 | Ce qu'on voit | À essayer |
 |---|---|
-| Ancienne version | Internet activé, fermer le jeu, le rouvrir |
+| Ancienne version (le numéro est en bas de l'accueil) | Internet activé, laisser l'accueil ouvert 10 secondes, fermer le jeu, le rouvrir |
 | Un joueur n'a pas le bon club | Attendre deux jours : le robot confirme un transfert avant de l'afficher |
 | Une réponse du jeu est fausse | Noter le nom et la question exacte, puis le dire à Claude |
 | Palmarès vide | Vérifier qu'on est bien passé par l'icône habituelle |

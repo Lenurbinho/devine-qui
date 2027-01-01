@@ -64,3 +64,10 @@ Le dépôt est public : les prénoms et âges des enfants ont été retirés. Le
 **Livré :** la version de la partie 6 est en ligne. Ensuite, choix de 1 à 4 joueurs avant le match, avec un prénom et un niveau pour chacun.
 
 **Choix :** à 3 ou 4, celui qui choisit le mystère change à chaque tour, pour que tout le monde joue avec tout le monde. Seul, la tablette choisit ou montre un drapeau, et le match ne compte ni victoire ni nul au palmarès.
+
+## 8. Mise à jour bloquée sur la tablette
+> Toujours 2 joueurs imposés malgré plusieurs redémarrages.
+
+**Cause :** GitHub Pages laisse le navigateur garder les fichiers 10 minutes, et le jeu s'en contentait.
+
+**Corrigé :** le jeu redemande toujours la dernière version, la cherche aussi quand on y revient, et se recharge seul sur l'accueil, jamais pendant un match. Le numéro de version est affiché en bas de l'accueil.
