@@ -126,3 +126,7 @@ Ensuite, avec l'accord du propriétaire : Kauli Vaast a une photo libre en actio
 **Livré :** après chaque réponse, le jeu dit quelle question a été la plus utile et laquelle aurait le plus aidé ; 111 animaux, 80 monuments et 109 personnages avec leurs cartes ; « Comment jouer ? » sur l'accueil.
 
 **Choix :** le conseil retient la question qui partage le mieux les réponses restantes, pas un coup de chance, et évite les questions sur les lettres du nom. Les dictateurs du XXe siècle et les fondateurs de religions ne sont pas dans le jeu. Quand une date, un lieu ou une habitude se discute, la question est offerte. Les personnages portent le drapeau du pays d'aujourd'hui.
+
+> Vérifie tout ce que tu as fait de mémoire puis mets en ligne l'ensemble.
+
+**Corrigé après vérification :** poids de plusieurs animaux, vie en groupe et activité la nuit, continents où ils vivent (phoque, morse, lézard, grenouille…), plusieurs anecdotes. Quelques rôles et morts de personnages deviennent des questions offertes. La photo de la Petite Sirène reste absente : les images des banques payantes ne sont pas libres, et la statue est protégée jusqu'à la fin de 2029.

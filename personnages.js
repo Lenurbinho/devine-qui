@@ -6,8 +6,8 @@
 // « ? » après une lettre : la réponse se discute, la question est offerte.
 window.PERSONNAGES_TXT=`
 Jules César|it|1|-100|-44|H|PGW?K?|z|Il a conquis la Gaule, mais n’a jamais été empereur. Le mois de juillet porte son nom.
-Cléopâtre|eg|1|-69|-30|F|K||Elle a été la dernière reine d’Égypte.|Cléopâtre VII
-Vercingétorix|fr|1|-80?|-46|H|GK?|z|Ce chef gaulois a battu César à Gergovie, puis a été vaincu à Alésia.
+Cléopâtre|eg|1|-69|-30|F|KG?||Elle a été la dernière reine d’Égypte.|Cléopâtre VII
+Vercingétorix|fr|1|-80?|-46|H|GK?|z?|Ce chef gaulois a battu César à Gergovie, puis a été vaincu à Alésia.
 Toutânkhamon|eg|1|-1345?|-1327?|H|K||Devenu pharaon vers 9 ans, il est célèbre pour son masque d’or.
 Ramsès II|eg|2|-1304?|-1213|H|KG||Ce pharaon a régné 66 ans environ et a fait construire les temples d’Abou Simbel.
 Néfertiti|eg|3|-1370?|-1333?|F|K||Son buste peint, très célèbre, est exposé à Berlin.
@@ -22,7 +22,7 @@ Néron|it|3|37|68|H|K||Cet empereur romain aimait chanter et jouer la comédie e
 Spartacus|bg,it|3|-100?|-71|H|GL|z|Ce gladiateur a mené une grande révolte d’esclaves contre Rome.
 Attila|hu|2|395?|453|H|KG||Le roi des Huns était surnommé « le fléau de Dieu ».
 Clovis|fr|1|466?|511|H|KG|r|Le roi des Francs s’est fait baptiser à Reims. On raconte qu’il a brisé la tête d’un soldat à cause d’un vase.|Clovis Ier
-Dagobert|fr|2|602?|639|H|K|r|Une chanson raconte qu’il avait mis sa culotte à l’envers, mais c’est une invention.|Dagobert Ier
+Dagobert|fr|2|602?|639|H|KG?|r|Une chanson raconte qu’il avait mis sa culotte à l’envers, mais c’est une invention.|Dagobert Ier
 Charlemagne|fr,de|1|742?|814|H|KG|r|Il a été couronné empereur à Rome en l’an 800.
 Guillaume le Conquérant|fr,en|2|1027?|1087|H|KG||Ce duc de Normandie est devenu roi d’Angleterre après la bataille de Hastings, en 1066.
 Hugues Capet|fr|3|940?|996|H|K|r|Ses descendants, les Capétiens, ont régné sur la France pendant des siècles.
@@ -32,7 +32,7 @@ Philippe Auguste|fr|3|1165|1223|H|KG|r|Il a gagné la bataille de Bouvines en 12
 Saint Louis|fr|2|1214|1270|H|KG|r|On raconte que ce roi rendait la justice assis sous un chêne.|Louis IX
 Gengis Khan|mn|2|1162?|1227|H|KG||Il a fondé l’Empire mongol, l’un des plus grands de l’histoire.
 Marco Polo|it|1|1254|1324|H|XW?||Ce marchand de Venise a voyagé jusqu’en Chine.
-Jeanne d’Arc|fr|1|1412?|1431|F|G|z|Elle a délivré Orléans à 17 ans environ. Elle est morte brûlée à Rouen.|Jeanne d'Arc
+Jeanne d’Arc|fr|1|1412?|1431|F|GL?|z|Elle a délivré Orléans à 17 ans environ. Elle est morte brûlée à Rouen.|Jeanne d'Arc
 Gutenberg|de|1|1400?|1468|H|I||Il a mis au point l’imprimerie à caractères mobiles en Europe.|Johannes Gutenberg
 Christophe Colomb|it|1|1451|1506|H|X||Il croyait arriver en Asie : il a débarqué en Amérique en 1492.
 Léonard de Vinci|it|1|1452|1519|H|AIS||Il a peint la Joconde et dessiné des machines volantes.
@@ -42,7 +42,7 @@ Magellan|pt|2|1480?|1521|H|X|z|Son expédition a fait le premier tour du monde, 
 Vasco de Gama|pt|3|1469?|1524|H|X||Il a été le premier Européen à rejoindre l’Inde en contournant l’Afrique.
 Jacques Cartier|fr|2|1491|1557|H|X||Ce Malouin a exploré le fleuve Saint-Laurent, au Canada.
 François Ier|fr|1|1494|1547|H|KG|r|Il a gagné la bataille de Marignan en 1515 et fait construire Chambord.|François Ier (roi de France)
-Henri VIII|en|3|1491|1547|H|K||Ce roi d’Angleterre a eu six épouses.
+Henri VIII|en|3|1491|1547|H|KG?||Ce roi d’Angleterre a eu six épouses.
 Catherine de Médicis|it,fr|3|1519|1589|F|K|r?|Cette reine née à Florence a eu trois fils rois de France.
 Henri IV|fr|1|1553|1610|H|KG|zr|Il a signé l’édit de Nantes pour la paix entre catholiques et protestants.|Henri IV (roi de France)
 Copernic|pl|3|1473|1543|H|S||Il a expliqué que la Terre tourne autour du Soleil.|Nicolas Copernic
@@ -78,7 +78,7 @@ Charles Darwin|en|2|1809|1882|H|SXW?||Son tour du monde l’a aidé à comprendr
 Abraham Lincoln|us|1|1809|1865|H|PL|z|Ce président américain a fait abolir l’esclavage.
 Victor Schœlcher|fr|3|1804|1893|H|PL||Il a fait abolir l’esclavage dans les colonies françaises en 1848.
 Reine Victoria|en|2|1819|1901|F|K||Elle a régné 63 ans sur le Royaume-Uni.|Victoria (reine)
-Gustave Eiffel|fr|1|1832|1923|H|BI?A?||Son entreprise a construit la tour qui porte son nom.
+Gustave Eiffel|fr|1|1832|1923|H|BI?A?S?||Son entreprise a construit la tour qui porte son nom.
 Thomas Edison|us|1|1847|1931|H|I||Il a inventé le phonographe et mis au point une ampoule électrique qui dure.
 Alexandre Graham Bell|en|3|1847|1922|H|IS||Né en Écosse, il est connu pour l’invention du téléphone.|Alexander Graham Bell
 Alfred Nobel|se|2|1833|1896|H|IS||L’inventeur de la dynamite a créé les prix qui portent son nom.
@@ -90,28 +90,28 @@ Pablo Picasso|es|1|1881|1973|H|A||Il a peint Guernica, un immense tableau contre
 Auguste Rodin|fr|3|1840|1917|H|A||Il a sculpté Le Penseur.
 Marie Curie|pl,fr|1|1867|1934|F|SI?|n|Elle est la seule femme à avoir reçu deux prix Nobel.
 Albert Einstein|de,us,ch|1|1879|1955|H|S|n|Il a imaginé la théorie de la relativité. Sur une photo célèbre, il tire la langue.
-Jean Jaurès|fr|3|1859|1914|H|PL?|z|Il a tout fait pour éviter la Première Guerre mondiale.
-Georges Clemenceau|fr|3|1841|1929|H|P||On le surnommait « le Tigre » et « le Père la Victoire ».
+Jean Jaurès|fr|3|1859|1914|H|PL?W?|z|Il a tout fait pour éviter la Première Guerre mondiale.
+Georges Clemenceau|fr|3|1841|1929|H|PW?S?||On le surnommait « le Tigre » et « le Père la Victoire ».
 Charles de Gaulle|fr|1|1890|1970|H|PGL?W?||Il a lancé l’appel à résister du 18 juin 1940 depuis Londres.
 Jean Moulin|fr|1|1899|1943|H|LP?|z|Il a réuni les mouvements de la Résistance française.
 Winston Churchill|en|1|1874|1965|H|PW?G?|n|Il dirigeait le Royaume-Uni pendant la Seconde Guerre mondiale.
-Anne Frank|de|1|1929|1945|F|W|z|Elle a tenu son journal dans sa cachette d’Amsterdam, pendant la guerre.
+Anne Frank|de|1|1929|1945|F|W|z?|Elle a tenu son journal dans sa cachette d’Amsterdam, pendant la guerre.
 Gandhi|in|1|1869|1948|H|LP?|z|Il a lutté sans violence pour l’indépendance de l’Inde.|Mohandas Karamchand Gandhi
 Martin Luther King|us|1|1929|1968|H|L|zn|Son discours le plus célèbre commence par « I have a dream ».|Martin Luther King Jr.
 Rosa Parks|us|2|1913|2005|F|L||En 1955, elle a refusé de laisser sa place dans un bus à un passager blanc.
 Nelson Mandela|za|1|1918|2013|H|PL|n|Après 27 ans de prison, il est devenu président de l’Afrique du Sud.
-John F. Kennedy|us|2|1917|1963|H|P|z|Ce président américain voulait envoyer des hommes sur la Lune.|John Fitzgerald Kennedy
+John F. Kennedy|us|2|1917|1963|H|PG?|z|Ce président américain voulait envoyer des hommes sur la Lune.|John Fitzgerald Kennedy
 Simone Veil|fr|1|1927|2017|F|PL||Rescapée des camps nazis, elle a été la première femme élue présidente du Parlement européen.
 Joséphine Baker|us,fr|2|1906|1975|F|MLC?||Cette artiste a été résistante. Elle est entrée au Panthéon en 2021.
 Élisabeth II|en|1|1926|2022|F|K||Elle a régné 70 ans sur le Royaume-Uni.
 Antoine de Saint-Exupéry|fr|1|1900|1944|H|WV|z?|Ce pilote né à Lyon a écrit Le Petit Prince.
-Charles Lindbergh|us|3|1902|1974|H|V||Il a traversé l’Atlantique en avion, seul et sans escale, en 1927.
+Charles Lindbergh|us|3|1902|1974|H|VW?||Il a traversé l’Atlantique en avion, seul et sans escale, en 1927.
 Amelia Earhart|us|3|1897|1937?|F|VW?||Première femme à traverser l’Atlantique seule en avion, elle a disparu dans le Pacifique.
 Roland Garros|fr|2|1888|1918|H|VG|z|Cet aviateur a traversé la Méditerranée en 1913. Un tournoi de tennis porte son nom.
 Charlie Chaplin|en|1|1889|1977|H|CM?||Il a créé le personnage de Charlot, avec sa canne et son chapeau melon.
 Walt Disney|us|1|1901|1966|H|CI?||Il a créé Mickey et ouvert le premier Disneyland en 1955.
 Youri Gagarine|ru|1|1934|1968|H|EVX?||Il a été le premier homme dans l’espace, en 1961.
-Valentina Terechkova|ru|3|1937||F|EP||Elle a été la première femme dans l’espace, en 1963.
+Valentina Terechkova|ru|3|1937||F|EPV?||Elle a été la première femme dans l’espace, en 1963.
 Neil Armstrong|us|1|1930|2012|H|EVX?||Il a été le premier homme à marcher sur la Lune, le 21 juillet 1969 en France.
-Jacques-Yves Cousteau|fr|2|1910|1997|H|XCI||Ce marin au bonnet rouge a exploré les océans sur la Calypso.
+Jacques-Yves Cousteau|fr|2|1910|1997|H|XCIV?||Ce marin au bonnet rouge a exploré les océans sur la Calypso.
 `;

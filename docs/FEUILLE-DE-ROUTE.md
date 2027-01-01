@@ -71,7 +71,7 @@ L'élargissement des sports est abandonné, à la demande du propriétaire.
 - Photos : il faut internet la première fois qu'une carte s'affiche ; ensuite elle reste sur la tablette. Plusieurs légendes sont photographiées après leur carrière, et quelques photos sont floues.
 - Si une photo est supprimée de Commons, la carte montre le maillot.
 - Sportifs : état au 1er janvier 2027, à rafraîchir à la main après de grands championnats. Quand on ne sait pas si une carrière est finie, la question est offerte (53 cas). Sans photo libre où on les voit : Summer McIntosh, Ariarne Titmus et Carole Montillet ; leur carte montre le dessin du sport.
-- Animaux : poids, milieux et habitudes viennent de la culture générale, pas d'une comparaison page par page ; les cas douteux sont offerts. Plusieurs anecdotes d'animaux n'ont pas été retrouvées mot pour mot dans les pages consultées.
+- Animaux : poids, régime et mode de vie comparés avec Wikipédia ; les cas douteux, et les continents où seuls des cousins vivent, sont offerts. Plusieurs fiches regroupent beaucoup d'espèces (tortue, crabe, araignée…) : leur poids est un ordre de grandeur.
 - La Petite Sirène n'a pas de photo : la statue est encore protégée par le droit d'auteur.
 - France : découpage INSEE de 2025, à refaire si des sous-préfectures changent. Quelques spécialités et monuments cités dans les fiches n'ont pas été retrouvés dans les pages consultées.
 - La population des pays date de 2019 pour la plupart : l'année est affichée.
