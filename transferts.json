@@ -1,11 +1,6 @@
 {
  "verifie": "2027-01-01",
  "joueurs": {},
- "attente": {
-  "son-heung-min": {
-   "etat": "*|Los Angeles FC|PL",
-   "vu": "2027-01-01"
-  }
- },
+ "attente": {},
  "journal": []
 }
