@@ -43,14 +43,18 @@ Chaque thème apporte ses textes, ses images et ses règles. 302 écrans compar�
 Régions, puis départements, puis villes, avec une carte de France et l'outre-mer.
 **Fini quand :** les régions sont jouables avec le bonus carte ; départements et villes suivent séparément.
 
-### 6. Élargir les sports : prochaine étape
-Ajouter les sports olympiques les plus connus qui manquent (lutte, haltérophilie, équitation, tir à l'arc, tir, pentathlon moderne…), quelques sportifs par sport.
-**Fini quand :** chaque sport ajouté a ses fiches vérifiées, ses photos libres et sa question.
+### 6. Animaux, monuments, personnages historiques : prêts, à essayer
+- [x] 111 animaux, 80 monuments, 109 personnages, avec cartes et rayons dans l'album ; 299 photos libres regardées une par une.
+- [x] Dates des personnages, dates et hauteurs des monuments, anecdotes : comparées avec Wikipédia.
+- [x] Conseil après chaque réponse, et écran « Comment jouer ? ».
+- [ ] Essai sur la tablette.
+
+**Fini quand :** les enfants ont joué un match dans chaque thème, et les niveaux sont ajustés.
+
+L'élargissement des sports est abandonné, à la demande du propriétaire.
 
 ### Pistes, à choisir plus tard
-- Questions les plus utiles après un match : « tu aurais pu demander… ».
 - Défi du jour : le même mystère pour toute la famille.
-- Nouveaux thèmes : animaux, monuments, personnages historiques.
 - Mise à jour des titres et des sportifs, une ou deux fois par an.
 
 ## Décisions du propriétaire
@@ -59,7 +63,7 @@ Ajouter les sports olympiques les plus connus qui manquent (lutte, haltérophili
 | Points pour celui qui choisit | +5 si l'autre ne trouve pas : choisir devient aussi un jeu | non : ils choisiraient toujours trop dur |
 | Bonus de difficulté | +2 au niveau moyen, +4 au difficile : équilibre entre les niveaux | oui, avec explication |
 | Saison | Classement remis à zéro chaque mois, avec un champion du mois | non : périodes terminées à la main, scores gardés |
-| Sports du thème 4 | Judo, tennis, basket, cyclisme, athlétisme, natation, Formule 1, rugby, handball | 35 sports avec l'album, à élargir aux sports olympiques les plus connus |
+| Sports du thème 4 | Judo, tennis, basket, cyclisme, athlétisme, natation, Formule 1, rugby, handball | 35 sports avec l'album, on reste comme ça |
 
 ## Limites connues
 - Le robot suit les clubs et les fins de carrière, pas les nouveaux titres (Ligue des champions, Ballon d'Or…) ni les nouveaux joueurs à ajouter.
@@ -67,6 +71,8 @@ Ajouter les sports olympiques les plus connus qui manquent (lutte, haltérophili
 - Photos : il faut internet la première fois qu'une carte s'affiche ; ensuite elle reste sur la tablette. Plusieurs légendes sont photographiées après leur carrière, et quelques photos sont floues.
 - Si une photo est supprimée de Commons, la carte montre le maillot.
 - Sportifs : état au 1er janvier 2027, à rafraîchir à la main après de grands championnats. Quand on ne sait pas si une carrière est finie, la question est offerte (53 cas). Sans photo libre où on les voit : Summer McIntosh, Ariarne Titmus et Carole Montillet ; leur carte montre le dessin du sport.
+- Animaux : poids, milieux et habitudes viennent de la culture générale, pas d'une comparaison page par page ; les cas douteux sont offerts. Plusieurs anecdotes d'animaux n'ont pas été retrouvées mot pour mot dans les pages consultées.
+- La Petite Sirène n'a pas de photo : la statue est encore protégée par le droit d'auteur.
 - France : découpage INSEE de 2025, à refaire si des sous-préfectures changent. Quelques spécialités et monuments cités dans les fiches n'ont pas été retrouvés dans les pages consultées.
 - La population des pays date de 2019 pour la plupart : l'année est affichée.
 - Palmarès, album et photos sont perdus si on efface les données de Chrome sans avoir fait de sauvegarde.

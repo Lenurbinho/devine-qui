@@ -9,9 +9,10 @@
     "france": "node outils/test-france.cjs",
     "departements": "node outils/test-departements.cjs",
     "palmares": "node outils/test-palmares.cjs",
+    "themes": "node outils/test-themes.cjs",
     "sportifs": "node outils/test-sportifs.cjs",
     "sauvegarde": "node outils/test-sauvegarde.cjs",
-    "test": "npm run verifier && npm run partie && npm run joueurs && npm run sportifs && npm run france && npm run departements && npm run palmares && npm run sauvegarde"
+    "test": "npm run verifier && npm run partie && npm run joueurs && npm run sportifs && npm run france && npm run departements && npm run palmares && npm run themes && npm run sauvegarde"
   },
   "devDependencies": {
     "playwright-core": "^1.50.0"

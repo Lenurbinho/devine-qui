@@ -117,3 +117,12 @@ Ensuite, avec l'accord du propriétaire : Kauli Vaast a une photo libre en actio
 **Corrigé après vérification :** le Sri Lanka n'était pas compté avec un voisin terrestre ; superficie du Vatican ; pointures, dates et formules trop affirmatives dans quelques anecdotes ; pied fort de plusieurs joueurs.
 
 **Choix :** quand les sources se contredisent, la question est offerte : couleurs de détails d'armoiries sur les drapeaux, langues de travail, joueurs parfois dits ambidextres, Ligue des champions de Patrick Vieira et de João Cancelo, partis en cours de saison.
+
+## 15. Conseil, trois nouveaux thèmes et aide (version 11)
+> Pour les sports on reste comme ça finalement. Conseil d'après-match : ça me plaît, vas-y. Animaux, monuments, personnages historiques : ok, avec des cartes également. Pas de truc trop difficile, que de la culture générale adaptée à des enfants.
+
+> Et peut-être un petit menu « comment jouer » avec des explications sur les jeux, les systèmes de points, de sauvegarde, etc. sur la page d'accueil ?
+
+**Livré :** après chaque réponse, le jeu dit quelle question a été la plus utile et laquelle aurait le plus aidé ; 111 animaux, 80 monuments et 109 personnages avec leurs cartes ; « Comment jouer ? » sur l'accueil.
+
+**Choix :** le conseil retient la question qui partage le mieux les réponses restantes, pas un coup de chance, et évite les questions sur les lettres du nom. Les dictateurs du XXe siècle et les fondateurs de religions ne sont pas dans le jeu. Quand une date, un lieu ou une habitude se discute, la question est offerte. Les personnages portent le drapeau du pays d'aujourd'hui.

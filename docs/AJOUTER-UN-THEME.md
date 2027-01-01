@@ -47,7 +47,7 @@ Un objet `{ 'Onglet': [ ['Question ?', x => réponse], … ] }`.
 | `sansBonus: true` | pas de bonus carte dans la façon `drap`, qui montre déjà la réponse sur la carte |
 
 2. Les couleurs : `body.montheme{--fond1…}`, sur le modèle de `body.pays`.
-3. Une fiche à cartes a aussi `nat` (codes de `NAT`, pour le drapeau et les couleurs), `wiki` et `info`. Les `id` sont communs à tout l'album : les préfixer (`sport-…`). `ficheCarte(x, lignes)` dessine la révélation.
+3. Une fiche à cartes a aussi `wiki` et `info`, et `nat` (codes de `NAT`, pour le drapeau et les couleurs). Sans `nat`, `carte(x)` donne `couleurs:[bandeau, bord]`. `cadre` (« 50% 50% ») centre les photos qui ne sont pas des portraits, `pays` change le mot « Pays » de la fiche. Modèles les plus simples à copier : `animaux`, `monuments`, `histoire`. L'onglet des questions sur les lettres doit s'appeler `Nom` : le conseil l'évite. Les `id` sont communs à tout l'album : les préfixer (`sport-…`). `ficheCarte(x, lignes)` dessine la révélation.
 4. `monde`, `marque` et le clic sur `#cjeu` lisent `T().fond`. Seul `vueDe` (zoom) ne connaît que la carte du monde.
 
 ## 5. Contrôler

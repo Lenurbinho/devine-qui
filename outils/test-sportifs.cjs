@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>{const n=q.url.split('?')[0],f=path.join(dir,
   const a=(x,v)=>p.click(`[data-a="${x}"]${v!==undefined?`[data-v="${v}"]`:''}`),st=()=>p.evaluate(()=>JSON.parse(localStorage.dq_partie)),shot=n=>p.screenshot({path:path.join(cap,'sport-'+n+'.png')});
   const nomDe=id=>p.evaluate(id=>SPORTIFS_TXT.trim().split('\n').map(l=>l.split('|')[0]).find(n=>'sport-'+n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/ł/g,'l').replace(/[^a-z0-9]+/g,' ').trim().replace(/ /g,'-')==id),id);
   const large=async n=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),n+' : déborde en largeur');
-  await p.goto(`http://localhost:${srv.address().port}/`);await p.waitForTimeout(400);assert.equal(await p.locator('.theme').count(),4);await shot('accueil');
+  await p.goto(`http://localhost:${srv.address().port}/`);await p.waitForTimeout(400);assert.equal(await p.locator('.theme').count(),8);await shot("accueil");
   await a('theme','sport');await a('tours','1');await shot('reglages');await a('debut');await shot('choix');await p.click('[data-a=secret] >> nth=0');await p.click('.centre .go');
   const nb=await p.locator('.onglets button').count();for(let i=0;i<nb;i++){await a('onglet',i);await shot('questions'+i);await p.click('[data-a=q]:not([disabled]) >> nth=0');await p.waitForSelector('#dlg[open]');await a('ferme')}
   assert.equal((await st()).posees.length,nb);const s=await st(),nom=await nomDe(s.secret);assert.ok(nom,'sportif introuvable : '+s.secret);

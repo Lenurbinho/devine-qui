@@ -9,7 +9,7 @@ const html=lis('index.html'),deb=html.indexOf('/* ---------- outils'),fin=html.i
 if(deb<0||fin<0)throw Error('Repères « outils » ou « état » introuvables dans index.html');
 const faux={querySelector:()=>null},ctx={document:faux,localStorage:{getItem:()=>null,setItem(){}},console};
 ctx.window=ctx;vm.createContext(ctx);
-for(const f of ['joueurs.js','photos.js','sportifs.js','photos-sportifs.js','pays.js','drapeaux.js','carte.js','france.js','france-villes.js'])vm.runInContext(lis(f),ctx,{filename:f});
+for(const f of ['joueurs.js','photos.js','sportifs.js','photos-sportifs.js','pays.js','drapeaux.js','carte.js','france.js','france-villes.js','animaux.js','monuments.js','personnages.js','photos-themes.js'])vm.runInContext(lis(f),ctx,{filename:f});
 vm.runInContext(html.slice(deb,fin)+'\nwindow.TH=TH;window.NAT=NAT;window.ligueDe=ligueDe;window.drapeau=drapeau;',ctx,{filename:'index.html'});
 const {TH,NAT,PAYS,CARTE}=ctx;
 
@@ -43,6 +43,14 @@ ctx.SPORTIFS_TXT.trim().split('\n').forEach(l=>{
   if(!/^[123]$/.test(f[8]))err(`${n} : niveau « ${f[8]} »`);
   if(!f[9])err(`${n} : anecdote vide`);
 });
+/* Animaux, monuments, personnages : formats décrits en tête de chaque fichier */
+const traitsOk=(n,quoi,t,lettres)=>{if(!new RegExp('^(['+lettres+']\\??)*$').test(t))err(`${n} : ${quoi} « ${t} »`)};
+const lit=(txt,min)=>txt.trim().split('\n').map(l=>l.split('|')).filter(f=>f.length>=min&&f.length<=min+1||err(`${f[0]} : ${f.length} champs au lieu de ${min} ou ${min+1}`));
+const paysOk=(n,c)=>c.split(',').forEach(k=>{if(!NAT[k])err(`${n} : pays inconnu « ${k} »`);else if(!ctx.drapeau(k))err(`${n} : drapeau manquant « ${k} »`)});
+const commun=(n,niv,info,dessin)=>{if(!/^[123]$/.test(niv))err(`${n} : niveau « ${niv} »`);if(!info)err(`${n} : anecdote vide`);if(dessin==='')err(`${n} : dessin vide`)};
+lit(ctx.ANIMAUX_TXT,9).forEach(f=>{const n=f[0];commun(n,f[2],f[8],f[7]);if(!/^[MORAPILKQZ]$/.test(f[1]))err(`${n} : classe « ${f[1]} »`);if(!(parseFloat(f[3])>0)||!/^[\d.]+\??$/.test(f[3]))err(`${n} : poids « ${f[3]} »`);if(!/^[HCO]\??$/.test(f[4]))err(`${n} : régime « ${f[4]} »`);traitsOk(n,'où',f[5],'FASNUOPD');if(!f[5])err(`${n} : où vit-il ?`);traitsOk(n,'traits',f[6],'vemrfksoctqunhgdxjizwaGyl0-9')});
+lit(ctx.MONUMENTS_TXT,10).forEach(f=>{const n=f[0];paysOk(n,f[1]);commun(n,f[3],f[9],f[8]);if(!f[2])err(`${n} : ville vide`);if(!/^(-?\d+\??)?$/.test(f[4]))err(`${n} : année « ${f[4]} »`);if(!/^(\d+(\.\d+)?)?$/.test(f[5]))err(`${n} : hauteur « ${f[5]} »`);traitsOk(n,'genre',f[6],'TRCPSMBAFVQH');if(!f[6]||f[6][1]=='?')err(`${n} : le premier genre doit être certain`);traitsOk(n,'traits',f[7],'cmreidxhtw')});
+lit(ctx.PERSONNAGES_TXT,9).forEach(f=>{const n=f[0];paysOk(n,f[1]);commun(n,f[2],f[8]);if(!/^-?\d+\??$/.test(f[3])||!/^(-?\d+\??)?$/.test(f[4])||f[4]&&parseInt(f[4])<=parseInt(f[3]))err(`${n} : dates « ${f[3]} » « ${f[4]} »`);if(!/^[HF]$/.test(f[5]))err(`${n} : H ou F « ${f[5]} »`);traitsOk(n,'rôles',f[6],'KPGSIXEAMWLVCB');if(!f[6]||f[6][1]=='?')err(`${n} : le premier rôle doit être certain`);traitsOk(n,'traits',f[7],'znr')});
 for(const id in ctx.PHOTOS)if(!Object.values(TH).some(t=>t.cartes&&t.liste.some(x=>x.id==id)))err(`photo sans fiche : ${id}`);
 /* Pays */
 PAYS.forEach(p=>{
