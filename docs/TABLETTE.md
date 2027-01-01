@@ -22,9 +22,12 @@ Prénoms, scores, album et photos ne partent jamais sur internet. En contreparti
 Ce fichier contient les prénoms et les photos : ne pas le mettre dans le dépôt GitHub, qui est public.
 
 ## Ajouter des photos
-Les cartes ont déjà une photo. Il faut internet la première fois qu'une carte s'affiche, sinon on voit le maillot. Pour la remplacer par la vôtre :
-- Une par une : bouton **Mettre ma photo** sur la carte d'un joueur trouvé.
-- Plusieurs d'un coup : **L'album**, puis **Importer des photos**. Chaque fichier doit porter le nom du joueur, par exemple `Kylian Mbappé.jpg`.
+Les cartes ont déjà une photo. Il faut internet la première fois qu'une carte s'affiche, sinon on voit le maillot. 
+- **Changer une photo** : seulement sur une carte gagnée. Toucher la carte dans l'album, puis **Changer la photo**.
+- **Cartes sans photo**, même pas encore gagnées : **L'album**, puis **Ajouter les photos qui manquent**. Si le fichier porte le nom du joueur, par exemple `Kylian Mbappé.jpg`, la photo se range seule. Sinon (la tablette remplace parfois le nom par un numéro), le jeu montre la photo et propose la liste des cartes sans photo. La carte reste à gagner : la photo apparaît à ce moment-là. Le bouton disparaît quand toutes les cartes ont une photo.
+
+## Remettre les compteurs à zéro
+Écran **Palmarès**, bouton **Terminer la période**. Les scores sont rangés dans « Périodes terminées » et le classement repart de zéro. Cocher **Vider aussi l'album** pour repartir sans aucune carte gagnée, par exemple après des essais. Une période d'essai peut ensuite être effacée.
 
 ## Essai avec les enfants (10 minutes)
 À faire après chaque nouveauté. Cocher, et noter les remarques avec leurs mots à eux.

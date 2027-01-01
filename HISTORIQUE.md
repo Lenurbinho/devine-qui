@@ -104,3 +104,16 @@ Ensuite, avec l'accord du propriétaire : Kauli Vaast a une photo libre en actio
 **Livré :** sous le même bouton « France », un choix entre régions, départements et villes. 101 départements et 334 villes, toutes celles de la liste INSEE de 2025.
 
 **Choix :** villes faciles = capitales de région et préfectures de plus de 100 000 habitants ; moyennes = les autres préfectures ; difficiles = les sous-préfectures. Le niveau difficile mélange aussi des préfectures moyennes, comme dans les autres thèmes. Pour le bonus, on touche le département de la ville, pas la ville elle-même, trop petite pour un doigt.
+
+## 14. Cartes, fonds, bonus, périodes et vérification (version 10)
+> La carte des villes est trop petite. Mettre d'office ce qui est hors métropole un niveau plus dur. Que le fond s'adapte au jeu. Vérifie tout ce que tu as écrit de mémoire.
+
+> Points pour celui qui choisit : non. Bonus de difficulté : oui, avec explication. Saison : non, mais pouvoir mettre fin à une période en gardant une trace des scores.
+
+> J'ai voulu importer les 3 photos, il me dit qu'elle se nomme « 1000000943.jpg » alors que ce n'est pas le cas.
+
+**Livré :** cartes de France en pleine hauteur, outre-mer dans un bloc séparé ; un fond et des jetons par jeu ; bonus de +2 ou +4 ; périodes du palmarès ; quand le nom d'une photo ne dit rien, le jeu propose la liste des cartes sans photo. Une photo déjà en place ne se change que sur une carte gagnée.
+
+**Corrigé après vérification :** le Sri Lanka n'était pas compté avec un voisin terrestre ; superficie du Vatican ; pointures, dates et formules trop affirmatives dans quelques anecdotes ; pied fort de plusieurs joueurs.
+
+**Choix :** quand les sources se contredisent, la question est offerte : couleurs de détails d'armoiries sur les drapeaux, langues de travail, joueurs parfois dits ambidextres, Ligue des champions de Patrick Vieira et de João Cancelo, partis en cours de saison.

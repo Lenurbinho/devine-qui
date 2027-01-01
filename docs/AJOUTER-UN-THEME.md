@@ -27,6 +27,9 @@ Un objet `{ 'Onglet': [ ['Question ?', x => réponse], … ] }`.
 | `nom`, `un`, `le`, `liste`, `q` | textes, fiches, questions |
 | `modes`, `mode` | façons de jouer, et celle par défaut. Une tablette déjà utilisée reçoit le défaut toute seule |
 | `deco` | classe de `body` pour les couleurs |
+| `ecran()` | dessin du fond, propre au thème |
+| `jeton` | petit dessin des trois essais |
+| `vue` (dans `fond`) | cadre de la carte principale ; ce qui est dehors passe en vignettes, dans un bloc à part (`aCote(x)`) |
 | `affiche()`, `resume()` | dessin et phrase du bouton d'accueil |
 | `image(x)`, `imageCherche` | vignette pour choisir, et si la recherche la montre aussi |
 | `fiche(x)` | ce qu'on voit à la révélation |

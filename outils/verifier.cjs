@@ -22,7 +22,7 @@ ctx.JOUEURS_TXT.trim().split('\n').forEach(l=>{
   if(!(+f[3]>1900&&+f[3]<2015))err(`${n} : naissance « ${f[3]} »`);
   if(!/^[GD2?]$/.test(f[4]))err(`${n} : pied « ${f[4]} »`);
   if(!/^[*?-]$/.test(f[6]))err(`${n} : statut « ${f[6]} »`);
-  if(f[7]&&!/^([MCBE]\d\d(,\d\d)*)( [MCBE]\d\d(,\d\d)*)*$/.test(f[7]))err(`${n} : titres « ${f[7]} »`);
+  if(f[7]&&!/^([MCBE]\d\d(,\d\d)*)( [MCBE]\d\d(,\d\d)*)*$/.test(f[7].replace("C?","C00")))err(`${n} : titres « ${f[7]} »`);
   if(!/^[123]$/.test(f[8]))err(`${n} : niveau « ${f[8]} »`);
   if(!/^\d+$/.test(f[9]))err(`${n} : numéro « ${f[9]} »`);
   if(!f[10])err(`${n} : anecdote vide`);

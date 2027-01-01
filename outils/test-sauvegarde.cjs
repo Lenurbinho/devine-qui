@@ -12,19 +12,19 @@ const srv=http.createServer((q,r)=>{const n=q.url.split('?')[0],f=path.join(dir,
   const J=(nom,m)=>({nom,m,v:1,n:0,pts:42,ok:3,man:6,rec:7});
 
   const A=await tablette({stats:{'joueur a':J('Joueur A',4),'joueur b':J('Joueur B',4)},album:{xavi:2,'sport-teddy-riner':3,'kylian-mbappe':1},reglages:{nb:3,noms:['Joueur A','Joueur B','Joueur C',''],niv:[3,1,2,1],mode:{foot:'tab',pays:'frere',sport:'tab',france:'drap',dep:'drap',ville:'drap'},tours:5,carte:false}});
-  await photo(A,'Kylian Mbappé.png');await palm(A);
+  await photo(A,'Summer McIntosh.png');await palm(A);
   const [dl]=await Promise.all([A.waitForEvent('download'),A.click('[data-a=sauve]')]);
   assert.match(dl.suggestedFilename(),/^devine-qui-sauvegarde-\d{4}-\d\d-\d\d\.json$/);const txt=fs.readFileSync(await dl.path(),'utf8'),eA=await etat(A);
   assert.equal(Object.keys(eA.photos).length,1);await A.waitForSelector('#dlg[open]');
 
-  const B=await tablette({stats:{autre:J('Autre',1)},album:{pele:1}});await photo(B,'Xavi.png');await palm(B);const avant=await etat(B);
+  const B=await tablette({stats:{autre:J('Autre',1)},album:{pele:1}});await photo(B,'Ariarne Titmus.png');await palm(B);const avant=await etat(B);
   await donne(B,txt);assert.match(await B.innerText('#dlg'),/2 joueurs au palmarès, 3 cartes dans l’album, 1 photo\b/);
   fs.mkdirSync(path.join(dir,'captures'),{recursive:true});await B.screenshot({path:path.join(dir,'captures','restaurer.png')});
   await B.click('#dlg [data-a=ferme]');assert.deepEqual(await etat(B),avant,'Annuler ne doit rien changer');
   await donne(B,txt);await B.click('#dlg [data-a=restaure]');await B.waitForSelector('#dlg h2:has-text("Sauvegarde restaurée")');
   await B.click('#dlg [data-a=ferme]');await B.screenshot({path:path.join(dir,'captures','palmares-restaure.png')});await B.reload();const eB=await etat(B);
   for(const k of ['stats','album','reglages'])assert.deepEqual(eB[k],eA[k],k);
-  assert.deepEqual(Object.keys(eB.photos).sort(),['kylian-mbappe','xavi']);assert.equal(eB.photos['kylian-mbappe'],eA.photos['kylian-mbappe']);
+  assert.deepEqual(Object.keys(eB.photos).sort(),['sport-ariarne-titmus','sport-summer-mcintosh']);assert.equal(eB.photos['sport-summer-mcintosh'],eA.photos['sport-summer-mcintosh']);
 
   await B.click('[data-a=ecran][data-v=accueil]').catch(()=>{});await palm(B).catch(()=>{});
   for(const t of ['bonjour','null','{}','{"jeu":"autre","version":1}']){await donne(B,t);assert.match(await B.innerText('#dlg'),/n’est pas une sauvegarde/);await B.click('#dlg [data-a=ferme]')}

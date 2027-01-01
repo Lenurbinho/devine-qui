@@ -3,7 +3,7 @@ Jeu de devinettes en français pour deux enfants sur tablette Galaxy (Chrome, pa
 
 ## Règles du jeu à respecter
 - Uniquement des questions fermées (OUI / NON). Une réponse discutable vaut `null` : la question est offerte.
-- 3 propositions au maximum. Score : 20 − 1 par question − 3 par erreur (minimum 2). Drapeau : 10, 6 ou 3 points, −2 par indice. Bonus carte : +3.
+- 3 propositions au maximum. Score : 20 − 1 par question − 3 par erreur (minimum 2). Bonus de difficulté si la réponse est trouvée : +2 au niveau moyen, +4 au difficile, selon le niveau de celui qui devine (`BONUS`). Rien pour celui qui choisit. Drapeau : 10, 6 ou 3 points, −2 par indice. Bonus carte : +3.
 - De 1 à 4 joueurs (`R.nb` dans les réglages, `S.nb` pendant un match, 2 par défaut). Chacun devine une fois par tour ; celui qui choisit (`secretDe`) change à chaque tour et n'est jamais celui qui devine. Seul : pas de mode « l'autre choisit », ni victoire ni nul au palmarès. Égalité en tête : match nul pour les premiers seulement.
 
 ## Fichiers
@@ -18,8 +18,11 @@ Jeu de devinettes en français pour deux enfants sur tablette Galaxy (Chrome, pa
 - `france.js` : 18 régions (fiches et carte), fabriqué par `outils/construire-france.cjs` : corriger les textes dans ce script, puis le relancer. `france-villes.js` : 101 départements et 334 villes (préfectures et sous-préfectures), même script ; textes et niveaux des départements dans `outils/france-departements.txt`. Les fichiers INSEE et IGN à récupérer sont listés en tête du script. Contours IGN Admin Express (licence ouverte), populations INSEE, pays voisins Natural Earth. `outils/test-france.cjs` : la carte, les questions et la région à toucher. `outils/test-departements.cjs` : départements et villes.
 - `sw.js`, `manifest.json` : installation sur la tablette et jeu hors ligne.
 
+## Palmarès et périodes
+Le classement en cours est dans `dq_stats`. « Terminer la période » le range dans `dq_periodes` (`[{nom,du,au,stats}]`) et repart de zéro ; l'album se vide seulement si on coche la case, les photos ajoutées restent toujours. `outils/test-palmares.cjs` (`npm run palmares`) : bonus, périodes, et photos au nom inconnu.
+
 ## L'album
-Un rayon par thème à cartes (Foot, Sportifs). Trouver un joueur ou un sportif débloque sa carte (`dq_album`). Cadre blanc = facile, argent = moyen, or = difficile. Toutes les cartes, même à trouver, sortent du même modèle `panini(x)` : drapeau en haut à gauche, numéro ou dessin du sport en haut à droite, nom sur un bandeau aux couleurs du pays, deux lignes en bas. Chaque thème fournit ces morceaux par `carte(x)`. Ne pas créer de variante pour un joueur. Photos ajoutées par la famille : IndexedDB `devine-qui`, jamais envoyées ailleurs ; elles passent avant celles de Commons. L'import groupé reconnaît le nom du joueur dans le nom du fichier.
+Un rayon par thème à cartes (Foot, Sportifs). Trouver un joueur ou un sportif débloque sa carte (`dq_album`). Cadre blanc = facile, argent = moyen, or = difficile. Toutes les cartes, même à trouver, sortent du même modèle `panini(x)` : drapeau en haut à gauche, numéro ou dessin du sport en haut à droite, nom sur un bandeau aux couleurs du pays, deux lignes en bas. Chaque thème fournit ces morceaux par `carte(x)`. Ne pas créer de variante pour un joueur. Photos ajoutées par la famille : IndexedDB `devine-qui`, jamais envoyées ailleurs ; elles passent avant celles de Commons. L'import groupé reconnaît le nom du joueur dans le nom du fichier ; sinon (Android peut fournir « 1000000943.jpg » à la place du vrai nom) il montre la photo et la liste des cartes sans photo. L'import ne sert qu'aux cartes sans photo, gagnées ou non, et ne remplace jamais une photo ; on change une photo seulement sur une carte gagnée.
 
 ## Contraintes
 - Pas de prénom ni d'âge d'enfant dans le dépôt : ils sont saisis sur la tablette et y restent.
@@ -35,7 +38,7 @@ Le dépôt est public : jamais de prénom, d'âge ou de photo des enfants, ni da
 ## Façon de travailler
 1. Partir de `main` à jour (`git pull` : le robot y écrit la nuit) et créer une branche.
 2. Une seule étape de la feuille de route à la fois.
-3. Contrôler : `npm install` la première fois, puis `npm run verifier` (immédiat) `npm run partie`, `npm run joueurs`, `npm run sportifs`, `npm run france`, `npm run departements` et `npm run sauvegarde` (Chrome), qui peuvent tourner en même temps. Regarder les captures.
+3. Contrôler : `npm install` la première fois, puis `npm run verifier` (immédiat) `npm run partie`, `npm run joueurs`, `npm run sportifs`, `npm run france`, `npm run departements`, `npm run palmares` et `npm run sauvegarde` (Chrome), qui peuvent tourner en même temps. Regarder les captures.
 4. Mettre à jour la feuille de route, et ajouter à `HISTORIQUE.md` la demande et les choix faits.
 5. Fusionner dans `main` met le jeu en ligne pour les enfants : demander l'accord du propriétaire avant.
 

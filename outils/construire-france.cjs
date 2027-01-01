@@ -9,7 +9,7 @@
 // node outils/construire-france.cjs <dossier de ces fichiers>
 const fs=require('fs'),path=require('path'),D=process.argv[2],J=f=>JSON.parse(fs.readFileSync(path.join(D,f),'utf8'));
 const G=J('regions.json').features,C=J('communes.json'),DEP=J('departements.json');
-// clé | code INSEE | niveau | chef-lieu | autres noms | à manger | à savoir
+// clé | code INSEE | niveau | chef-lieu | autres noms | à manger | à savoir (niveau : outre-mer relevé d’un cran par le script)
 const L=`IDF|11|1|Paris|ile de france region parisienne|le paris-brest et le brie|C’est la région la plus peuplée : près d’un Français sur cinq y habite.
 CVL|24|3|Orléans||la tarte Tatin|On y trouve Chambord, le plus grand des châteaux de la Loire.
 BFC|27|3|Dijon|bourgogne franche comte|le bœuf bourguignon et le comté|La Seine y prend sa source, en Côte-d’Or.
@@ -42,7 +42,7 @@ const pm=place(cm,[480,0,1040,H],15),cadres={},regions=[],fond=[];
 for(const [k,code,niv,cap,alias,miam,info] of L){const co=C.filter(c=>c.codeRegion==code),chef=co.find(c=>c.nom==cap),A=anneaux(geo(code)),pr=B[k]?plat:lam,pl=cadres[k]=B[k]?place(cadre(A.flat().map(plat)),B[k],28):pm,f=p=>pl(pr(p));
   const PA=A.map(r=>r.map(f)),som=x=>co.reduce((s,c)=>s+(c[x]||0),0),grande=co.slice().sort((x,y)=>y.population-x.population)[0];
   const d=PA.map(r=>'M'+r.slice(0,-1).map(p=>p.join(',')).join('L')+'Z').join(''),nom=G.find(x=>x.properties.code==code).properties.nom.replace("'",'’');
-  regions.push({id:'reg-'+k,nom,niv:+niv,alias,cap,capPop:chef.population,ville:grande.nom,pop:som('population'),km2:Math.round(som('surface')/100),om:B[k]?1:0,deps:DEP.filter(x=>x.codeRegion==code).map(x=>x.nom.replace("'",'’')),miam,info});
+  regions.push({id:'reg-'+k,nom,niv:Math.min(3,+niv+(B[k]?1:0)),alias,cap,capPop:chef.population,ville:grande.nom,pop:som('population'),km2:Math.round(som('surface')/100),om:B[k]?1:0,deps:DEP.filter(x=>x.codeRegion==code).map(x=>x.nom.replace("'",'’')),miam,info});
   fond.push(['reg-'+k,d,cadre(PA.flat()).map(x=>Math.round(x*10)/10),f(chef.centre.coordinates),...(B[k]?[B[k]]:[])]);
 }
 /* Pays voisins, coupés au bord de la carte ou de l'encart */
@@ -70,11 +70,11 @@ const ALIASD={'04':'alpes de haute provence','2A':'corse 20','2B':'corse 20','93
 for(const d of DC){const [num,reg,chef]=d,A=anneaux(GD.get(num)),om=OM[num],pl=om?place(cadre(A.flat().map(plat)),om,28):pm,pr=om?plat:lam,f=p=>pl(pr(p)),PA=A.map(r=>r.slice(0,-1).map(f));
   poseDe[num]=PETITE.includes(num)?p=>bl(lam(p)):f;const pref=CO.get(chef),co=C.filter(c=>c.code.startsWith(num)),som=x=>co.reduce((s,c)=>s+(c[x]||0),0),[,niv,info]=TXT.get(num);
   const sp=[...new Set(AC.filter(a=>a[1]==num&&a[3]!=chef).map(a=>a[3]))],grande=co.slice().sort((x,y)=>y.population-x.population)[0],nomV=c=>apo(c.nom.replace(/ \(.*/,''));
-  deps.push({id:'dep-'+num,nom:apo(d[6]),num,niv:+niv,alias:num+(ALIASD[num]?' '+ALIASD[num]:''),reg:cleReg.get(reg),pref:nomV(pref),prefPop:pref.population,ville:nomV(grande),sp:sp.map(c=>nomV(CO.get(c))),pop:som('population'),km2:Math.round(som('surface')/100),lon:pref.centre.coordinates[0],lat:pref.centre.coordinates[1],om:om?1:0,info});
+  deps.push({id:'dep-'+num,nom:apo(d[6]),num,niv:Math.min(3,+niv+(num.length>2?1:0)),alias:num+(ALIASD[num]?' '+ALIASD[num]:''),reg:cleReg.get(reg),pref:nomV(pref),prefPop:pref.population,ville:nomV(grande),sp:sp.map(c=>nomV(CO.get(c))),pop:som('population'),km2:Math.round(som('surface')/100),lon:pref.centre.coordinates[0],lat:pref.centre.coordinates[1],om:om?1:0,info});
   FD.push(['dep-'+num,PA.map(trace).join(''),cadre(PA.flat()).map(x=>Math.round(x*10)/10),poseDe[num](pref.centre.coordinates),...(om?[om]:[])]);
   if(reg=='11'){const t=A.map(r=>coupe(r.slice(0,-1).map(p=>bl(lam(p))),CL)).filter(r=>r.length>2).map(trace).join('');if(t)loupe.push(['dep-'+num,t])}
   for(const c of [chef,...sp]){const v=CO.get(c),st=c==chef?L.some(l=>l[1]==reg&&l[3]==v.nom)?'R':'P':'S',[lon,lat]=v.centre.coordinates,n0=nomV(v),nom=c=='97411'?'Saint-Denis (La Réunion)':c=='93066'?'Saint-Denis (Seine-Saint-Denis)':c=='97225'?'Saint-Pierre (Martinique)':c=='97416'?'Saint-Pierre (La Réunion)':n0;
-    villes.push({id:'ville-'+c,nom,niv:st=='S'?3:st=='R'||v.population>1e5?1:2,alias:{'95500':'cergy','48061':'florac','14762':'vire','58062':'chateau chinon','33063':''}[c]||'',dep:num,st,pop:v.population,lon,lat,paris:Math.round(km(PARIS,v.centre.coordinates)),pt:poseDe[num](v.centre.coordinates)})}
+    villes.push({id:'ville-'+c,nom,niv:st=='S'?3:(st=='R'||v.population>1e5)&&num.length<3?1:2,alias:{'95500':'cergy','48061':'florac','14762':'vire','58062':'chateau chinon','33063':''}[c]||'',dep:num,st,pop:v.population,lon,lat,paris:Math.round(km(PARIS,v.centre.coordinates)),pt:poseDe[num](v.centre.coordinates)})}
 }
 fs.writeFileSync(path.join(__dirname,'..','france-villes.js'),`// 101 départements, puis leurs préfectures et sous-préfectures, fabriqués par outils/construire-france.cjs (INSEE 2025, IGN). À charger après france.js.
 window.DEPARTEMENTS=[\n${deps.map(x=>JSON.stringify(x)).join(',\n')}\n];

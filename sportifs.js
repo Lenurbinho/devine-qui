@@ -66,7 +66,7 @@ Michael Jordan|us|BA|1963|M|-|2|ON|1|Il a gagné six titres NBA avec les Chicago
 Stephen Curry|us|BA|1988|M|*|1|OPMN|1|Le roi des paniers à trois points.
 Kevin Durant|us|BA|1988|M|*|4|OPMN|2|Le premier basketteur quatre fois champion olympique.
 Kobe Bryant|us|BA|1978|M|-|2|ON|1|Il a joué vingt saisons aux Los Angeles Lakers.
-Shaquille O’Neal|us|BA|1972|M|-|1|OMN|1|Il chaussait du 57 environ.
+Shaquille O’Neal|us|BA|1972|M|-|1|OMN|1|Ce géant mesure 2,16 mètres.
 Magic Johnson|us|BA|1959|M|-|1|ON|2|Son vrai prénom est Earvin.
 Larry Bird|us|BA|1956|M|-|1|ON|3|Il a fait toute sa carrière NBA aux Boston Celtics.
 Kareem Abdul-Jabbar|us|BA|1947|M|-|0|N|3|Son tir préféré s’appelait le bras roulé, ou skyhook.
@@ -82,7 +82,7 @@ Dirk Nowitzki|de|BA|1978|M|-|0|N|2|Il a joué 21 saisons dans le même club, à 
 Pau Gasol|es|BA|1980|M|-|0|OMN|3|Son frère Marc a aussi été champion NBA.
 Tim Duncan|us|BA|1976|M|-|0|ON|3|Enfant, il rêvait de devenir nageur.
 Shai Gilgeous-Alexander|ca|BA|1998|M|*|0|N|2|Champion et meilleur joueur de la NBA en 2025.
-Hakeem Olajuwon|us|BA|1963|M|-|1|ON|3|Né au Nigeria, il a d’abord été gardien de handball.
+Hakeem Olajuwon|us|BA|1963|M|-|1|ON|3|Né au Nigeria, il a d’abord été gardien de but au football.
 Yao Ming|cn|BA|1980|M|-|0||2|Il mesure 2,29 mètres.
 Allen Iverson|us|BA|1975|M|-|0|O|3|Un des plus petits grands marqueurs de la NBA : 1,83 mètre.
 Charles Barkley|us|BA|1963|M|-|2|O|3|Il joue son propre rôle dans le film Space Jam.
@@ -140,7 +140,7 @@ Armand Duplantis|se|AT|1999|M|*|2|OPM|1|Il bat sans arrêt son propre record du 
 Renaud Lavillenie|fr|AT|1986|M|?|1|O?|2|Il a battu le record du monde de la perche de Sergueï Bubka en 2014.
 Marie-José Pérec|fr|AT|1968|F|-|3|OM|1|Née en Guadeloupe, elle a allumé la vasque des Jeux de Paris avec Teddy Riner.
 Kevin Mayer|fr|AT|1992|M|?|0|OM|1|Il a détenu le record du monde du décathlon : dix épreuves en deux jours.
-Eliud Kipchoge|ke|AT|1984|M|?|2|OM|2|Le premier homme à courir un marathon en moins de deux heures, lors d’une course spéciale.
+Eliud Kipchoge|ke|AT|1984|M|?|2|OM|2|Il a couru un marathon en moins de deux heures dès 2019, lors d’une course spéciale.
 Jesse Owens|us|AT|1913|M|-|4|O|2|Il a gagné quatre médailles d’or aux Jeux de Berlin en 1936.
 Noah Lyles|us|AT|1997|M|*|1|OPM|1|Il a gagné le 100 mètres des Jeux de Paris pour 5 millièmes de seconde.
 Sydney McLaughlin-Levrone|us|AT|1999|F|*|4|OPM|2|La reine du 400 mètres haies.
@@ -191,7 +191,7 @@ Camille Muffat|fr|NA|1989|F|-|1|O?|2|Championne olympique du 400 mètres nage li
 Camille Lacourt|fr|NA|1985|M|-|0|M|2|Il a été cinq fois champion du monde de dos.
 Maxime Grousset|fr|NA|1999|M|*|0|OM|2|Ce nageur est né à Nouméa, en Nouvelle-Calédonie.
 Roxana Maracineanu|fr|NA|1975|F|-|0|OM|3|Première championne du monde française de natation, puis ministre des Sports.
-Ian Thorpe|au|NA|1982|M|-|5|OM|2|Il chaussait du 51 environ : pratique pour nager.
+Ian Thorpe|au|NA|1982|M|-|5|OM|2|Il chausse du 52 environ : pratique pour nager.
 Mark Spitz|us|NA|1950|M|-|9|O|3|Il a gagné sept médailles d’or aux Jeux de Munich en 1972.
 Caeleb Dressel|us|NA|1996|M|*|9|OPM|3|Il a gagné cinq médailles d’or aux Jeux de Tokyo.
 Summer McIntosh|ca|NA|2006|F|*|3|OPM|2|Elle a gagné trois médailles d’or à Paris, à 17 ans.
@@ -221,7 +221,7 @@ George Russell|gb|F1|1998|M|*|0||2|Il est pilote chez Mercedes.|George Russell (
 Oscar Piastri|au|F1|2001|M|*|0||2|Il roule chez McLaren.
 Carlos Sainz Jr.|es|F1|1994|M|*|0||3|Son père, lui aussi appelé Carlos, a été champion du monde des rallyes.
 Andrea Kimi Antonelli|it|F1|2006|M|*|0|M|1|Champion du monde 2026 avec Mercedes : le plus jeune de l’histoire.|Kimi Antonelli
-Niki Lauda|at|F1|1949|M|-|0|M|2|Il a repris la course 42 jours après un très grave accident.
+Niki Lauda|at|F1|1949|M|-|0|M|2|Il a repris la course environ six semaines après un très grave accident.
 Juan Manuel Fangio|ar|F1|1911|M|-|0|M|3|Cinq fois champion du monde dans les années 1950.
 Kimi Räikkönen|fi|F1|1979|M|?|0|M|2|Il parle très peu : on l’appelle Iceman.
 Jenson Button|gb|F1|1980|M|-|0|M|3|Champion du monde en 2009.
@@ -373,7 +373,7 @@ Carissa Moore|us|SU|1992|F|?|1|OM|3|Première championne olympique de surf, née
 Tony Hawk|us|SD|1968|M|?|0|?|2|Le premier à réussir un 900 : deux tours et demi en l’air.
 Nyjah Huston|us|SD|1994|M|*|0|OM|3|Il a gagné le bronze aux Jeux de Paris.
 Rayssa Leal|br|SD|2008|F|*|0|OM|2|Médaillée olympique à 13 ans, on l’appelle la petite fée.
-Aurélien Giraud|fr|SD|1998|M|*|0|M|2|Né près de Lyon, il a été champion du monde en 2023.
+Aurélien Giraud|fr|SD|1998|M|*|0|M|2|Né à Lyon, il a été champion du monde en 2023.
 Janja Garnbret|si|ER|1999|F|*|2|OPM|3|Deux fois championne olympique d’escalade.
 Adam Ondra|cz|ER|1993|M|*|0|M|3|Il crie très fort en grimpant.
 Catherine Destivelle|fr|ER|1960|F|?|0|?|2|Cette alpiniste a grimpé seule la face nord de l’Eiger.
