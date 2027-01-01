@@ -17,6 +17,7 @@ Suivre [TABLETTE.md](TABLETTE.md) et noter les remarques des enfants.
 - [x] Sauvegarder et restaurer le palmarès, l'album, les photos et les réglages (testé dans Chrome sur PC, pas encore sur la tablette).
 - [ ] Vérifier palmarès, anciens clubs et anecdotes, en commençant par les 77 joueurs du niveau facile.
 - [x] Anciens Lyonnais, lauréats et nommés des Ballons d'Or et Golden Boy, légendes des jeux de foot : 154 joueurs ajoutés.
+- [x] Choix du nombre de joueurs, de 1 à 4 (testé sur PC, pas encore sur la tablette).
 - [x] Photos libres de Wikimedia Commons et modèle de carte unique.
 
 **Fini quand :** le contrôle ne signale plus de joueurs impossibles à départager, et une sauvegarde a été restaurée sur la tablette.

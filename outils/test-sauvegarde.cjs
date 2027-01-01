@@ -11,7 +11,7 @@ const srv=http.createServer((q,r)=>{const n=q.url.split('?')[0],f=path.join(dir,
   const photo=async(p,n)=>{await p.click('[data-a=ecran][data-v=album]');await p.setInputFiles('#photos',{name:n,mimeType:'image/png',buffer:fs.readFileSync(path.join(dir,'icone-192.png'))});await p.waitForSelector('#dlg[open]');await p.click('[data-a=ferme]');await p.click('[data-a=ecran][data-v=accueil]')};
   const J=(nom,m)=>({nom,m,v:1,n:0,pts:42,ok:3,man:6,rec:7});
 
-  const A=await tablette({stats:{'joueur a':J('Joueur A',4),'joueur b':J('Joueur B',4)},album:{xavi:2,'kylian-mbappe':1},reglages:{noms:['Joueur A','Joueur B'],niv:[3,1],mode:{foot:'tab',pays:'frere'},tours:5,carte:false}});
+  const A=await tablette({stats:{'joueur a':J('Joueur A',4),'joueur b':J('Joueur B',4)},album:{xavi:2,'kylian-mbappe':1},reglages:{nb:3,noms:['Joueur A','Joueur B','Joueur C',''],niv:[3,1,2,1],mode:{foot:'tab',pays:'frere'},tours:5,carte:false}});
   await photo(A,'Kylian Mbappé.png');await palm(A);
   const [dl]=await Promise.all([A.waitForEvent('download'),A.click('[data-a=sauve]')]);
   assert.match(dl.suggestedFilename(),/^devine-qui-sauvegarde-\d{4}-\d\d-\d\d\.json$/);const txt=fs.readFileSync(await dl.path(),'utf8'),eA=await etat(A);
@@ -32,6 +32,9 @@ const srv=http.createServer((q,r)=>{const n=q.url.split('?')[0],f=path.join(dir,
   await donne(B,JSON.stringify({jeu:'devine-qui',version:1,date:'<b>',stats:{x:{nom:'<img src=x onerror=window.pirate=1>',m:'<img src=x onerror=window.pirate=1>',rec:null}},album:{'"><i>':1},photos:{xavi:'x" onerror="window.pirate=1'},reglages:{noms:[1],niv:[9,9],mode:{foot:'constructor'},tours:99}}));
   await B.click('#dlg [data-a=restaure]');await B.waitForSelector('#dlg h2:has-text("Sauvegarde restaurée")');await B.waitForTimeout(200);
   const p=await etat(B);assert.equal(await B.evaluate(()=>window.pirate),undefined);assert.deepEqual(p.album,{});assert.deepEqual(p.photos,eB.photos);assert.deepEqual(p.reglages,eB.reglages);assert.equal(Object.values(p.stats)[0].m,0);
+
+  await B.click('#dlg [data-a=ferme]');const vieux=JSON.parse(txt);delete vieux.reglages.nb;vieux.reglages.noms=['Ancien A','Ancien B'];vieux.reglages.niv=[2,3];await donne(B,JSON.stringify(vieux));await B.click('#dlg [data-a=restaure]');await B.waitForSelector('#dlg h2:has-text("Sauvegarde restaurée")');
+  const o=(await etat(B)).reglages;assert.deepEqual([o.noms,o.niv,o.nb],[['Ancien A','Ancien B','',''],[2,3,1,1],3],'Ancienne sauvegarde à 2 joueurs');
 
   assert.deepEqual(erreurs,[]);await b.close();console.log('Sauvegarde et restauration : tout est bon.');process.exit()
 })().catch(e=>{console.log('ÉCHEC',e);process.exit(1)});

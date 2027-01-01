@@ -57,3 +57,10 @@ Le dépôt est public : les prénoms et âges des enfants ont été retirés. Le
 **Cartes :** l'esprit des vignettes de collection, sans le nom ni le logo Panini.
 
 **Choix :** les légendes féminines de FC 25 et FC 26 ne sont pas dans le jeu, car les questions et les titres sont écrits pour le foot masculin. Le pied fort inconnu vaut « ? » : la question est offerte.
+
+## 7. De 1 à 4 joueurs
+> Mets en ligne. Propose aussi de choisir le nombre de joueurs : de 1 à 4.
+
+**Livré :** la version de la partie 6 est en ligne. Ensuite, choix de 1 à 4 joueurs avant le match, avec un prénom et un niveau pour chacun.
+
+**Choix :** à 3 ou 4, celui qui choisit le mystère change à chaque tour, pour que tout le monde joue avec tout le monde. Seul, la tablette choisit ou montre un drapeau, et le match ne compte ni victoire ni nul au palmarès.

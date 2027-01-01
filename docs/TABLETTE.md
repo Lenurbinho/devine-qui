@@ -32,6 +32,7 @@ Les cartes ont déjà une photo. Il faut internet la première fois qu'une carte
 - [ ] Le jeu s'ouvre depuis l'icône, en paysage, sans rien de coupé.
 - [ ] Un match de foot « L'autre choisit », 1 manche chacun.
 - [ ] L'album : les photos s'affichent, le nom et le numéro se lisent bien.
+- [ ] Un match seul, puis un match à 3 ou 4 : chacun devine et choisit à son tour.
 - [ ] Un match de pays « Le drapeau », avec le placement sur la carte.
 - [ ] Les boutons sont faciles à toucher et les textes se lisent sans aide.
 - [ ] Le plus jeune trouve environ une fois sur deux. Sinon, changer son niveau.
