@@ -7,17 +7,18 @@ Jeu de devinettes en français pour deux enfants sur tablette Galaxy (Chrome, pa
 - De 1 à 4 joueurs (`R.nb` dans les réglages, `S.nb` pendant un match, 2 par défaut). Chacun devine une fois par tour ; celui qui choisit (`secretDe`) change à chaque tour et n'est jamais celui qui devine. Seul : pas de mode « l'autre choisit », ni victoire ni nul au palmarès. Égalité en tête : match nul pour les premiers seulement.
 
 ## Fichiers
-- `index.html` : écrans, style, règles. Les thématiques sont dans l'objet `TH` ; en ajouter une = une liste + ses questions + ses couleurs (`body.nomdutheme`).
+- `index.html` : écrans, style, règles. Les thématiques sont dans l'objet `TH` ; chacune apporte tout ce qui lui est propre. Jamais de test sur le nom d'un thème ailleurs dans le code.
 - `joueurs.js` : une ligne par joueur, format décrit en tête de fichier. C'est l'état au 1er janvier 2027 : ne pas y corriger les clubs à la main, le robot s'en charge.
 - `transferts.json` : écrit par le robot, appliqué par-dessus `joueurs.js`. Le jeu le lit directement sur raw.githubusercontent.com, car les commits du robot ne relancent pas forcément GitHub Pages.
 - `maj/maj.mjs` : le robot (`.github/workflows/transferts.yml`, chaque nuit). Il lit Wikipédia par son API officielle. Un changement n'est appliqué que s'il est encore là un autre jour (protection contre le vandalisme) ; plus de 30 % de changements d'un coup = rien n'est modifié. Compte rendu dans `maj/rapport.txt`, correspondance des noms de clubs dans `maj/clubs.json`.
 - `maj/test.mjs` : `node maj/test.mjs` avant toute modification du robot. `outils/verifier.cjs` : contrôle toutes les fiches et toutes les questions. `outils/test-partie.cjs` : joue des parties dans Chrome, captures dans `captures/`. `outils/test-joueurs.cjs` : matchs à 1, 2, 3 et 4 joueurs, et reprise d'un ancien match. `outils/test-sauvegarde.cjs` : sauvegarde d'une tablette, restauration sur une autre, fichiers incorrects.
 - `photos.js` : une ligne par joueur (`u` adresse, `f` fichier Commons, `a` auteur, `l` et `lu` licence, `c` cadrage facultatif : zoom, centre x %, centre y %). Sans ligne, ou sans internet, la carte montre le maillot. Regarder chaque nouvelle photo à l'écran avant de la garder : bon joueur, visage visible.
+- `sportifs.js` : 391 sportifs hors football, une ligne par personne, format en tête de fichier. Faits relevés sur Wikipédia et Wikidata au 1er janvier 2027 ; aucun robot ne les met à jour. `photos-sportifs.js` : leurs photos, mêmes règles que `photos.js`. `outils/test-sportifs.cjs` : un match de sportifs et l'album.
 - `pays.js`, `drapeaux.js`, `carte.js` : 196 pays, drapeaux (flag-icons, MIT), carte Natural Earth (domaine public).
 - `sw.js`, `manifest.json` : installation sur la tablette et jeu hors ligne.
 
 ## L'album
-Trouver un joueur débloque sa carte (`dq_album`). Cadre blanc = facile, argent = moyen, or = difficile. Toutes les cartes, même à trouver, sortent du même modèle `panini(x)` : drapeau en haut à gauche, numéro en haut à droite, nom sur un bandeau aux couleurs du pays, poste, club et année en bas. Ne pas créer de variante pour un joueur. Photos ajoutées par la famille : IndexedDB `devine-qui`, jamais envoyées ailleurs ; elles passent avant celles de Commons. L'import groupé reconnaît le nom du joueur dans le nom du fichier.
+Un rayon par thème à cartes (Foot, Sportifs). Trouver un joueur ou un sportif débloque sa carte (`dq_album`). Cadre blanc = facile, argent = moyen, or = difficile. Toutes les cartes, même à trouver, sortent du même modèle `panini(x)` : drapeau en haut à gauche, numéro ou dessin du sport en haut à droite, nom sur un bandeau aux couleurs du pays, deux lignes en bas. Chaque thème fournit ces morceaux par `carte(x)`. Ne pas créer de variante pour un joueur. Photos ajoutées par la famille : IndexedDB `devine-qui`, jamais envoyées ailleurs ; elles passent avant celles de Commons. L'import groupé reconnaît le nom du joueur dans le nom du fichier.
 
 ## Contraintes
 - Pas de prénom ni d'âge d'enfant dans le dépôt : ils sont saisis sur la tablette et y restent.
@@ -33,7 +34,7 @@ Le dépôt est public : jamais de prénom, d'âge ou de photo des enfants, ni da
 ## Façon de travailler
 1. Partir de `main` à jour (`git pull` : le robot y écrit la nuit) et créer une branche.
 2. Une seule étape de la feuille de route à la fois.
-3. Contrôler : `npm install` la première fois, puis `npm run verifier` (immédiat) `npm run partie`, `npm run joueurs` et `npm run sauvegarde` (Chrome), qui peuvent tourner en même temps. Regarder les captures.
+3. Contrôler : `npm install` la première fois, puis `npm run verifier` (immédiat) `npm run partie`, `npm run joueurs`, `npm run sportifs` et `npm run sauvegarde` (Chrome), qui peuvent tourner en même temps. Regarder les captures.
 4. Mettre à jour la feuille de route, et ajouter à `HISTORIQUE.md` la demande et les choix faits.
 5. Fusionner dans `main` met le jeu en ligne pour les enfants : demander l'accord du propriétaire avant.
 

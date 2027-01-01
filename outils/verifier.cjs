@@ -9,7 +9,7 @@ const html=lis('index.html'),deb=html.indexOf('/* ---------- outils'),fin=html.i
 if(deb<0||fin<0)throw Error('Repères « outils » ou « état » introuvables dans index.html');
 const faux={querySelector:()=>null},ctx={document:faux,localStorage:{getItem:()=>null,setItem(){}},console};
 ctx.window=ctx;vm.createContext(ctx);
-for(const f of ['joueurs.js','photos.js','pays.js','drapeaux.js','carte.js'])vm.runInContext(lis(f),ctx,{filename:f});
+for(const f of ['joueurs.js','photos.js','sportifs.js','photos-sportifs.js','pays.js','drapeaux.js','carte.js'])vm.runInContext(lis(f),ctx,{filename:f});
 vm.runInContext(html.slice(deb,fin)+'\nwindow.TH=TH;window.NAT=NAT;window.ligueDe=ligueDe;window.drapeau=drapeau;',ctx,{filename:'index.html'});
 const {TH,NAT,PAYS,CARTE}=ctx;
 
@@ -27,6 +27,23 @@ ctx.JOUEURS_TXT.trim().split('\n').forEach(l=>{
   if(!/^\d+$/.test(f[9]))err(`${n} : numéro « ${f[9]} »`);
   if(!f[10])err(`${n} : anecdote vide`);
 });
+/* Fiches des sportifs */
+const SP=ctx.SPORTS;
+ctx.SPORTIFS_TXT.trim().split('\n').forEach(l=>{
+  const f=l.split('|'),n=f[0];
+  if(f.length<10||f.length>11)err(`${n} : ${f.length} champs au lieu de 10 ou 11`);
+  f[1].split(',').forEach(c=>{if(!NAT[c])err(`${n} : pays inconnu « ${c} »`);else if(!ctx.drapeau(c))err(`${n} : drapeau manquant « ${c} »`)});
+  if(!SP[f[2]])err(`${n} : sport « ${f[2]} »`);
+  if(!(+f[3]>1890&&+f[3]<2015))err(`${n} : naissance « ${f[3]} »`);
+  if(!/^[MF]$/.test(f[4]))err(`${n} : H ou F « ${f[4]} »`);
+  if(!/^[*?-]$/.test(f[5]))err(`${n} : carrière « ${f[5]} »`);
+  if(!/^\d+$/.test(f[6]))err(`${n} : médailles d'or « ${f[6]} »`);
+  if(!/^[OPMGTNR?]*$/.test(f[7]))err(`${n} : palmarès « ${f[7]} »`);
+  if(+f[6]&&!f[7].includes('O')||f[7].includes('P')&&!+f[6])err(`${n} : médailles et palmarès se contredisent`);
+  if(!/^[123]$/.test(f[8]))err(`${n} : niveau « ${f[8]} »`);
+  if(!f[9])err(`${n} : anecdote vide`);
+});
+for(const id in ctx.PHOTOS)if(!Object.values(TH).some(t=>t.cartes&&t.liste.some(x=>x.id==id)))err(`photo sans fiche : ${id}`);
 /* Pays */
 PAYS.forEach(p=>{
   if(!CARTE.p.some(x=>x[0]==p.id))err(`${p.nom} : absent de la carte`);

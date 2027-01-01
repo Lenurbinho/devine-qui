@@ -71,3 +71,15 @@ Le dépôt est public : les prénoms et âges des enfants ont été retirés. Le
 **Cause :** GitHub Pages laisse le navigateur garder les fichiers 10 minutes, et le jeu s'en contentait.
 
 **Corrigé :** le jeu redemande toujours la dernière version, la cherche aussi quand on y revient, et se recharge seul sur l'accueil, jamais pendant un match. Le numéro de version est affiché en bas de l'accueil.
+
+## 9. Préparer les thèmes suivants
+> Tout semble bon, on passe à la suite.
+
+**Livré :** le code ne suppose plus qu'il n'existe que le foot et les pays. Rien ne change à l'écran.
+
+## 10. Thème « Sportifs connus »
+> Sportifs connus, mais j'en veux plus, avec l'album également.
+
+**Livré :** 391 sportifs dans 35 sports, leurs cartes avec photo, et un rayon à eux dans l'album, rangé par sport.
+
+**Choix :** pas de footballeurs, ils ont déjà leur thème. Les championnes et champions sont mélangés, avec une question « Une femme ? ». Les médailles des Jeux paralympiques comptent comme celles des Jeux olympiques. « Champion du monde ? » est offerte pour le tennis, le golf et la voile au large, où la question n'a pas de sens.

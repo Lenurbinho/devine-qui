@@ -20,25 +20,27 @@ Un objet `{ 'Onglet': [ ['Question ?', x => réponse], … ] }`.
 - Viser 5 ou 6 onglets, 12 questions au plus par onglet, sauf liste de clubs ou de régions.
 
 ## 4. Brancher dans `index.html`
-1. Une entrée dans `TH` : `nom`, `un`, `le`, `liste`, `q`, `modes`, et le mode par défaut dans `R.mode`.
-   Attention : `R` est relu depuis la tablette avec `Object.assign`, qui remplace `mode` en entier. Une tablette déjà utilisée n'aura donc pas le nouveau mode : fusionner `mode` séparément.
-2. Les couleurs : `body.montheme{--fond1…}`, sur le modèle de `body.pays`.
-3. Un bouton sur l'écran `accueil`.
-4. Remplacer les tests en dur. Le code ne connaît que deux thèmes, et tout ce qui n'est pas « foot » est souvent traité comme « pays ». À reprendre :
+1. Une entrée dans `TH`, sur le modèle de `foot` et `pays`. Le reste du jeu ne connaît aucun nom de thème : ne jamais écrire de test sur `S.theme`.
 
-| Endroit | Ce qui est en dur |
+| Champ | Rôle |
 |---|---|
-| `E.accueil` | les deux boutons de thème |
-| `E.reglages` | le bonus carte, réservé à `pays` |
-| `E.choix` | le drapeau de la vignette |
-| `E.revele` | la fiche : `foot`, sinon pays |
-| `E.album`, `A.vignette`, import de photos | `TH.foot` seulement |
-| `dessine` | la classe de `body`, la carte à la révélation |
-| `filtre` | le drapeau affiché quand `nat` est absent |
-| `finManche` | l'album pour `foot`, la carte pour `pays` |
-| `monde`, `vueDe`, `marque`, clic sur `#cjeu` | la carte `CARTE` du monde |
+| `nom`, `un`, `le`, `liste`, `q` | textes, fiches, questions |
+| `modes`, `mode` | façons de jouer, et celle par défaut. Une tablette déjà utilisée reçoit le défaut toute seule |
+| `deco` | classe de `body` pour les couleurs |
+| `affiche()`, `resume()` | dessin et phrase du bouton d'accueil |
+| `image(x)`, `imageCherche` | vignette pour choisir, et si la recherche la montre aussi |
+| `fiche(x)` | ce qu'on voit à la révélation |
+| `bravo`, `rate` | les deux verdicts |
+| `cartes: true` | trouver une fiche gagne une carte de l'album. Il faut alors aussi les cinq lignes suivantes |
+| `carte(x)` | `dessin` (sans photo), `rond` (en haut à droite), `l1` et `l2` (lignes du bas) |
+| `page(x)`, `onglet(k)` | rangement de l'album : clé de page, et texte de son bouton |
+| `cache(x)` | indice écrit sur une carte à trouver |
+| `detail(x)` | facultatif : précision sous le nom quand on choisit en secret |
+| `bonusCarte: true` | placer le pays sur la carte du monde (`CARTE`) |
 
-Le plus propre est de donner ces comportements au thème (`album`, `carte`, `vignette(x)`, `fiche(x)`), puis de vérifier que foot et pays n'ont pas changé **avant** d'ajouter le nouveau.
+2. Les couleurs : `body.montheme{--fond1…}`, sur le modèle de `body.pays`.
+3. Une fiche à cartes a aussi `nat` (codes de `NAT`, pour le drapeau et les couleurs), `wiki` et `info`. Les `id` sont communs à tout l'album : les préfixer (`sport-…`). `ficheCarte(x, lignes)` dessine la révélation.
+4. La carte de France demandera son propre fond : `monde`, `vueDe`, `marque` et le clic sur `#cjeu` lisent `CARTE`.
 
 ## 5. Contrôler
 1. `npm run verifier` parcourt tout seul les thèmes de `TH`, mais il faut ajouter le nouveau fichier de données dans sa liste, et ses règles de forme.
@@ -47,6 +49,6 @@ Le plus propre est de donner ces comportements au thème (`album`, `carte`, `vig
 4. Augmenter le numéro dans `sw.js`.
 
 ## Particularités prévues
-**Sportifs.** Le robot ne suit que le foot. Préférer des questions stables (sport, pays, époque, titres olympiques, sport individuel ou collectif) à « dans quelle équipe en ce moment ? ».
+**Sportifs (fait).** Le robot ne suit que le foot. Questions stables (sport, pays, époque, titres olympiques, sport individuel ou collectif) à « dans quelle équipe en ce moment ? ».
 
 **France.** Régions, puis départements, puis villes : trois listes, une seule carte. La carte du monde est trop grossière : il faut un fond de France séparé (contours IGN Admin Express, licence ouverte), avec l'outre-mer en encarts. Le bonus carte fonctionne déjà avec le principe « tracé, cadre, point ».
