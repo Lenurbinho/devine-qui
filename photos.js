@@ -394,5 +394,6 @@ window.PHOTOS={
 "ashley-cole":{"u":"d/d5/ACole.JPG","f":"ACole.JPG","a":"Stanislav Vedmid","l":"CC BY-SA 3.0","lu":"https://creativecommons.org/licenses/by-sa/3.0"},
 "hernan-crespo":{"u":"f/fe/Hern%C3%A1n_Crespo.png","f":"Hernán Crespo.png","a":"Omgosh30","l":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},
 "sol-campbell":{"u":"thumb/2/2c/Sol_Campbell2014.jpg/500px-Sol_Campbell2014.jpg","f":"Sol Campbell2014.jpg","a":"Stefan Schäfer, Lich","l":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","c":[1.4,0,3]},
-"gianluca-zambrotta":{"u":"thumb/8/81/Gianluca_Zambrotta_2.jpg/500px-Gianluca_Zambrotta_2.jpg","f":"Gianluca Zambrotta 2.jpg","a":"Paul Blank","l":"CC BY 2.5","lu":"https://creativecommons.org/licenses/by/2.5"}
+"gianluca-zambrotta":{"u":"thumb/8/81/Gianluca_Zambrotta_2.jpg/500px-Gianluca_Zambrotta_2.jpg","f":"Gianluca Zambrotta 2.jpg","a":"Paul Blank","l":"CC BY 2.5","lu":"https://creativecommons.org/licenses/by/2.5"},
+"abedi-pele":{"u":"8/85/Abedi_Pele_2007.jpg","f":"Abedi Pele 2007.jpg","a":"Christophe95","l":"CC BY-SA 3.0","lu":"https://creativecommons.org/licenses/by-sa/3.0"}
 };

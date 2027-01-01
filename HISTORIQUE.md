@@ -83,3 +83,8 @@ Le dépôt est public : les prénoms et âges des enfants ont été retirés. Le
 **Livré :** 391 sportifs dans 35 sports, leurs cartes avec photo, et un rayon à eux dans l'album, rangé par sport.
 
 **Choix :** pas de footballeurs, ils ont déjà leur thème. Les championnes et champions sont mélangés, avec une question « Une femme ? ». Les médailles des Jeux paralympiques comptent comme celles des Jeux olympiques. « Champion du monde ? » est offerte pour le tennis, le golf et la voile au large, où la question n'a pas de sens.
+
+## 11. Photos manquantes
+> Y a-t-il un « Commons » dans d'autres langues ? Cherche aussi plus large pour la photo manquante du foot.
+
+**Livré :** Abedi Pelé a sa photo. Commons est commun à toutes les langues ; la recherche a aussi porté sur une douzaine de Wikipédia et sur Openverse. Rien d'utilisable pour Summer McIntosh, Ariarne Titmus, Carole Montillet et Kauli Vaast : images supprimées de Commons, interdites de modification, ou sans visage visible.
