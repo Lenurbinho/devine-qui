@@ -1,0 +1,101 @@
+01|3|On y élève les célèbres volailles de Bresse.
+02|3|Jean de La Fontaine, l’auteur des fables, est né à Château-Thierry.
+03|3|La ville de Vichy est connue pour ses eaux et ses pastilles.
+04|2|La lavande fleurit chaque été sur le plateau de Valensole.
+05|2|Briançon, à plus de 1 300 mètres, est l’une des plus hautes villes d’Europe.
+06|1|Chaque année, le Festival de Cannes y accueille des stars du cinéma.
+07|2|La grotte Chauvet garde des dessins vieux de plus de 30 000 ans.
+08|2|Le poète Arthur Rimbaud est né à Charleville.
+09|3|Un château fort à trois tours domine la ville de Foix.
+10|3|Vu du ciel, le centre de Troyes a la forme d’un bouchon de champagne.
+11|2|La cité fortifiée de Carcassonne a donné son nom à un jeu de société.
+12|2|Le viaduc de Millau est l’un des plus hauts ponts du monde.
+13|1|On y trouve le Vieux-Port de Marseille, les calanques et la Camargue.
+14|1|Les Alliés y ont débarqué le 6 juin 1944, notamment sur Omaha Beach.
+15|3|Ses montagnes sont les restes d’un immense volcan éteint.
+16|3|Angoulême accueille un célèbre festival de bande dessinée.
+17|2|Fort Boyard est posé dans la mer, au large de ses côtes.
+18|3|La cathédrale de Bourges est classée au patrimoine mondial.
+19|3|Tulle est connue pour ses accordéons.
+21|2|Il est connu pour la moutarde de Dijon et les vins de Bourgogne.
+22|2|Ses rochers roses forment la Côte de granit rose.
+23|3|Aubusson est célèbre pour ses tapisseries.
+24|2|Des hommes de la préhistoire ont peint la grotte de Lascaux.
+25|2|Les automobiles Peugeot viennent de la région de Montbéliard.
+26|2|Le nougat de Montélimar y est fabriqué.
+27|3|Le peintre Claude Monet y a créé son jardin, à Giverny.
+28|3|La cathédrale de Chartres est célèbre pour ses vitraux bleus.
+29|1|Son nom vient du latin et veut dire « la fin de la terre ».
+2A|1|La ville de Bonifacio est perchée au bord d’une falaise.
+2B|1|Le Monte Cinto, le plus haut sommet de Corse, s’y trouve.
+30|2|Les Romains y ont construit le pont du Gard.
+31|1|On assemble des avions Airbus à Toulouse.
+32|3|D’Artagnan, le mousquetaire, venait de ce pays.
+33|1|La dune du Pilat est la plus haute dune d’Europe.
+34|1|À Sète, des jouteurs s’affrontent debout sur des bateaux.
+35|1|Les corsaires partaient de Saint-Malo.
+36|3|Le fromage de Valençay y a la forme d’une pyramide coupée.
+37|2|Léonard de Vinci a passé ses dernières années à Amboise.
+38|2|Grenoble a accueilli les Jeux olympiques d’hiver en 1968.
+39|2|Louis Pasteur, qui a mis au point le vaccin contre la rage, est né à Dole.
+40|2|Une immense forêt de pins le recouvre en grande partie.
+41|3|Le château de Chambord est le plus grand des châteaux de la Loire.
+42|2|Le stade de Saint-Étienne est surnommé « le Chaudron ».
+43|3|Une immense statue rouge domine la ville du Puy-en-Velay.
+44|1|À Nantes, un grand éléphant mécanique promène les visiteurs.
+45|2|Jeanne d’Arc a délivré Orléans en 1429.
+46|3|Au gouffre de Padirac, on navigue sur une rivière souterraine.
+47|3|Le pruneau d’Agen est sa spécialité.
+48|3|C’est le département le moins peuplé de France.
+49|2|Le château d’Angers abrite une tapisserie de plus de 100 mètres de long.
+50|1|Le Mont-Saint-Michel se dresse dans sa baie.
+51|2|De nombreux rois de France ont été sacrés à Reims.
+52|3|Charles de Gaulle a vécu à Colombey-les-Deux-Églises.
+53|3|Le peintre Henri Rousseau, dit le Douanier Rousseau, est né à Laval.
+54|2|La place Stanislas, à Nancy, est connue pour ses grilles dorées.
+55|3|La bataille de Verdun s’y est déroulée en 1916.
+56|1|On peut voir des milliers de menhirs à Carnac.
+57|2|Metz a son propre Centre Pompidou, un grand musée d’art.
+58|3|Le circuit de Magny-Cours a accueilli la Formule 1.
+59|1|La course cycliste Paris-Roubaix y passe sur des pavés.
+60|2|Le parc Astérix et le château de Chantilly s’y trouvent.
+61|3|Le village de Camembert a donné son nom au fromage.
+62|1|Le tunnel sous la Manche part des environs de Calais.
+63|2|Le puy de Dôme est un volcan endormi.
+64|1|Le roi Henri IV est né à Pau.
+65|2|Le pic du Midi porte un observatoire pour regarder les étoiles.
+66|2|Le Train jaune y traverse les Pyrénées.
+67|1|Le Parlement européen se réunit à Strasbourg.
+68|2|Un musée de Mulhouse expose une immense collection de Bugatti.
+69|1|Les frères Lumière ont tourné l’un de leurs premiers films à Lyon.
+70|3|Le Corbusier y a construit une célèbre chapelle, à Ronchamp.
+71|2|La roche de Solutré domine les vignes, près de Mâcon.
+72|2|Les 24 Heures du Mans s’y courent chaque année.
+73|1|Albertville a accueilli les Jeux olympiques d’hiver en 1992.
+74|1|Le mont Blanc, le plus haut sommet des Alpes, s’y trouve.
+75|1|C’est à la fois une ville et un département.
+76|1|Les falaises d’Étretat ont la forme d’arches.
+77|1|Disneyland Paris s’y trouve.
+78|1|Le roi Louis XIV a fait agrandir le château de Versailles.
+79|3|On se promène en barque dans le Marais poitevin.
+80|2|La cathédrale d’Amiens est l’une des plus grandes de France.
+81|3|Le peintre Toulouse-Lautrec est né à Albi.
+82|3|Le peintre Ingres est né à Montauban.
+83|1|Toulon est un grand port de la Marine nationale.
+84|2|Au Moyen Âge, des papes ont vécu à Avignon.
+85|1|Le Vendée Globe, un tour du monde à la voile, part des Sables-d’Olonne.
+86|3|Le Futuroscope se trouve près de Poitiers.
+87|3|Limoges est célèbre pour sa porcelaine.
+88|2|Les images d’Épinal, très colorées, viennent de là.
+89|3|À Guédelon, on construit un château fort comme au Moyen Âge.
+90|3|Un lion géant en pierre domine la ville de Belfort.
+91|2|Son autodrome de Linas-Montlhéry a vu battre de nombreux records.
+92|1|Les tours de la Défense s’y trouvent.
+93|1|Le Stade de France est à Saint-Denis.
+94|2|Le marché de Rungis nourrit une grande partie de la région parisienne.
+95|2|Van Gogh a passé ses derniers mois à Auvers-sur-Oise. Les bureaux de la préfecture sont à Cergy.
+971|1|Son volcan s’appelle la Soufrière.
+972|1|Son volcan s’appelle la montagne Pelée.
+973|2|Les fusées Ariane décollent de Kourou.
+974|1|Le piton de la Fournaise est l’un des volcans les plus actifs du monde.
+976|2|Des tortues marines nagent dans son grand lagon.

@@ -11,7 +11,7 @@ const srv=http.createServer((q,r)=>{const n=q.url.split('?')[0],f=path.join(dir,
   const photo=async(p,n)=>{await p.click('[data-a=ecran][data-v=album]');await p.setInputFiles('#photos',{name:n,mimeType:'image/png',buffer:fs.readFileSync(path.join(dir,'icone-192.png'))});await p.waitForSelector('#dlg[open]');await p.click('[data-a=ferme]');await p.click('[data-a=ecran][data-v=accueil]')};
   const J=(nom,m)=>({nom,m,v:1,n:0,pts:42,ok:3,man:6,rec:7});
 
-  const A=await tablette({stats:{'joueur a':J('Joueur A',4),'joueur b':J('Joueur B',4)},album:{xavi:2,'sport-teddy-riner':3,'kylian-mbappe':1},reglages:{nb:3,noms:['Joueur A','Joueur B','Joueur C',''],niv:[3,1,2,1],mode:{foot:'tab',pays:'frere',sport:'tab',france:'drap'},tours:5,carte:false}});
+  const A=await tablette({stats:{'joueur a':J('Joueur A',4),'joueur b':J('Joueur B',4)},album:{xavi:2,'sport-teddy-riner':3,'kylian-mbappe':1},reglages:{nb:3,noms:['Joueur A','Joueur B','Joueur C',''],niv:[3,1,2,1],mode:{foot:'tab',pays:'frere',sport:'tab',france:'drap',dep:'drap',ville:'drap'},tours:5,carte:false}});
   await photo(A,'Kylian Mbappé.png');await palm(A);
   const [dl]=await Promise.all([A.waitForEvent('download'),A.click('[data-a=sauve]')]);
   assert.match(dl.suggestedFilename(),/^devine-qui-sauvegarde-\d{4}-\d\d-\d\d\.json$/);const txt=fs.readFileSync(await dl.path(),'utf8'),eA=await etat(A);

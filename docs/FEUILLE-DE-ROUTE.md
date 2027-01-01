@@ -32,11 +32,11 @@ Chaque thème apporte ses textes, ses images et ses règles. 302 écrans compar�
 - [ ] Essai sur la tablette.
 **Fini quand :** un match complet est joué par les enfants.
 
-### 5. Thème « France » : régions prêtes, à essayer
+### 5. Thème « France » : prêt, à essayer
 - [x] 18 régions, 61 questions, carte à nommer et carte à toucher, outre-mer en encarts.
-- [ ] Essai des régions sur la tablette.
-- [ ] Départements.
-- [ ] Villes.
+- [x] 101 départements, 60 questions, cadre agrandi autour de Paris.
+- [x] 334 villes, 52 questions : 18 capitales de région, 83 autres préfectures, 233 sous-préfectures (niveau difficile).
+- [ ] Essai sur la tablette.
 
 Régions, puis départements, puis villes, avec une carte de France et l'outre-mer.
 **Fini quand :** les régions sont jouables avec le bonus carte ; départements et villes suivent séparément.
@@ -55,5 +55,6 @@ Régions, puis départements, puis villes, avec une carte de France et l'outre-m
 - Photos : il faut internet la première fois qu'une carte s'affiche ; ensuite elle reste sur la tablette. Plusieurs légendes sont photographiées après leur carrière, et quelques photos sont floues.
 - Si une photo est supprimée de Commons, la carte montre le maillot.
 - Sportifs : état au 1er janvier 2027, à rafraîchir à la main après de grands championnats. Les anecdotes n'ont pas toutes été vérifiées une par une. Quand on ne sait pas si une carrière est finie, la question est offerte (53 cas). Sans photo libre où on les voit : Summer McIntosh, Ariarne Titmus et Carole Montillet ; leur carte montre le dessin du sport.
+- France : découpage INSEE de 2025, à refaire si des sous-préfectures changent. Les anecdotes des départements n'ont pas été vérifiées une par une.
 - La population des pays date de 2019 pour la plupart : l'année est affichée.
 - Palmarès, album et photos sont perdus si on efface les données de Chrome sans avoir fait de sauvegarde.

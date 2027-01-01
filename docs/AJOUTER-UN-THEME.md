@@ -39,6 +39,8 @@ Un objet `{ 'Onglet': [ ['Question ?', x => réponse], … ] }`.
 | `bonusCarte: true`, `fond` | placer la réponse sur une carte, au format de `CARTE` ou de `FRANCE` (tracé, cadre, point, encart) |
 | `direct: true` | carte sans zoom : un toucher choisit, le bouton « C'est là ! » valide |
 | `regle`, `montre(x)`, `indices(x)` | façon de jouer `drap` : une image s'affiche, il faut nommer ; trois indices |
+| `groupe`, `choixGroupe` | plusieurs listes sous un seul bouton d'accueil (`groupe` = clé du thème principal), et leur nom dans « Que deviner ? » |
+| `lieu(x)`, `point(x)` | endroit de la carte à toucher (sinon `x.id`), et place et texte du repère |
 | `sansBonus: true` | pas de bonus carte dans la façon `drap`, qui montre déjà la réponse sur la carte |
 
 2. Les couleurs : `body.montheme{--fond1…}`, sur le modèle de `body.pays`.
@@ -54,4 +56,4 @@ Un objet `{ 'Onglet': [ ['Question ?', x => réponse], … ] }`.
 ## Particularités prévues
 **Sportifs (fait).** Le robot ne suit que le foot. Questions stables (sport, pays, époque, titres olympiques, sport individuel ou collectif) à « dans quelle équipe en ce moment ? ».
 
-**France.** Régions faites. Départements, puis villes : réutiliser `outils/construire-france.cjs` (projection, encarts, voisins). Les départements de la petite couronne sont trop petits pour le doigt : prévoir un encart Île-de-France.
+**France (fait).** Trois listes dans un groupe : régions, départements, villes. Pour une ville, on touche son département. Paris et sa petite couronne ont un cadre agrandi (`loupe`).

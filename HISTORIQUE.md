@@ -97,3 +97,10 @@ Ensuite, avec l'accord du propriétaire : Kauli Vaast a une photo libre en actio
 **Livré :** les 18 régions. Trois façons de jouer : une région est en rouge et il faut la nommer, la tablette choisit, ou l'autre choisit. Bonus de 3 points pour toucher la bonne région.
 
 **Choix :** les cinq régions d'outre-mer sont dans des encadrés, qui ne sont pas à la même échelle. Un toucher choisit la région, un bouton valide, pour éviter les erreurs de doigt. Une région ne revient pas juste après avoir été jouée. Pas de cartes dans l'album pour les régions.
+
+## 13. Thème « France » : départements et villes
+> Continue avec départements et villes (je veux chaque capitale de région et de département ainsi que les sous-préfectures, ces dernières étant au niveau difficile).
+
+**Livré :** sous le même bouton « France », un choix entre régions, départements et villes. 101 départements et 334 villes, toutes celles de la liste INSEE de 2025.
+
+**Choix :** villes faciles = capitales de région et préfectures de plus de 100 000 habitants ; moyennes = les autres préfectures ; difficiles = les sous-préfectures. Le niveau difficile mélange aussi des préfectures moyennes, comme dans les autres thèmes. Pour le bonus, on touche le département de la ville, pas la ville elle-même, trop petite pour un doigt.

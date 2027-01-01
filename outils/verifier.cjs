@@ -9,7 +9,7 @@ const html=lis('index.html'),deb=html.indexOf('/* ---------- outils'),fin=html.i
 if(deb<0||fin<0)throw Error('Repères « outils » ou « état » introuvables dans index.html');
 const faux={querySelector:()=>null},ctx={document:faux,localStorage:{getItem:()=>null,setItem(){}},console};
 ctx.window=ctx;vm.createContext(ctx);
-for(const f of ['joueurs.js','photos.js','sportifs.js','photos-sportifs.js','pays.js','drapeaux.js','carte.js','france.js'])vm.runInContext(lis(f),ctx,{filename:f});
+for(const f of ['joueurs.js','photos.js','sportifs.js','photos-sportifs.js','pays.js','drapeaux.js','carte.js','france.js','france-villes.js'])vm.runInContext(lis(f),ctx,{filename:f});
 vm.runInContext(html.slice(deb,fin)+'\nwindow.TH=TH;window.NAT=NAT;window.ligueDe=ligueDe;window.drapeau=drapeau;',ctx,{filename:'index.html'});
 const {TH,NAT,PAYS,CARTE}=ctx;
 
@@ -52,6 +52,11 @@ PAYS.forEach(p=>{
 });
 /* Régions */
 ctx.REGIONS.forEach(r=>{if(!ctx.FRANCE.p.some(x=>x[0]==r.id&&x[1]&&x[3]))err(`${r.nom} : absente de la carte de France`);for(const k of ['cap','miam','info'])if(!r[k])err(`${r.nom} : ${k} vide`);if(!(r.pop>0&&r.km2>0))err(`${r.nom} : population ou superficie`)});
+/* Départements et villes */
+const FD=new Set(ctx.FRANCE_DEP.p.map(p=>p[0]));if(ctx.DEPARTEMENTS.length!=101)err('il faut 101 départements');
+ctx.DEPARTEMENTS.forEach(d=>{if(!FD.has(d.id))err(`${d.nom} : absent de la carte`);if(!d.info||!d.pref||!/^[123]$/.test(d.niv))err(`${d.nom} : fiche incomplète`);if(!ctx.VILLES.some(v=>v.dep==d.num&&v.st!='S'&&v.nom.replace(/ \(.*/,'')==d.pref))err(`${d.nom} : préfecture absente des villes`);
+  d.sp.forEach(s=>{if(!ctx.VILLES.some(v=>v.dep==d.num&&v.st=='S'&&v.nom.replace(/ \(.*/,'')==s))err(`${d.nom} : sous-préfecture ${s} absente des villes`)})});
+ctx.VILLES.forEach(v=>{if(!FD.has('dep-'+v.dep))err(`${v.nom} : département inconnu`);if((v.st=='S')!=(v.niv==3))err(`${v.nom} : les sous-préfectures, et elles seules, sont au niveau difficile`)});
 /* Questions : chacune est posée à chaque fiche */
 for(const t in TH){
   const L=TH[t].liste,Q=Object.values(TH[t].q).flat(),ids=new Set(),vues=new Set();

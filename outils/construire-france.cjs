@@ -1,7 +1,10 @@
-// Script qui a fabriqué france.js. À relancer seulement pour tout refaire (fichiers à récupérer d'abord) :
+// Script qui a fabriqué france.js (régions) et france-villes.js (départements, préfectures et sous-préfectures). À relancer seulement pour tout refaire (fichiers à récupérer d'abord) :
 //   regions.json  : https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/2024/geojson/regions-1000m.geojson (IGN Admin Express, licence ouverte)
 //   communes.json : https://geo.api.gouv.fr/communes?fields=nom,code,codeRegion,population,surface,centre (INSEE, licence ouverte)
 //   pays50.json   : https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson (Natural Earth, domaine public)
+//   contours-departements.json : même dossier que regions.json, departements-1000m.geojson
+//   departements.csv, arrondissements.csv : https://www.insee.fr/fr/statistiques/fichier/8377162/v_departement_2025.csv et v_arrondissement_2025.csv (INSEE, licence ouverte)
+//   Textes et niveaux des départements : outils/france-departements.txt
 //   departements.json : https://geo.api.gouv.fr/departements
 // node outils/construire-france.cjs <dossier de ces fichiers>
 const fs=require('fs'),path=require('path'),D=process.argv[2],J=f=>JSON.parse(fs.readFileSync(path.join(D,f),'utf8'));
@@ -54,3 +57,32 @@ window.FRANCE={w:${W},h:${H},voisins:${JSON.stringify(voisins)},voisinsGuyane:${
 // Contrôle : quelles régions se touchent (sommets communs)
 const S={};for(const l of metro)S[l[0]]=new Set(anneaux(geo(l[1])).flat().map(p=>p.join()));
 for(const x in S)console.log(x,Object.keys(S).filter(y=>y!=x&&[...S[x]].some(p=>S[y].has(p))).join(' '));
+
+/* ---------- Départements et villes ---------- */
+const csv=f=>fs.readFileSync(path.join(D,f),'utf8').trim().split(/\r?\n/).slice(1).map(l=>l.slice(1,-1).split('","')),apo=t=>t.replace(/'/g,'’');
+const CO=new Map(C.map(c=>[c.code,c])),DC=csv('departements.csv'),AC=csv('arrondissements.csv'),GD=new Map(J('contours-departements.json').features.map(f=>[f.properties.code,f.geometry]));
+const TXT=new Map(fs.readFileSync(path.join(__dirname,'france-departements.txt'),'utf8').trim().split(/\r?\n/).map(l=>l.split('|')).map(l=>[l[0],l]));
+const cleReg=new Map(L.map(l=>[l[1],l[0]])),OM={971:[40,30,400,290],972:[40,355,400,290],973:[40,680,400,290],974:[1560,355,400,290],976:[1560,680,400,290]},LOUPE=[1560,30,400,290];
+const PETITE=['75','92','93','94'],bl=place(cadre(PETITE.flatMap(c=>anneaux(GD.get(c)).flat().map(lam))),LOUPE,12),CL=[LOUPE[0]+5,LOUPE[1]+5,LOUPE[2]-10,LOUPE[3]-10];
+const trace=r=>'M'+r.map(p=>p.map(v=>+v.toFixed(1)).join(',')).join('L')+'Z',poseDe={},FD=[],loupe=[],deps=[],villes=[];
+const km=(a,b)=>{const r=Math.PI/180,h=Math.sin((b[1]-a[1])*r/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin((b[0]-a[0])*r/2)**2;return 12742*Math.asin(Math.sqrt(h))},PARIS=CO.get('75056').centre.coordinates;
+const ALIASD={'04':'alpes de haute provence','2A':'corse 20','2B':'corse 20','93':'neuf trois','974':'reunion'};
+for(const d of DC){const [num,reg,chef]=d,A=anneaux(GD.get(num)),om=OM[num],pl=om?place(cadre(A.flat().map(plat)),om,28):pm,pr=om?plat:lam,f=p=>pl(pr(p)),PA=A.map(r=>r.slice(0,-1).map(f));
+  poseDe[num]=PETITE.includes(num)?p=>bl(lam(p)):f;const pref=CO.get(chef),co=C.filter(c=>c.code.startsWith(num)),som=x=>co.reduce((s,c)=>s+(c[x]||0),0),[,niv,info]=TXT.get(num);
+  const sp=[...new Set(AC.filter(a=>a[1]==num&&a[3]!=chef).map(a=>a[3]))],grande=co.slice().sort((x,y)=>y.population-x.population)[0],nomV=c=>apo(c.nom.replace(/ \(.*/,''));
+  deps.push({id:'dep-'+num,nom:apo(d[6]),num,niv:+niv,alias:num+(ALIASD[num]?' '+ALIASD[num]:''),reg:cleReg.get(reg),pref:nomV(pref),prefPop:pref.population,ville:nomV(grande),sp:sp.map(c=>nomV(CO.get(c))),pop:som('population'),km2:Math.round(som('surface')/100),lon:pref.centre.coordinates[0],lat:pref.centre.coordinates[1],om:om?1:0,info});
+  FD.push(['dep-'+num,PA.map(trace).join(''),cadre(PA.flat()).map(x=>Math.round(x*10)/10),poseDe[num](pref.centre.coordinates),...(om?[om]:[])]);
+  if(reg=='11'){const t=A.map(r=>coupe(r.slice(0,-1).map(p=>bl(lam(p))),CL)).filter(r=>r.length>2).map(trace).join('');if(t)loupe.push(['dep-'+num,t])}
+  for(const c of [chef,...sp]){const v=CO.get(c),st=c==chef?L.some(l=>l[1]==reg&&l[3]==v.nom)?'R':'P':'S',[lon,lat]=v.centre.coordinates,n0=nomV(v),nom=c=='97411'?'Saint-Denis (La Réunion)':c=='93066'?'Saint-Denis (Seine-Saint-Denis)':c=='97225'?'Saint-Pierre (Martinique)':c=='97416'?'Saint-Pierre (La Réunion)':n0;
+    villes.push({id:'ville-'+c,nom,niv:st=='S'?3:st=='R'||v.population>1e5?1:2,alias:{'95500':'cergy','48061':'florac','14762':'vire','58062':'chateau chinon','33063':''}[c]||'',dep:num,st,pop:v.population,lon,lat,paris:Math.round(km(PARIS,v.centre.coordinates)),pt:poseDe[num](v.centre.coordinates)})}
+}
+fs.writeFileSync(path.join(__dirname,'..','france-villes.js'),`// 101 départements, puis leurs préfectures et sous-préfectures, fabriqués par outils/construire-france.cjs (INSEE 2025, IGN). À charger après france.js.
+window.DEPARTEMENTS=[\n${deps.map(x=>JSON.stringify(x)).join(',\n')}\n];
+// st : R capitale de région, P autre préfecture, S sous-préfecture. pt : place sur la carte
+window.VILLES=[\n${villes.map(x=>JSON.stringify(x)).join(',\n')}\n];
+// Carte des départements. loupe : Paris et sa petite couronne, agrandis
+window.FRANCE_DEP={w:${W},h:${H},voisins:FRANCE.voisins,voisinsGuyane:FRANCE.voisinsGuyane,regions:FRANCE.p.filter(p=>!p[4]).map(p=>p[1]).join(''),loupe:{cadre:${JSON.stringify(LOUPE)},p:${JSON.stringify(loupe)}},p:[\n${FD.map(x=>JSON.stringify(x)).join(',\n')}\n]};\n`);
+console.log(deps.length,'départements,',villes.length,'villes',['R','P','S'].map(s=>s+' '+villes.filter(v=>v.st==s).length).join(', '),'| moins peuplé :',deps.slice().sort((a,b)=>a.pop-b.pop)[0].nom);
+/* Contrôle : départements à moins de 5 km d'un pays voisin */
+const seg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)};
+for(const k of ['BE','LU','DE','CH','IT','ES']){const R=anneaux(P.find(f=>f.properties.ISO_A2_EH==k).geometry).map(r=>r.map(lam));console.log(k,DC.filter(d=>!OM[d[0]]&&anneaux(GD.get(d[0])).flat().map(lam).some(p=>R.some(r=>r.some((q,i)=>i&&Math.abs(q[0]-p[0])<80&&Math.abs(q[1]-p[1])<80&&seg(p,r[i-1],q)<2.5)))).map(d=>d[0]).join(' '))}
