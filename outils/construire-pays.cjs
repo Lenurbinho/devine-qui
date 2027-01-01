@@ -1,3 +1,7 @@
+// Script qui a fabriqué pays.js, drapeaux.js et carte.js. À relancer seulement pour tout refaire :
+// npm i flag-icons mapshaper sharp svgo d3-geo world-countries, et télécharger dans le dossier courant, depuis nvkelso/natural-earth-vector (dossier geojson) :
+// ne_10m_admin_0_countries_fra.geojson et ne_10m_populated_places.geojson. Les fichiers sont écrits dans ../src.
+// Après coup, trois langues ont été passées à null dans pays.js : IL.ar, ER.ar, MY.en.
 const fs=require("fs"),J=f=>JSON.parse(fs.readFileSync(f));
 const wc=require("world-countries"),sharp=require("sharp"),{optimize}=require("svgo");
 const ne=J("ne_10m_admin_0_countries_fra.geojson").features.map(f=>f.properties);

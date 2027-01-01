@@ -37,7 +37,7 @@ export function ligueClub(t){ // undefined = la page ne le dit pas clairement
   if(m){const l=LIG[m[2]];return !m[1]&&PAYS[l].test(d)?l:''}
   return /\b(?:compet\w+|plays?)\b[^.]{0,60}?\bin (?:the )?\[?[A-ZÉ]/.test(d)?'':undefined;
 }
-export function ligueJoueur(t){const m=new RegExp(`for (?:and captains )?(?:the )?([A-Z][\\w.é]* )?(${NOMS}) (?:club|side|team)\\b`).exec(t.slice(0,900));return m?(m[1]?'':LIG[m[2]]):/ for (?:and captains )?(?:the )?[^.]{3,60}? (?:club|side|team)\b/.test(t.slice(0,900))?'':undefined}
+export function ligueJoueur(t){t=t.split(/\.\s+(?=(?:He|Widely|Considered|Nicknamed|Known|Regarded|One|Born|His)\b)/)[0];const m=new RegExp(`for (?:and captains )?(?:the )?([A-Z][\\w.é]* )?(${NOMS}) (?:club|side|team)\\b`).exec(t.slice(0,900));return m?(m[1]?'':LIG[m[2]]):/ for (?:and captains )?(?:the )?[^.]{3,60}? (?:club|side|team)\b/.test(t.slice(0,900))?'':undefined}
 
 /* ---- programme ---- */
 async function principal(){
@@ -62,7 +62,7 @@ async function principal(){
       if(/national/i.test(titre||'')){notes.push(`${j.nom} : club incohérent (${titre}), inchangé`);continue}
       if(titre&&!NOMFR[titre]&&!NOMFR[j.c.page])notes.push(`${j.nom} : club hors table, nom Wikipédia gardé (${titre})`);
       const lc=p?ligueClub(p.extract||''):undefined,lj=ligueJoueur(j.t);
-      const lig=lc||lj||(lc===''||lj===''?'':club==j.etat.club?j.etat.ligue:ligDe[club]||'');
+      const lig=lc??lj??(club==j.etat.club?j.etat.ligue:ligDe[club]||'');
       n={statut:'*',club,ligue:lig}}
     const cle=x=>[x.statut,x.club,x.ligue].join('|');
     if(cle(n)==cle(j.etat)){delete T.attente[j.id];continue}

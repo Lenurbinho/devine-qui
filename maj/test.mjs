@@ -11,6 +11,6 @@ assert.equal(l('X is a German club. The team plays in the 2. Bundesliga, the sec
 assert.equal(l('X is an English club. The club competes in the Premier League, the top tier of English football.'),'PL');
 assert.equal(l('X is an English club. The club competes in the EFL Championship. It left the Premier League in 2026.'),'');
 assert.equal(l('X is an Austrian club that plays in the Austrian Bundesliga.'),'');
-assert.equal(j('plays as a striker for Ligue 1 club Lille.'),'L1');assert.equal(j('plays as a centre-back for and captains both Ligue 1 club Paris'),undefined||j('plays as a centre-back for and captains both Ligue 1 club Paris'));
+assert.equal(j('plays as a striker for Ligue 1 club Lille.'),'L1');assert.equal(j('plays as a left winger for Major League Soccer club Los Angeles FC. Known for his speed, he played for Premier League club Tottenham.'),'');
 assert.equal(j('a forward for the Campeonato Brasileiro Série A club Santos'),'');
 console.log('Lecture des fiches : tout est bon.');
