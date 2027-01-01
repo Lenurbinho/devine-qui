@@ -214,7 +214,7 @@ const R=Object.assign({nb:2,noms:[],niv:[],mode:{},tours:3,carte:true},lire('reg
 R.mode=Object.fromEntries(Object.entries(TH).map(([k,t])=>[k,Object.hasOwn(t.modes,R.mode?.[k])?R.mode[k]:t.mode])); // une tablette déjà utilisée ne connaît pas les nouveaux thèmes
 const quatre=(noms,niv)=>({noms:[0,1,2,3].map(i=>noms?.[i]||''),niv:[0,1,2,3].map(i=>niv?.[i]||1)}); // toujours 4 places, même si moins de joueurs
 if(![1,2,3,4].includes(R.nb))R.nb=2;Object.assign(R,quatre(R.noms,R.niv));
-let S=lire('partie',null)||{ecran:'accueil'}; let onglet=0, minuterie, neuve=false;const VERSION=7; // même numéro que dans sw.js
+let S=lire('partie',null)||{ecran:'accueil'}; let onglet=0, minuterie, neuve=false;const VERSION=8; // même numéro que dans sw.js
 const T=()=>TH[S.theme], obj=()=>T().liste.find(x=>x.id==S.secret), nom=i=>R.noms[i]||'Joueur '+(i+1);
 const N=()=>S.nb||2, tous=()=>[...Array(N()).keys()], total=()=>R.tours*N();
 const qui=()=>(S.m+S.premier)%N();         // celui qui devine

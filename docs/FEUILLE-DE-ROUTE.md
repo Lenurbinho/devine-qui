@@ -27,7 +27,7 @@ Chaque thème apporte ses textes, ses images et ses règles. 302 écrans compar�
 
 ### 4. Thème « Sportifs connus » : prêt, à essayer
 - [x] 391 sportifs dans 35 sports, 83 questions, toutes les fiches se départagent.
-- [x] Cartes et rayon « Sportifs » dans l'album, 387 photos libres regardées une par une.
+- [x] Cartes et rayon « Sportifs » dans l'album, 388 photos libres regardées une par une.
 - [x] Naissances, médailles d'or et titres comparés avec Wikipédia et Wikidata.
 - [ ] Essai sur la tablette.
 **Fini quand :** un match complet est joué par les enfants.
@@ -49,6 +49,6 @@ Régions, puis départements, puis villes, avec une carte de France et l'outre-m
 - Les palmarès, anciens clubs et anecdotes n'ont pas été vérifiés un par un.
 - Photos : il faut internet la première fois qu'une carte s'affiche ; ensuite elle reste sur la tablette. Plusieurs légendes sont photographiées après leur carrière, et quelques photos sont floues.
 - Si une photo est supprimée de Commons, la carte montre le maillot.
-- Sportifs : état au 1er janvier 2027, à rafraîchir à la main après de grands championnats. Les anecdotes n'ont pas toutes été vérifiées une par une. Quand on ne sait pas si une carrière est finie, la question est offerte (53 cas). Sans photo libre où on les voit : Summer McIntosh, Ariarne Titmus, Carole Montillet et Kauli Vaast ; leur carte montre le dessin du sport.
+- Sportifs : état au 1er janvier 2027, à rafraîchir à la main après de grands championnats. Les anecdotes n'ont pas toutes été vérifiées une par une. Quand on ne sait pas si une carrière est finie, la question est offerte (53 cas). Sans photo libre où on les voit : Summer McIntosh, Ariarne Titmus et Carole Montillet ; leur carte montre le dessin du sport.
 - La population des pays date de 2019 pour la plupart : l'année est affichée.
 - Palmarès, album et photos sont perdus si on efface les données de Chrome sans avoir fait de sauvegarde.

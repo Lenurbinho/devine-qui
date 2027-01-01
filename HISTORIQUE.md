@@ -88,3 +88,5 @@ Le dépôt est public : les prénoms et âges des enfants ont été retirés. Le
 > Y a-t-il un « Commons » dans d'autres langues ? Cherche aussi plus large pour la photo manquante du foot.
 
 **Livré :** Abedi Pelé a sa photo. Commons est commun à toutes les langues ; la recherche a aussi porté sur une douzaine de Wikipédia et sur Openverse. Rien d'utilisable pour Summer McIntosh, Ariarne Titmus, Carole Montillet et Kauli Vaast : images supprimées de Commons, interdites de modification, ou sans visage visible.
+
+Ensuite, avec l'accord du propriétaire : Kauli Vaast a une photo libre en action, sur sa vague. Le visage est petit, mais elle est plus parlante que le dessin. Pour les trois autres, pas de fonds d'écran « gratuits », dont les droits ne sont pas clairs : la famille peut mettre ses propres photos sur la tablette.
